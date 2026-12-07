@@ -56,7 +56,7 @@ const normalizeAction = (action: Action): Action => ({
   invariants: action.invariants.map(normalizeInvariant),
   effects: action.effects.map(normalizeEffect),
   onBlockedEffects: action.onBlockedEffects?.map(normalizeEffect),
-  outcomes: action.outcomes?.map(outcome => ({ ...outcome, condition: normalizeCondition(outcome.condition), effects: outcome.effects.map(normalizeEffect) })),
+  outcomes: action.outcomes?.map(outcome => ({ ...outcome, ...(outcome.condition === undefined ? {} : { condition: normalizeCondition(outcome.condition) }), ...(outcome.effects === undefined ? {} : { effects: outcome.effects.map(normalizeEffect) }) })),
   scenarios: action.scenarios?.map(normalizeScenario)
 });
 
