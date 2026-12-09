@@ -35,12 +35,12 @@ async function setup() {
 const uncovered = (feature: typeof storefrontFeature) => detectSpecGaps(feature, new Set()).filter((g) => g.code === 'criterion-without-scenario');
 
 describe('scenario links to acceptance criteria (EVO-202)', () => {
-  it('reports only an active uncovered criterion as a recommendation', async () => {
+  it('[criterion:ac-leaf-a399858f-b8c2-4886-872c-1095352b5fe4] reports only an active uncovered criterion as a recommendation', async () => {
     const { feature } = await setup();
     expect(uncovered(feature)).toMatchObject([{ entityId: 'active', severity: 'recommended', entityType: 'criterion' }]);
   });
 
-  it('preserves links through the individual tool, JSON persistence and a batch update that clears them', async () => {
+  it('[criterion:ac-leaf-5e71d030-b96e-4ec5-8f96-a526205feebd] preserves links through the individual tool, JSON persistence and a batch update that clears them', async () => {
     const { client, args, read } = await setup();
     await client.callTool({ name: 'add_scenario', arguments: { ...args, acceptanceCriterionIds: ['active'] } });
     const linked = await read();
@@ -52,7 +52,7 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
     expect(uncovered(await read())).toHaveLength(1);
   });
 
-  it('rejects unknown and duplicate links atomically rather than saving a stripped scenario', async () => {
+  it('[criterion:ac-leaf-b74ec61b-d057-4da2-888d-65b167bf71e5] rejects unknown and duplicate links atomically rather than saving a stripped scenario', async () => {
     const { client, args, read } = await setup();
     const before = await read();
     for (const links of [['missing'], ['active', 'active']]) {
@@ -62,7 +62,7 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
     }
   });
 
-  it('does not count a disabled scenario or action as coverage', async () => {
+  it('[criterion:ac-leaf-2c3aeeea-d4d7-4083-8d0c-fe6b168deac8] does not count a disabled scenario or action as coverage', async () => {
     const { client, args, read } = await setup();
     await client.callTool({ name: 'add_scenario', arguments: { ...args, acceptanceCriterionIds: ['active'] } });
     for (const level of ['scenario', 'action']) {
@@ -72,5 +72,14 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
       (level === 'action' ? action : scenario).disabled = { reason: 'Put aside', at: 'now' };
       expect(uncovered(candidate)).toHaveLength(1);
     }
+    expect(uncovered({ ...(await read()), disabled: { reason: 'Put aside', at: 'now' } })).toEqual([]);
+  });
+
+  it('[criterion:ac-leaf-208331a5-bca5-412f-b3db-55d1a9a22f17] several examples cover the same criterion once', async () => {
+    const { client, args, read } = await setup();
+    for (const name of ['First example', 'Second example']) {
+      await client.callTool({ name: 'add_scenario', arguments: { ...args, name, acceptanceCriterionIds: ['active'] } });
+    }
+    expect(uncovered(await read())).toEqual([]);
   });
 });
