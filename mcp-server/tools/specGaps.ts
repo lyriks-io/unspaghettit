@@ -52,6 +52,7 @@ export const SPEC_GAP_CODES = {
   'operation-without-timeout': 'An external operation has no documented timeout (subjectId: the operation).',
   'operation-without-failure-modes': 'An external operation has no documented failure mode (subjectId: the operation).',
   'contested-criterion': 'An acceptance criterion is still active while another one supersedes it.',
+  'criterion-without-scenario': 'An active acceptance criterion has no enabled scenario explicitly linked to it.',
   'decision:dead-rule': 'A rule whose condition asks a state to hold two values at once (subjectId: the rule).',
   'decision:conflicting-rules': 'Two rules fire on the same condition with effects that disagree (subjectId: the first rule).',
   'decision:redundant-rule': 'Two rules share the same condition and effect (subjectId: the first rule).',
@@ -511,6 +512,30 @@ export const detectSpecGaps = (
   const criterionTitles = new Map(
     (feature.acceptanceCriteria ?? []).map((c) => [String(c.id), c.title] as const)
   );
+  const exercisedCriteria = new Set<string>();
+  for (const surface of feature.surfaces) {
+    if (surface.disabled) continue;
+    for (const action of surface.actions) {
+      if (action.disabled || isEvolution(action)) continue;
+      for (const scenario of action.scenarios ?? []) {
+        if (scenario.disabled) continue;
+        for (const id of scenario.acceptanceCriterionIds ?? []) exercisedCriteria.add(String(id));
+      }
+    }
+  }
+  for (const criterion of feature.acceptanceCriteria ?? []) {
+    if ((criterion.status ?? 'active') !== 'active' || exercisedCriteria.has(String(criterion.id))) continue;
+    recommended.push({
+      code: 'criterion-without-scenario', severity: 'recommended', entityType: 'criterion',
+      entityId: String(criterion.id), entityName: criterion.title,
+      reason: fr
+        ? `Aucun scénario actif n'est relié au critère d'acceptation ${q(criterion.title)}.`
+        : `No enabled scenario is linked to acceptance criterion "${criterion.title}".`,
+      suggestedFix: fr
+        ? 'Reliez un scénario qui exerce ce critère avec acceptanceCriterionIds. Ce lien documente la couverture, sans prouver le texte du critère.'
+        : 'Link a scenario exercising this criterion with acceptanceCriterionIds. The link documents coverage; it does not prove the criterion prose.'
+    });
+  }
   for (const standing of criterionStandings(feature)) {
     if (!standing.contested) continue;
     const title = criterionTitles.get(standing.criterionId) ?? standing.criterionId;

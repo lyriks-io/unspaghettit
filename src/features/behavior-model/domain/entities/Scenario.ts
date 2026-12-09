@@ -83,6 +83,8 @@ export type Scenario = {
   readonly id: ScenarioId;
   readonly name: string;
   readonly description?: string;
+  /** Explicit coverage links to prose acceptance criteria of this feature. */
+  readonly acceptanceCriterionIds?: readonly string[];
   /**
    * Optional persona baseline for this executable scenario. When set,
    * `run_all_scenarios` applies the persona's state and parameter overrides

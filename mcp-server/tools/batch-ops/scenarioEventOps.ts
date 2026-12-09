@@ -72,6 +72,7 @@ export const applyScenarioEventOps = (op: Op, ctx: OpContext): Feature | null =>
         'name',
         'description',
         'personaId',
+        'acceptanceCriterionIds',
         'stateOverrides',
         'parameterOverrides',
         'expectedStatus',

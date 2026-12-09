@@ -595,6 +595,24 @@ export const validateFeature = (feature: Feature): ValidationResult => {
   // the same relation written twice. A relation that names ANOTHER feature is
   // carried unresolved, like relatedSurfaceId, because a feature is validated on
   // its own and cannot see its siblings.
+  for (const surface of feature.surfaces) {
+    for (const action of surface.actions) {
+      for (const scenario of action.scenarios ?? []) {
+        const ids: unknown = scenario.acceptanceCriterionIds;
+        if (ids === undefined) continue;
+        if (!Array.isArray(ids)) {
+          errors.push(`Scenario ${scenario.id}: acceptanceCriterionIds must be an array of criterion ids.`);
+          continue;
+        }
+        const seen = new Set<string>();
+        for (const id of ids) {
+          if (typeof id !== 'string' || !acceptanceCriterionIds.has(id)) errors.push(`Scenario ${scenario.id} references unknown acceptance criterion ${JSON.stringify(id)}.`);
+          else if (seen.has(id)) errors.push(`Scenario ${scenario.id} repeats acceptance criterion "${id}".`);
+          else seen.add(id);
+        }
+      }
+    }
+  }
   for (const ac of feature.acceptanceCriteria ?? []) {
     const status: unknown = ac.status;
     if (

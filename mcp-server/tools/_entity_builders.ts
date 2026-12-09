@@ -166,6 +166,7 @@ export const buildScenarioBody = (input: Raw): Omit<Scenario, 'id'> => {
       : undefined;
   return {
     name: input.name as string,
+    ...(input.acceptanceCriterionIds !== undefined ? { acceptanceCriterionIds: input.acceptanceCriterionIds as string[] } : {}),
     ...(typeof input.description === 'string' ? { description: input.description } : {}),
     ...(typeof input.personaId === 'string'
       ? { personaId: asPersonaId(input.personaId) }
@@ -201,6 +202,7 @@ export const buildScenarioPatch = (input: Raw): Partial<Scenario> => {
     ? input.expectedAssertions.map(buildAssertion)
     : undefined;
   return {
+    ...(input.acceptanceCriterionIds !== undefined ? { acceptanceCriterionIds: input.acceptanceCriterionIds as string[] } : {}),
     ...(typeof input.name === 'string' ? { name: input.name } : {}),
     ...(typeof input.description === 'string' ? { description: input.description } : {}),
     ...(input.personaId !== undefined
