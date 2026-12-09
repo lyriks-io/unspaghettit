@@ -12,6 +12,7 @@ import {
   asValueSetId
 } from '../../../src/features/behavior-model/domain/value-objects/ids';
 import { asStatePath } from '../../../src/features/behavior-model/domain/value-objects/StatePath';
+import { deepEqualValue, normalizeExpression } from '../../../src/features/behavior-model/domain/value-objects/Expression';
 
 export type Op = Record<string, unknown> & { readonly kind: string };
 export type Refs = Record<string, string>;
@@ -211,6 +212,17 @@ export const buildEffect = (
     out.target = resolved;
     delete out.targetRef;
   }
+  // remove_from_list reads `item` as an alias of `value` (EVO-128): the alias
+  // moves into the one slot the simulator reads. Two different operands stay
+  // side by side so validation refuses the whole batch, naming them.
+  if (out.type === 'remove_from_list' && out.item !== undefined) {
+    if (out.value === undefined) {
+      out.value = out.item;
+      delete out.item;
+    } else if (deepEqualValue(normalizeExpression(out.item as never), normalizeExpression(out.value as never))) {
+      delete out.item;
+    }
+  }
   return {
     ...out,
     id: asEffectId((out.id as string | undefined) ?? mintId())
@@ -328,12 +340,22 @@ const holds = (action: ActionLike, op: Op, idKey: string, id: string): boolean =
  * Refused only when no action holds the id, or several do, naming them.
  */
 export const withActionOwner = (op: Op, feature: Feature, refs: Refs): Op => {
-  const owned = OWNED_BY_ACTION[op.kind];
-  if (!owned) return op;
   const named = (ref: string, id: string) =>
     (typeof op[ref] === 'string' && op[ref] !== '') || (typeof op[id] === 'string' && op[id] !== '');
   const hasSurface = named('surfaceRef', 'surfaceId');
   const hasAction = named('actionRef', 'actionId');
+  const actionAdds = ['add_parameter', 'add_action_rule', 'add_action_invariant', 'add_effect', 'add_transition', 'add_scenario', 'add_action_outcome', 'add_action_exposure'];
+  if (actionAdds.includes(op.kind) && hasAction && !hasSurface) {
+    const actionId = resolve(op, refs, 'actionRef', 'actionId');
+    const owners = feature.surfaces.flatMap(surface => surface.actions
+      .filter(action => String(action.id) === actionId)
+      .map(() => String(surface.id)));
+    if (owners.length === 0) throw new Error(`${op.kind}: action "${actionId}" not found in this feature`);
+    if (owners.length > 1) throw new Error(`${op.kind}: action "${actionId}" is ambiguous; name its surfaceId explicitly (${owners.join(', ')})`);
+    return { ...op, surfaceId: owners[0], actionId };
+  }
+  const owned = OWNED_BY_ACTION[op.kind];
+  if (!owned) return op;
   if (hasSurface && hasAction) return op;
   const id = op[owned.idKey];
   if (typeof id !== 'string' || id === '') return op;
