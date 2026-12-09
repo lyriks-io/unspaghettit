@@ -223,7 +223,7 @@ Examples:
   allow_action     {}                           Explicitly allow (used to short-circuit rules)
   transition_surface { target|targetRef }       Navigate to another surface
   append_to_list   { path, item }               Push an item onto an array-typed state path
-  remove_from_list { path, where?|value? }      Drop matching elements from an array-typed path
+  remove_from_list { path, where?|value?|item? }      Drop matching elements from an array-typed path
   update_list_item { path, where, field, value } Set a field on array elements matching where
   advance_time     { by }                       Move the simulation clock (clock.now) forward
   invoke_operation { dependencyId, operation, resultPath?, resultValue? }  Call an operation on a feature dependency; writes the modeled result to resultPath (like set_state) so rules/outcomes can branch on it

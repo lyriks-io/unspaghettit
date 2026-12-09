@@ -12,7 +12,7 @@ import type {
   SetStateEffect,
   UpdateListItemEffect
 } from '../value-objects/Effect';
-import { normalizeExpression } from '../value-objects/Expression';
+import { deepEqualValue, normalizeExpression } from '../value-objects/Expression';
 import {
   isCompositeCondition,
   isQuantifierCondition,
@@ -56,6 +56,7 @@ const normalizeAction = (action: Action): Action => ({
   invariants: action.invariants.map(normalizeInvariant),
   effects: action.effects.map(normalizeEffect),
   onBlockedEffects: action.onBlockedEffects?.map(normalizeEffect),
+  outcomes: action.outcomes?.map(outcome => ({ ...outcome, ...(outcome.condition === undefined ? {} : { condition: normalizeCondition(outcome.condition) }), ...(outcome.effects === undefined ? {} : { effects: outcome.effects.map(normalizeEffect) }) })),
   scenarios: action.scenarios?.map(normalizeScenario)
 });
 
@@ -110,14 +111,24 @@ const normalizeEffect = (effect: Effect): Effect => {
       return { ...effect, value: normalizeExpression(effect.value) } as SetStateEffect;
     case 'append_to_list':
       return { ...effect, item: normalizeExpression(effect.item) } as AppendToListEffect;
-    case 'remove_from_list':
+    case 'remove_from_list': {
+      const raw = effect as RemoveFromListEffect & { item?: unknown };
+      const { item, ...canonical } = raw;
+      const value = raw.value === undefined ? item : raw.value;
+      // Preserve a conflicting alias until shape validation can name it. A
+      // valid alias is canonicalized once, so every reference/effect reader
+      // sees the same value slot, including expression parameters and null.
+      const conflicting = item !== undefined && raw.value !== undefined &&
+        !deepEqualValue(normalizeExpression(item as never), normalizeExpression(raw.value));
       return {
-        ...effect,
+        ...canonical,
+        ...(conflicting ? { item: normalizeExpression(item as never) } : {}),
         ...(effect.where !== undefined
           ? { where: { ...effect.where, equals: normalizeExpression(effect.where.equals) } }
           : {}),
-        ...(effect.value !== undefined ? { value: normalizeExpression(effect.value) } : {})
+        ...(value !== undefined ? { value: normalizeExpression(value as never) } : {})
       } as RemoveFromListEffect;
+    }
     case 'update_list_item':
       return {
         ...effect,

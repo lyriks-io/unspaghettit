@@ -83,3 +83,32 @@ describe('the owner of a child element found by its id', () => {
     );
   });
 });
+
+
+describe('action-held additions infer the surface (EVO-132)', () => {
+  it('adds a rule by a unique action id without repeating its surface', () => {
+    const changed = run(validationFeature(), [{ kind: 'add_action_rule', actionId: VALIDATION.validate, category: 'authorization', condition: { left: 'session.role', operator: 'equals', right: 'viewer' }, effect: { type: 'block_action', reason: 'Read only', description: 'Read only.' }, description: 'Viewers cannot validate.' }]);
+    expect(action(changed, VALIDATION.validate).rules.at(-1)?.description).toBe('Viewers cannot validate.');
+  });
+
+  it('resolves an action ref minted earlier in the batch for parameters and effects', () => {
+    const result = applyOps(validationFeature(), [
+      { kind: 'add_action', ref: 'a', surfaceId: VALIDATION.surface, name: 'New', intent: 'New.' },
+      { kind: 'add_parameter', actionRef: 'a', name: 'note', type: 'string', required: false, description: 'Note.' },
+      { kind: 'add_effect', actionRef: 'a', effect: { type: 'show_message', message: 'Saved', description: 'Saved.' } }
+    ], mint);
+    expect(action(result.next, result.refs.a!).parameters[0]?.name).toBe('note');
+    expect(action(result.next, result.refs.a!).effects[0]?.type).toBe('show_message');
+  });
+
+  it('refuses unknown, ambiguous and mismatched owners without mutating the input', () => {
+    const feature = validationFeature();
+    const before = JSON.stringify(feature);
+    const effect = { type: 'show_message', message: 'Saved', description: 'Saved.' };
+    expect(() => run(feature, [{ kind: 'add_effect', actionId: 'missing', effect }])).toThrow(/action "missing" not found/);
+    expect(() => run(feature, [{ kind: 'add_effect', surfaceId: 'wrong-surface', actionId: VALIDATION.validate, effect }])).toThrow();
+    const twice = { ...feature, surfaces: [...feature.surfaces, { ...feature.surfaces[0]!, id: 'duplicate' as never }] };
+    expect(() => run(twice, [{ kind: 'add_effect', actionId: VALIDATION.validate, effect }])).toThrow(/ambiguous.*surfaceId/);
+    expect(JSON.stringify(feature)).toBe(before);
+  });
+});
