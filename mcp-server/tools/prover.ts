@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { composeProjectChange } from '../../src/features/prover/application/composeProjectChange';
+import { modelGaps } from './modelGaps';
 import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
 import { normalizeFeatureEmittedEvents } from '../../src/features/behavior-model/domain/services/FeatureEmittedEventsNormalizer';
 import { introducedValidationErrors } from '../../src/features/behavior-model/domain/services/FeatureValidator';
@@ -25,7 +27,9 @@ const projectView = (project: Project): ProverProject => ({
 });
 
 /** The engine's services a proof module's tools read the model and try changes through. */
-export const proverHost = ({ repo, readings, projectRepo, ids }: ToolDeps): ProverHost => ({
+export const proverHost = ({ repo, readings, projectRepo, ids }: ToolDeps): ProverHost => {
+const host: ProverHost = {
+  modelGaps,
   // Proofs read the operative model: a disabled element is proven against
   // nothing and named in no counterexample, and since a proof is kept by the
   // content it was made of, one made before an element was disabled is not
@@ -75,7 +79,10 @@ export const proverHost = ({ repo, readings, projectRepo, ids }: ToolDeps): Prov
         : { ok: false, errors: result.errors };
     }
   }
-});
+};
+host.composeChange = (input) => composeProjectChange(host, input);
+return host;
+};
 
 /**
  * The tools of the proof module, registered like the engine's own, and

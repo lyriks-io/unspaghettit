@@ -53,6 +53,7 @@ import { registerRuleTools } from './tools/rule';
 import { registerScenarioTools } from './tools/scenario';
 import { registerSpecGapsTool } from './tools/specGaps';
 import { registerProverTools } from './tools/prover';
+import { registerCompareBehaviorTool } from './tools/compareBehavior';
 import { proverLoad, type ProverLoad } from '../src/features/prover/loadProver';
 import { registerStateDefinitionTools } from './tools/state';
 import { registerStateVariableTools } from './tools/stateVariable';
@@ -243,6 +244,7 @@ export const buildServer = (
   registerStateVariableTools(toolDeps);
   registerQueueTools(toolDeps);
   registerSpecGapsTool(toolDeps);
+  registerCompareBehaviorTool(toolDeps);
   registerProverTools(toolDeps, toolDeps.prover ?? { state: 'not-asked' });
   registerVerificationTools(toolDeps);
 

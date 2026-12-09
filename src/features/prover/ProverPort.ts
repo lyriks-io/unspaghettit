@@ -99,8 +99,35 @@ export type ProverProject = {
   readonly projectInvariants: readonly Invariant[];
 };
 
+export interface ContextChange {
+  readonly featureId: string;
+  readonly operations?: readonly Record<string, unknown>[];
+  readonly mintedIds?: readonly string[];
+  readonly blank?: boolean;
+  readonly remove?: boolean;
+}
+export interface ProjectChangeInput {
+  featureId: string;
+  before: Feature;
+  after: Feature;
+  owner: ProverProject | null;
+  remove?: boolean;
+  contextChanges?: readonly ContextChange[];
+  projectOperations?: readonly Record<string, unknown>[];
+}
+export interface ProjectChangeSnapshot {
+  before: Map<string, Feature>;
+  after: Map<string, Feature>;
+  rulesBefore: readonly Invariant[];
+  rulesAfter: readonly Invariant[];
+}
+
 /** The engine's services a module's own tools use: reading the model, and trying a change without saving it. */
 export type ProverHost = {
+	/** Structural modeling gaps; code coverage is excluded. */
+	modelGaps?(feature: Feature, language?: 'en' | 'fr'): readonly { kind: string; severity: string; on: string; detail: string }[];
+  /** Compose a complete in-memory request. Absent on older engines. */
+  composeChange?(input: ProjectChangeInput): Promise<ProjectChangeSnapshot>;
   readonly features: {
     /** A full id from a full or short one; throws a sentence naming what is wrong. */
     resolveId(featureId: string): Promise<string>;
