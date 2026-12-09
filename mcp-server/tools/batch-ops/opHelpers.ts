@@ -12,6 +12,7 @@ import {
   asValueSetId
 } from '../../../src/features/behavior-model/domain/value-objects/ids';
 import { asStatePath } from '../../../src/features/behavior-model/domain/value-objects/StatePath';
+import { deepEqualValue, normalizeExpression } from '../../../src/features/behavior-model/domain/value-objects/Expression';
 
 export type Op = Record<string, unknown> & { readonly kind: string };
 export type Refs = Record<string, string>;
@@ -210,6 +211,17 @@ export const buildEffect = (
     if (!resolved) throw new Error(`unknown targetRef "${out.targetRef as string}"`);
     out.target = resolved;
     delete out.targetRef;
+  }
+  // remove_from_list reads `item` as an alias of `value` (EVO-128): the alias
+  // moves into the one slot the simulator reads. Two different operands stay
+  // side by side so validation refuses the whole batch, naming them.
+  if (out.type === 'remove_from_list' && out.item !== undefined) {
+    if (out.value === undefined) {
+      out.value = out.item;
+      delete out.item;
+    } else if (deepEqualValue(normalizeExpression(out.item as never), normalizeExpression(out.value as never))) {
+      delete out.item;
+    }
   }
   return {
     ...out,

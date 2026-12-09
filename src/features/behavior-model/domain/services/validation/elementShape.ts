@@ -390,6 +390,16 @@ const checkEffect = (
       errors.push(`${label}: effect type "${type}" requires "${field}".`);
     }
   }
+  if (type === 'remove_from_list') {
+    if (raw.where === undefined && raw.value === undefined && raw.item === undefined) {
+      errors.push(`${label}: remove_from_list requires a selector: value (or item alias), or where {field, equals}.`);
+    }
+    // The expression normalizer retains item only when it conflicts with
+    // value. Refuse it instead of silently choosing one of two operands.
+    if (raw.item !== undefined && raw.value !== undefined) {
+      errors.push(`${label}: remove_from_list item conflicts with value; send one operand or identical aliases.`);
+    }
+  }
   if (type === 'no_feedback' && raw.reason !== undefined && !isText(raw.reason)) {
     errors.push(
       `${label}: effect type "no_feedback" needs a non-empty "reason" saying why a blocked attempt is silent.`
