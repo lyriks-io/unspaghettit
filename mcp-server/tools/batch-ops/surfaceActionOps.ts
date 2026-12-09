@@ -101,6 +101,10 @@ export const applySurfaceActionOps = (op: Op, ctx: OpContext): Feature | null =>
 
     // ── Action ──────────────────────────────────────────────────
     case 'add_action': {
+      const inline = ['parameters', 'effects', 'onBlockedEffects'].filter((field) => op[field] !== undefined);
+      if (inline.length > 0) {
+        throw new Error(`add_action: unsupported inline fields: ${inline.join(', ')}. Use add_parameter and add_effect as separate batch operations; use add_effect with onBlocked:true for blocked effects.`);
+      }
       const cap: Action = {
         id: asActionId(mintId()),
         name: op.name as string,
