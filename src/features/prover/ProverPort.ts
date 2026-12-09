@@ -125,7 +125,7 @@ export interface ProjectChangeSnapshot {
 /** The engine's services a module's own tools use: reading the model, and trying a change without saving it. */
 export type ProverHost = {
 	/** Structural modeling gaps; code coverage is excluded. */
-	modelGaps?(feature: Feature, language?: 'en' | 'fr'): readonly { kind: string; severity: string; on: string; detail: string }[];
+	modelGaps?(feature: Feature, language?: 'en' | 'fr'): readonly { kind: `gap:${string}`; severity: 'critical' | 'recommended'; on: string; detail: string }[];
   /** Compose a complete in-memory request. Absent on older engines. */
   composeChange?(input: ProjectChangeInput): Promise<ProjectChangeSnapshot>;
   readonly features: {

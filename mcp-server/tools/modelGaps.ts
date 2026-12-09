@@ -7,4 +7,4 @@ export const modelGaps = (feature: Feature, language: 'en' | 'fr' = 'en') =>
     // Code coverage belongs to delivery. A lack of state/transition alone
     // does not establish a defect in a read or a final presentation.
     .filter((g) => !g.code.startsWith('decision:') && !['not-implemented', 'stateless-surface', 'untransitioned-states'].includes(g.code))
-    .map((g) => ({ kind: `gap:${g.code}`, severity: g.severity, on: `${g.entityId}:${g.subjectId ?? ''}`, detail: g.reason }));
+    .map((g) => ({ kind: `gap:${g.code}` as const, severity: g.severity, on: `${g.entityId}:${g.subjectId ?? ''}`, detail: g.reason }));
