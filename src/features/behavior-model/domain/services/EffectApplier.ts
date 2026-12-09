@@ -294,12 +294,15 @@ export const applyEffect = (
       let kept: readonly StateValue[];
       if (effect.where !== undefined) {
         kept = existing.filter((el) => !elementMatches(el, effect.where!, context));
-      } else if (effect.value !== undefined) {
-        const target = resolveValueOrExpression(effect.value, context);
+      } else if (effect.value !== undefined || (effect as { item?: unknown }).item !== undefined) {
+        // `item` is the alias of `value` (EVO-128); a model stored before the
+        // alias was canonicalized still removes what it names.
+        const operand = (effect.value !== undefined ? effect.value : (effect as { item?: unknown }).item) as NonNullable<typeof effect.value>;
+        const target = resolveValueOrExpression(operand, context);
         // Unresolvable comparand removes nothing (safer than removing all),
         // and the record says so.
         if (target === undefined) {
-          return { ...current, applied: [...current.applied, unwritten(record, effect.value, context)] };
+          return { ...current, applied: [...current.applied, unwritten(record, operand, context)] };
         }
         kept = existing.filter((el) => !deepEqualValue(el, target));
       } else {
