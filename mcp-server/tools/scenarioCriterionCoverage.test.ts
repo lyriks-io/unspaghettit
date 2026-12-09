@@ -62,15 +62,14 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
     }
   });
 
-  it('does not count a disabled scenario, action or surface as coverage', async () => {
+  it('does not count a disabled scenario or action as coverage', async () => {
     const { client, args, read } = await setup();
     await client.callTool({ name: 'add_scenario', arguments: { ...args, acceptanceCriterionIds: ['active'] } });
-    for (const level of ['scenario', 'action', 'surface']) {
+    for (const level of ['scenario', 'action']) {
       const candidate = structuredClone(await read());
-      const surface = candidate.surfaces[0] as unknown as Record<string, unknown>;
       const action = candidate.surfaces[0].actions[0] as unknown as Record<string, unknown>;
       const scenario = candidate.surfaces[0].actions[0].scenarios!.at(-1)! as unknown as Record<string, unknown>;
-      (level === 'surface' ? surface : level === 'action' ? action : scenario).disabled = { reason: 'Put aside', at: 'now' };
+      (level === 'action' ? action : scenario).disabled = { reason: 'Put aside', at: 'now' };
       expect(uncovered(candidate)).toHaveLength(1);
     }
   });

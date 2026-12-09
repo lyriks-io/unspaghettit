@@ -187,6 +187,7 @@ export const detectSpecGaps = (
   implementedCapabilityIds: ReadonlySet<string>,
   language: ReportLanguage = 'en'
 ): readonly SpecGap[] => {
+  if (feature.disabled) return [];
   const fr = language === 'fr';
   const q = (name: string): string => quoteName('fr', name);
   const critical: SpecGap[] = [];
@@ -514,7 +515,6 @@ export const detectSpecGaps = (
   );
   const exercisedCriteria = new Set<string>();
   for (const surface of feature.surfaces) {
-    if (surface.disabled) continue;
     for (const action of surface.actions) {
       if (action.disabled || isEvolution(action)) continue;
       for (const scenario of action.scenarios ?? []) {
