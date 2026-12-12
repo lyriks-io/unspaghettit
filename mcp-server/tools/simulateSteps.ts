@@ -66,6 +66,9 @@ const stepSchema = z.object({
 
 const runScenarios = runScenariosUseCase();
 
+const hasScenarios = (feature: Feature): boolean =>
+  feature.surfaces.some((s) => s.actions.some((a) => (a.scenarios ?? []).length > 0));
+
 /** Every scenario of the feature, as a compact report: failures only as rows. */
 const allScenarios = (
   whole: Feature,
@@ -170,6 +173,37 @@ export const registerSimulateStepsTool = ({ server, repo, readings, projectRepo,
         base = blankFeature(featureId ?? 'scratch', 'Scratch feature');
       }
 
+      // The project gives the readings their neighbours (event handlers
+      // elsewhere), its cross-feature invariants, and the other features'
+      // state those invariants read. Read once, and only when something runs:
+      // a call that validates operations or returns the computed feature
+      // reads none of it, and reading every feature of a large project is
+      // most of what such a call costs.
+      type ProjectContext = {
+        readonly projectFeatures: readonly Feature[] | undefined;
+        readonly projectInvariants: readonly Invariant[];
+      };
+      let projectContext: Promise<ProjectContext> | null = null;
+      const loadProjectContext = (selfId: string): Promise<ProjectContext> =>
+        (projectContext ??= (async () => {
+          const project = await (input.projectId
+            ? projectRepo.get(asProjectId(input.projectId))
+            : featureId
+              ? findOwningProject(projectRepo, featureId)
+              : Promise.resolve(null)
+          ).catch(() => null);
+          const projectFeatures = project
+            ? (
+                await Promise.all(
+                  project.featureIds
+                    .filter((id) => String(id) !== selfId)
+                    .map((id) => readings.get(id))
+                )
+              ).filter((f): f is Feature => f !== null)
+            : undefined;
+          return { projectFeatures, projectInvariants: project?.projectInvariants ?? [] };
+        })());
+
       let feature = base;
       let refs: Record<string, string> = {};
       let batch: Record<string, unknown> | undefined;
@@ -200,7 +234,20 @@ export const registerSimulateStepsTool = ({ server, repo, readings, projectRepo,
                 replayingIdGenerator(input.mintedIds ?? [], ids, (id) => taken.has(id))
               ).next
             );
-            scenarios = batchScenariosTool(before, next);
+            // The same reading as a full scenario run (and as apply_batch):
+            // the operative model, the project's other features and its
+            // rules, so a scenario that reads another feature's state or
+            // wakes a handler elsewhere gets the same verdict here.
+            const operativeNext = operativeFeature(next);
+            const context = hasScenarios(operativeNext)
+              ? await loadProjectContext(String(next.id))
+              : { projectFeatures: undefined, projectInvariants: [] as readonly Invariant[] };
+            scenarios = batchScenariosTool(
+              operativeFeature(before),
+              operativeNext,
+              context.projectFeatures,
+              context.projectInvariants
+            );
           }
           batch = {
             appliedCount: ops.length - from,
@@ -260,31 +307,12 @@ export const registerSimulateStepsTool = ({ server, repo, readings, projectRepo,
         return errorText((e as Error).message);
       }
 
-      // The project gives the walk its neighbours (event handlers elsewhere),
-      // its cross-feature invariants, and the other features' state those
-      // invariants read, seeded from their defaults as verify seeds them. It is
-      // read only when something runs: a call that validates operations or
-      // returns the computed feature reads none of it, and reading every
-      // feature of a large project is most of what such a call costs.
+      // The other features' state the project's invariants read is seeded from
+      // their defaults, as verify seeds them.
       const runs = walkSteps.length > 0 || input.runScenarios === true || Boolean(input.modelCheck);
-      const project = !runs
-        ? null
-        : await (input.projectId
-            ? projectRepo.get(asProjectId(input.projectId))
-            : featureId
-              ? findOwningProject(projectRepo, featureId)
-              : Promise.resolve(null)
-          ).catch(() => null);
-      const projectFeatures = project
-        ? (
-            await Promise.all(
-              project.featureIds
-                .filter((id) => String(id) !== String(feature.id))
-                .map((id) => readings.get(id))
-            )
-          ).filter((f): f is Feature => f !== null)
-        : undefined;
-      const projectInvariants = project?.projectInvariants ?? [];
+      const { projectFeatures, projectInvariants } = runs
+        ? await loadProjectContext(String(feature.id))
+        : { projectFeatures: undefined, projectInvariants: [] as readonly Invariant[] };
       const seedStateDefs = (projectFeatures ?? []).flatMap((f) =>
         f.surfaces.flatMap((s) => s.stateDefinitions)
       );

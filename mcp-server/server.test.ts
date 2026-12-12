@@ -3029,7 +3029,7 @@ describe('MCP server', () => {
             actionName: 'Increment',
             expectedStatus: 'success',
             actualStatus: 'success',
-            reason: '1/1 assertion did not hold'
+            reason: '1/1 assertion did not hold: count equals 1, read 2'
           }
         ]
       });

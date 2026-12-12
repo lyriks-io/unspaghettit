@@ -10,7 +10,8 @@ import type {
   ScenarioAssertion
 } from '$features/behavior-model/domain/entities/Scenario';
 import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
+import { readPath, type StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
+import { evaluateExpression, isExpression } from '$features/behavior-model/domain/value-objects/Expression';
 import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
 import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
 import { seedOtherFeatureDefaults } from '$features/behavior-model/domain/services/StateSnapshot';
@@ -58,7 +59,37 @@ export type ScenarioAssertionResult = {
   readonly held: boolean | null;
   readonly skipped?: boolean;
   readonly description?: string;
+  /**
+   * On an assertion that did not hold only: the value it expected (an
+   * expression resolved against the same snapshot, parameters and constants)
+   * and the value the state path held (`null` when the path held nothing),
+   * so a failure names what was wrong instead of counting it.
+   */
+  readonly expected?: StateValue | null;
+  readonly actual?: StateValue | null;
 };
+
+/** One value as a failure reason reads it: JSON, `nothing` for a missing one. */
+const shownValue = (value: StateValue | null | undefined): string =>
+  value === null || value === undefined ? 'nothing' : JSON.stringify(value);
+
+/**
+ * The assertions that did not hold, each named by its state path, its
+ * operator, the value expected and the value read: what a failure reason adds
+ * after its count, so the reader can tell which assertion failed and why.
+ */
+export const failedAssertionDetail = (
+  assertions: readonly ScenarioAssertionResult[],
+  language: 'en' | 'fr' = 'en'
+): string =>
+  assertions
+    .filter((a) => !a.skipped && !a.held)
+    .map((a) =>
+      language === 'fr'
+        ? `${a.path} ${a.operator} ${shownValue(a.expected)}, lu ${shownValue(a.actual)}`
+        : `${a.path} ${a.operator} ${shownValue(a.expected)}, read ${shownValue(a.actual)}`
+    )
+    .join('; ');
 
 /**
  * Outcome of one preceding step in a multi-step scenario. Each step replays a
@@ -227,11 +258,25 @@ const evaluateAssertions = (
       params,
       constants
     );
+    if (held) {
+      return {
+        path: rawPath,
+        operator: a.operator,
+        held,
+        ...(a.description ? { description: a.description } : {})
+      };
+    }
+    // What did not hold is named: the value expected and the value read.
+    const expected = isExpression(a.value)
+      ? evaluateExpression(a.value, { snapshot, parameters: params, constants })
+      : a.value;
     return {
       path: rawPath,
       operator: a.operator,
       held,
-      ...(a.description ? { description: a.description } : {})
+      ...(a.description ? { description: a.description } : {}),
+      expected: expected ?? null,
+      actual: readPath(snapshot, a.path) ?? null
     };
   });
 
@@ -392,12 +437,12 @@ const runOne = (
           ? `réussite. ${stepStatus}`
           : !stepStatusMatches
             ? `le statut était ${stepStatus} alors que ${stepExpected} était attendu`
-            : `${stepFailedAssertions}${NBSP}${frPlural(stepFailedAssertions, 'assertion non vérifiée', 'assertions non vérifiées')}`
+            : `${stepFailedAssertions}${NBSP}${frPlural(stepFailedAssertions, 'assertion non vérifiée', 'assertions non vérifiées')}${NBSP}: ${failedAssertionDetail(stepAssertions, 'fr')}`
         : stepPass
           ? `pass. ${stepStatus}`
           : !stepStatusMatches
             ? `status was ${stepStatus} but expected ${stepExpected}`
-            : `${stepFailedAssertions} assertion${stepFailedAssertions === 1 ? '' : 's'} did not hold`
+            : `${stepFailedAssertions} assertion${stepFailedAssertions === 1 ? '' : 's'} did not hold: ${failedAssertionDetail(stepAssertions)}`
     });
   }
 
@@ -536,7 +581,7 @@ const runOne = (
           : `l'assertion a été ignorée`;
       return `échec. l'action a été bloquée, donc ${all}. Mettez expectedStatus:"blocked" si le blocage est voulu${NBSP}; sinon, corrigez le scénario pour que l'action s'exécute.${params}${broken}`;
     }
-    return `échec. ${failed}/${evaluated}${NBSP}${frPlural(evaluated, 'assertion non vérifiée', 'assertions non vérifiées')}${broken}`;
+    return `échec. ${failed}/${evaluated}${NBSP}${frPlural(evaluated, 'assertion non vérifiée', 'assertions non vérifiées')}${NBSP}: ${failedAssertionDetail(assertions, 'fr')}${broken}`;
   };
   const failedAssertionCount = assertions.filter((a) => !a.skipped && !a.held).length;
   const paramErrorBlurb =
@@ -578,7 +623,7 @@ const runOne = (
               ? `transition mismatch${transitionBlurb}`
               : silentSkipFail
                 ? `action was blocked so all ${assertions.length} assertion${assertions.length === 1 ? '' : 's'} skipped. Set expectedStatus:"blocked" if the block is intentional; otherwise fix the scenario so the action runs.${paramErrorBlurb}${invariantBlurb}`
-                : `${failedAssertionCount}/${evaluatedAssertionCount} assertion${evaluatedAssertionCount === 1 ? '' : 's'} did not hold${invariantBlurb}`
+                : `${failedAssertionCount}/${evaluatedAssertionCount} assertion${evaluatedAssertionCount === 1 ? '' : 's'} did not hold: ${failedAssertionDetail(assertions)}${invariantBlurb}`
       }`;
 
   return {
