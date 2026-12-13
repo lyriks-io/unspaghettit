@@ -14,7 +14,7 @@ import { readPath, type StateSnapshot } from '$features/behavior-model/domain/va
 import { evaluateExpression, isExpression } from '$features/behavior-model/domain/value-objects/Expression';
 import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
 import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import { seedOtherFeatureDefaults } from '$features/behavior-model/domain/services/StateSnapshot';
+import { otherFeatureSeeder } from '$features/behavior-model/domain/services/StateSnapshot';
 import { advanceClock } from '$features/behavior-model/domain/value-objects/SimulationClock';
 import {
   fillDefaults,
@@ -296,22 +296,20 @@ const constantValues = (feature: Feature): ConstantValues => {
 /**
  * The other features' state a scenario starts from when project invariants
  * read it (seedOtherFeatureDefaults): the checked feature starts from its own
- * values, as in every other engine.
+ * values, as in every other engine. Prepared once for a run: every scenario
+ * of the feature is seeded with the same other features.
  */
-const seedOtherFeatures = (
-  snapshot: StateSnapshot,
-  feature: Feature,
-  others: readonly Feature[] | undefined
-): StateSnapshot =>
+type StartingSeed = (snapshot: StateSnapshot) => StateSnapshot;
+
+const otherFeaturesSeed = (feature: Feature, others: readonly Feature[] | undefined): StartingSeed =>
   others && others.length > 0
-    ? seedOtherFeatureDefaults(
-        snapshot,
+    ? otherFeatureSeeder(
         feature.surfaces.flatMap((s) => s.stateDefinitions),
         others
           .filter((other) => other.id !== feature.id)
           .flatMap((other) => other.surfaces.flatMap((s) => s.stateDefinitions))
       )
-    : snapshot;
+    : (snapshot) => snapshot;
 
 const runOne = (
   surface: Surface,
@@ -319,6 +317,7 @@ const runOne = (
   scenario: Scenario,
   feature: Feature,
   projectFeatures: readonly Feature[] | undefined,
+  seedOtherFeatures: StartingSeed,
   language: ReportLanguage = 'en',
   projectInvariants: readonly Invariant[] = []
 ): ScenarioRunResult => {
@@ -342,11 +341,7 @@ const runOne = (
   const personaParams: ParameterValues = persona
     ? applyPersonaToParameters(persona, action, {})
     : {};
-  const baseSnapshot = seedOtherFeatures(
-    applyScenarioToSnapshot(scenario, personaSnapshot),
-    feature,
-    projectInvariants.length > 0 ? projectFeatures : undefined
-  );
+  const baseSnapshot = seedOtherFeatures(applyScenarioToSnapshot(scenario, personaSnapshot));
 
   // Replay any preceding steps, threading the resulting snapshot forward.
   // Each step is a real simulate() call (not a fake state poke), so the
@@ -664,25 +659,48 @@ const runOne = (
 const runs = new Map<string, RunScenariosOutput>();
 const KEPT_RUNS = 16;
 
-const runKey = (input: RunScenariosInput): string =>
-  createHash('sha1')
-    .update(
-      JSON.stringify([
-        input.feature,
-        input.surfaceId ?? null,
-        input.actionId ?? null,
-        input.projectFeatures ?? null,
-        input.projectInvariants ?? null,
-        input.language ?? null,
-        input.exercisingActionIds ? [...input.exercisingActionIds] : null,
-        input.limit ?? null
-      ])
-    )
-    .digest('hex');
+const digest = (value: unknown): string =>
+  createHash('sha1').update(JSON.stringify(value)).digest('hex');
 
-export const runScenariosUseCase = () => {
+/** A model as the key tells it: whole, or by a digest read once (stableModels). */
+type ModelTeller = (model: object) => unknown;
+
+const runKey = (input: RunScenariosInput, told: ModelTeller = (model) => model): string =>
+  digest([
+    told(input.feature),
+    input.surfaceId ?? null,
+    input.actionId ?? null,
+    input.projectFeatures ? input.projectFeatures.map(told) : null,
+    input.projectInvariants ? told(input.projectInvariants) : null,
+    input.language ?? null,
+    input.exercisingActionIds ? [...input.exercisingActionIds] : null,
+    input.limit ?? null
+  ]);
+
+export type RunScenariosOptions = {
+  /**
+   * The caller hands the same feature objects and the same lists of project
+   * invariants to every run of this runner, and changes none while the runner
+   * lives (one comparison of a project before and after a change). Each is
+   * then read once to tell it from another: telling a run from the others
+   * read the whole project again at every feature, half the time of a
+   * comparison on a large project.
+   */
+  readonly stableModels?: boolean;
+};
+
+export const runScenariosUseCase = (options: RunScenariosOptions = {}) => {
+  const digests = new WeakMap<object, string>();
+  const byDigest: ModelTeller = (model) => {
+    let known = digests.get(model);
+    if (known === undefined) {
+      known = digest(model);
+      digests.set(model, known);
+    }
+    return known;
+  };
   return (input: RunScenariosInput): RunScenariosOutput => {
-    const key = runKey(input);
+    const key = options.stableModels ? runKey(input, byDigest) : runKey(input);
     const known = runs.get(key);
     if (known) return known;
     const output = runAll(input);
@@ -698,6 +716,7 @@ const runAll = (input: RunScenariosInput): RunScenariosOutput => {
     const exercising = input.exercisingActionIds;
     const limit = input.limit ?? Number.POSITIVE_INFINITY;
     let truncated = false;
+    let seedOtherFeatures: StartingSeed | undefined;
     for (const surface of input.feature.surfaces) {
       if (input.surfaceId && surface.id !== input.surfaceId) continue;
       for (const action of surface.actions) {
@@ -710,6 +729,10 @@ const runAll = (input: RunScenariosInput): RunScenariosOutput => {
             continue;
           }
           try {
+            seedOtherFeatures ??= otherFeaturesSeed(
+              input.feature,
+              (input.projectInvariants ?? []).length > 0 ? input.projectFeatures : undefined
+            );
             results.push(
               runOne(
                 surface,
@@ -717,6 +740,7 @@ const runAll = (input: RunScenariosInput): RunScenariosOutput => {
                 scenario,
                 input.feature,
                 input.projectFeatures,
+                seedOtherFeatures,
                 input.language,
                 input.projectInvariants ?? []
               )
