@@ -32,7 +32,8 @@ export async function compareBehavior(host: ProverHost, input: BehaviorChangeInp
   const owner = input.projectId ? await host.projects.get(input.projectId) : await host.projects.owning(featureId);
   if (input.projectId && !owner) throw new Error(`Project ${input.projectId} could not be loaded.`);
   const snapshot = await composeProjectChange(host, { ...input, featureId, before, after: tried.after, owner });
-  const run = runScenariosUseCase();
+  // One snapshot per side, compared in one go: each model is told from the others once.
+  const run = runScenariosUseCase({ stableModels: true });
   const decisions = (f: Feature) => f.surfaces.flatMap((s) => s.actions.flatMap((a) => analyzeActionDecisions(a).map((finding) => ({
     kind: finding.kind, severity: finding.severity,
     on: `${a.id}:${finding.rulePositions.map((p) => a.rules[p - 1]?.id ?? p).join(',')}`,

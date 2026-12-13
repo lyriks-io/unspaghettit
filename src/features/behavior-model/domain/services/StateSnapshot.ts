@@ -73,6 +73,54 @@ export const seedOtherFeatureDefaults = (
 };
 
 /**
+ * seedOtherFeatureDefaults prepared once for many snapshots: a run of one
+ * feature seeds every scenario with the same other features, and walking
+ * every state of the project for each scenario took most of a project run.
+ * A declaration only reads and writes under the first segment of its path, so
+ * what a snapshot does not set at all is filled once, here, and a snapshot
+ * then pays only for the roots it sets itself. The answer is the one
+ * seedOtherFeatureDefaults gives, key order included; the objects filled
+ * here are shared by every snapshot seeded, and are never written into.
+ */
+export const otherFeatureSeeder = (
+  own: readonly StateDefinition[],
+  others: readonly StateDefinition[]
+): ((snapshot: StateSnapshot) => StateSnapshot) => {
+  const ownPaths = new Set(own.map((def) => String(def.path)));
+  const seeded = startingDeclarations(own, others).filter((def) => !ownPaths.has(String(def.path)));
+  if (seeded.length === 0) return (snapshot) => snapshot;
+  const byRoot = new Map<string, StateDefinition[]>();
+  for (const def of seeded) {
+    const root = splitPath(def.path)[0] as string;
+    const declared = byRoot.get(root);
+    if (declared) declared.push(def);
+    else byRoot.set(root, [def]);
+  }
+  const whole = fillMissing({}, seeded);
+  const wholeRoots = Object.keys(whole);
+  return (snapshot) => {
+    const set = Object.keys(snapshot);
+    if (set.length === 0) return whole;
+    const taken = new Set(set);
+    const out: { [k: string]: StateValue } = {};
+    let changed = false;
+    for (const key of set) {
+      const value = snapshot[key] as StateValue;
+      const declared = byRoot.get(key);
+      const filled = declared ? (fillMissing({ [key]: value }, declared)[key] as StateValue) : value;
+      if (filled !== value) changed = true;
+      out[key] = filled;
+    }
+    for (const key of wholeRoots) {
+      if (taken.has(key)) continue;
+      out[key] = whole[key] as StateValue;
+      changed = true;
+    }
+    return changed ? out : snapshot;
+  };
+};
+
+/**
  * Fill paths declared in `definitions` that are missing from `snapshot` with
  * their `defaultValue`. Existing values (including `null`) are preserved.
  * Used by the simulator so callers may pass partial snapshots without

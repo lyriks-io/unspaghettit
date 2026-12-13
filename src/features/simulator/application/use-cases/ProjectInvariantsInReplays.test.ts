@@ -111,6 +111,17 @@ describe('every replay of the examples holds the project invariants', () => {
     expect(out.results.every((r) => r.pass)).toBe(true);
   });
 
+  it('a runner told its models do not change answers the same, and tells another model apart', () => {
+    const stable = runScenariosUseCase({ stableModels: true });
+    const input = { feature: shipping, projectFeatures: [payments], projectInvariants: [paidBeforeShipped] };
+    expect(stable(input)).toEqual(run(input));
+    // The same feature read again answers from the run kept for it.
+    expect(stable(input)).toBe(stable(input));
+    // Another model of the payments, captured from the start: the unpaid order no longer exists.
+    const captured = feature('payments', [decl('payment.captured', 'boolean', true)], []);
+    expect(stable({ ...input, projectFeatures: [captured] }).results.every((r) => r.pass)).toBe(true);
+  });
+
   it('a dry run of the action is refused on the project invariant', () => {
     const result = simulateActionUseCase()({
       feature: shipping,
