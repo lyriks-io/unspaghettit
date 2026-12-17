@@ -148,7 +148,7 @@ describe('criteriaEvidenceFromIndex', () => {
     ]);
   });
 
-  it('keeps the repository an entry names, so its file is read from that repository (EVO-267)', () => {
+  it('keeps the repository an entry names, so its file is read from that repository (EVO-267) [criterion:ac-leaf-7b2c829d-a41e-4174-b536-490160d9dd16]', () => {
     const { evidence } = criteriaEvidenceFromIndex(feature, {
       'criterion:ice': {
         status: 'implemented',

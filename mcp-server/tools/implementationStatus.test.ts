@@ -204,7 +204,7 @@ describe('entryToLocation', () => {
     expect(loc.line).toBe(6);
   });
 
-  it('keeps the repository an entry names on its place of code (EVO-267)', () => {
+  it('keeps the repository an entry names on its place of code (EVO-267) [criterion:ac-leaf-7b2c829d-a41e-4174-b536-490160d9dd16]', () => {
     const entry = { status: 'implemented' as const, repository: 'acme/engine', file: 'src/freeze.ts', line: 3, signature: 'export function freeze(pond) {' };
     expect(entryToLocation(entry)).toEqual({ repository: 'acme/engine', file: 'src/freeze.ts', line: 3, snippet: 'export function freeze(pond) {' });
     expect(entryToLocation({ ...entry, repository: undefined })).not.toHaveProperty('repository');

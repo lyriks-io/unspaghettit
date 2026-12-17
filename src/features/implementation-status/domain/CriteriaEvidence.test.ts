@@ -159,7 +159,7 @@ describe('criteriaEvidenceReport', () => {
     });
   });
 
-  it('shows the repository a record names, before its file (EVO-267)', () => {
+  it('shows the repository a record names, before its file (EVO-267) [criterion:ac-leaf-7b2c829d-a41e-4174-b536-490160d9dd16]', () => {
     const report = criteriaEvidenceReport(feature, {
       criteria: [record('c3', { repository: 'acme/engine', file: 'src/mud.ts' })]
     });
