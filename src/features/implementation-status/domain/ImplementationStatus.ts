@@ -62,6 +62,8 @@ export const SURFACE_SCOPED_ENTITY_TYPES: readonly EntityType[] = [
  * leaving the feature.
  */
 export type TagLocation = {
+  /** The repository `file` lives in (owner/name), when the index entry names one (EVO-267). */
+  readonly repository?: string;
   readonly file: string;
   readonly line?: number;
   readonly snippet?: string;
