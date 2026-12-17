@@ -172,6 +172,8 @@ export const criteriaEvidenceFromIndex = (
     evidence.push({
       criterionId,
       status: entry.status === 'partial' ? 'partial' : 'implemented',
+      // The repository the entry names travels with it: its file and test files are read from that repository's root (EVO-267).
+      ...(isText(entry.repository) ? { repository: entry.repository } : {}),
       ...(isText(entry.file) ? { file: entry.file } : {}),
       ...(typeof entry.line === 'number' && entry.line > 0 ? { line: entry.line } : {}),
       ...(isText(entry.signature) ? { signature: entry.signature } : {}),

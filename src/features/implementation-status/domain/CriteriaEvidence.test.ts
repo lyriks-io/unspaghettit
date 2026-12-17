@@ -159,6 +159,14 @@ describe('criteriaEvidenceReport', () => {
     });
   });
 
+  it('shows the repository a record names, before its file (EVO-267)', () => {
+    const report = criteriaEvidenceReport(feature, {
+      criteria: [record('c3', { repository: 'acme/engine', file: 'src/mud.ts' })]
+    });
+    expect(report.criteria[2]).toMatchObject({ indexed: true, repository: 'acme/engine', file: 'src/mud.ts' });
+    expect(report.criteria[0]).not.toHaveProperty('repository');
+  });
+
   it('leaves out a record whose criterion is gone, and counts it', () => {
     const report = criteriaEvidenceReport(feature, {
       criteria: [record('c1'), record('removed-1'), record('removed-2')]

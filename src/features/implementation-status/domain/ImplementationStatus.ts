@@ -293,6 +293,8 @@ export type CriterionEvidence = {
   readonly key: string;
   /** A `missing` entry is never kept: it removes the record instead. */
   readonly status: 'implemented' | 'partial';
+  /** The repository its code and tests live in (owner/name), when not the one holding the index (EVO-267). */
+  readonly repository?: string;
   readonly file?: string;
   readonly line?: number;
   readonly signature?: string;
