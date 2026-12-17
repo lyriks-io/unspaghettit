@@ -7,6 +7,8 @@ export type IndexEntryStatus = 'implemented' | 'partial' | 'missing';
 
 export type IndexEntry = {
   readonly status: IndexEntryStatus;
+  /** The repository the code lives in (owner/name), when not the one holding the index; `file` is then relative to its root (EVO-267). */
+  readonly repository?: string;
   /** Relative path from the repo root (or the folder containing .unspa.json). */
   readonly file: string;
   readonly line: number;

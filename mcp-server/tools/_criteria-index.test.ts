@@ -148,6 +148,28 @@ describe('criteriaEvidenceFromIndex', () => {
     ]);
   });
 
+  it('keeps the repository an entry names, so its file is read from that repository (EVO-267) [criterion:ac-leaf-7b2c829d-a41e-4174-b536-490160d9dd16]', () => {
+    const { evidence } = criteriaEvidenceFromIndex(feature, {
+      'criterion:ice': {
+        status: 'implemented',
+        repository: 'acme/engine',
+        file: 'src/ice.ts',
+        verification: { kind: 'unit', files: ['src/ice.test.ts'], lastResult: result(true) }
+      },
+      'criterion:mud': { repository: '', file: 'mud.ts' }
+    });
+    expect(evidence).toEqual([
+      {
+        criterionId: 'ice',
+        status: 'implemented',
+        repository: 'acme/engine',
+        file: 'src/ice.ts',
+        verification: { kind: 'unit', files: ['src/ice.test.ts'], lastResult: result(true) }
+      },
+      { criterionId: 'mud', status: 'implemented', file: 'mud.ts' }
+    ]);
+  });
+
   it('names a missing entry for removal, and says nothing of a criterion the index does not name', () => {
     const { evidence, missing } = criteriaEvidenceFromIndex(feature, {
       'criterion:silent': { status: 'missing', file: 'gone.test.ts' },

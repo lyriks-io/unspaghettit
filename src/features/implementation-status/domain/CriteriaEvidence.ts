@@ -33,6 +33,8 @@ export type CriterionEvidenceRow = {
   readonly state: CriterionEvidenceState;
   /** True when the criterion changed after the spec version its check was written against. */
   readonly stale: boolean;
+  /** The repository its code and tests live in (owner/name), when the index entry names one (EVO-267). */
+  readonly repository?: string;
   readonly file?: string;
   readonly line?: number;
   readonly verification?: CriterionVerification;
@@ -101,6 +103,7 @@ export const criteriaEvidenceReport = (
       indexed: record !== undefined,
       state: criterionEvidenceState(record),
       stale: record !== undefined && isCriterionEvidenceStale(feature, record),
+      ...(record?.repository !== undefined ? { repository: record.repository } : {}),
       ...(record?.file !== undefined ? { file: record.file } : {}),
       ...(record?.line !== undefined ? { line: record.line } : {}),
       ...(record?.verification !== undefined ? { verification: record.verification } : {}),

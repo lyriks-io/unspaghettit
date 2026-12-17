@@ -216,6 +216,18 @@ export const entryToLocation = (
   repoRoot?: string,
   cache?: FileCache
 ): TagLocation => {
+  const location = locationInRepository(entry, repoRoot, cache);
+  // The repository an entry names travels with its place of code (EVO-267).
+  return typeof entry.repository === 'string' && entry.repository.trim()
+    ? { repository: entry.repository.trim(), ...location }
+    : location;
+};
+
+const locationInRepository = (
+  entry: IndexEntry,
+  repoRoot?: string,
+  cache?: FileCache
+): TagLocation => {
   const indexedLine = entry.line > 0 ? entry.line : undefined;
   // With no checkout, the entry's signature (one real line captured at seed
   // time) is the only code evidence available; an entry without one has none,
