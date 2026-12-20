@@ -158,6 +158,7 @@ describe('MCP server', () => {
       'attach_source_file',
       'attach_source_path',
       'classify_source',
+      'compare_behavior',
       'create_feature',
       'create_project',
       'declare_core_feature',
