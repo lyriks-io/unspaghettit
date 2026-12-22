@@ -3,6 +3,8 @@ import ts from 'typescript-eslint';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import prettier from 'eslint-config-prettier';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Flat ESLint config (ESLint 9). Type-checking is owned by `npm run check`
@@ -16,17 +18,20 @@ import prettier from 'eslint-config-prettier';
  * Prettier — ESLint never fights the formatter.
  */
 // The layers of a feature, enforced: a dependency points inward. What breaks the
-// rule today is listed here, and these lists only shrink.
+// rule today is listed here, and these lists only shrink. An entry marked
+// "through an entry" reaches an outer layer of ANOTHER feature through that
+// feature's public entry, which the import pattern alone cannot see: the debt is
+// real and stays listed until the dependency is turned around.
 const DOMAIN_LAYER_DEBT = [
   'src/features/lyriks-community/domain/upgradeOffer.ts',
-  'src/features/verification/domain/aggregateVerdict.ts',
-  'src/features/verification/domain/proofChecks.ts'
+  // through an entry: the run result types of simulator/application.
+  'src/features/verification/domain/aggregateVerdict.ts'
 ];
 const APPLICATION_LAYER_DEBT = [
   'src/features/behavior-digest/application/digestComposition.ts',
   'src/features/diagram-projection/application/projectionComposition.ts',
-  'src/features/mcp-tools/application/tools/getDigest.ts',
-  'src/features/solver/application/ProveFeature.ts'
+  // through an entry: behavior-digest's markdown exporter (infrastructure).
+  'src/features/mcp-tools/application/tools/getDigest.ts'
 ];
 const PRESENTATION_LAYER_DEBT = [
   'src/features/app-shell/presentation/resetLocalData.ts',
@@ -37,11 +42,86 @@ const PRESENTATION_LAYER_DEBT = [
   'src/features/diagram-projection/presentation/components/ProjectionViewer.svelte',
   'src/features/global-search/presentation/stores/globalSearchStore.svelte.ts',
   'src/features/library/presentation/components/LibraryDialog.svelte',
+  // through an entry: tutorial's first feature tour (infrastructure).
   'src/features/projects/presentation/components/ProjectsIndex.svelte',
   'src/features/projects/presentation/services/projectBundleClient.ts',
   'src/features/tutorial/presentation/components/GettingStartedBanner.svelte',
   'src/features/tutorial/presentation/stores/tourStore.svelte.ts'
 ];
+// A feature reaches another one only through its public entries: `$features/<name>`
+// (index.ts), `$features/<name>/ui` (its Svelte components and stores) and, from a
+// test, `$features/<name>/testing` (the adapters and seeded models its tests share).
+// A feature never imports its own entries: inside a feature, files import each other.
+// What breaks the rule today is listed here, and this list only shrinks.
+const FEATURE_API_DEBT = [];
+const FEATURES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src', 'features');
+const ENTRIES = new Set(['', 'index', 'index.ts', 'ui', 'ui.ts']);
+const TEST_ENTRIES = new Set(['testing', 'testing.ts']);
+const featureOf = (absolute) => {
+  const relative = path.relative(FEATURES_DIR, absolute);
+  if (relative.startsWith('..') || path.isAbsolute(relative)) return null;
+  const [feature, ...rest] = relative.split(path.sep);
+  return { feature, rest: rest.join('/') };
+};
+const featureBoundaries = {
+  rules: {
+    'public-api': {
+      meta: {
+        type: 'problem',
+        schema: [],
+        messages: {
+          internal:
+            "Import the {{feature}} feature through its public entry ('$features/{{feature}}', '$features/{{feature}}/ui', or '$features/{{feature}}/testing' from a test), not '{{source}}'.",
+          testingFromCode:
+            "'$features/{{feature}}/testing' holds test fixtures: production code imports '$features/{{feature}}'.",
+          ownEntry:
+            "A feature does not import its own public entry ('{{source}}'): import the file inside the feature."
+        }
+      },
+      create(context) {
+        const file = context.filename;
+        const from = featureOf(file);
+        if (!from) return {};
+        const isTest =
+          /\.(test|spec)\.ts$/.test(file) || file.includes(`${path.sep}__tests__${path.sep}`);
+        const check = (node, source) => {
+          if (typeof source !== 'string') return;
+          let target;
+          if (source === '$features' || source.startsWith('$features/'))
+            target = path.join(FEATURES_DIR, source.slice('$features'.length));
+          else if (source.startsWith('.')) target = path.resolve(path.dirname(file), source);
+          else return;
+          const to = featureOf(target);
+          if (!to || !to.feature) return;
+          if (to.feature === from.feature) {
+            if (
+              source.startsWith('$features/') &&
+              (ENTRIES.has(to.rest) || TEST_ENTRIES.has(to.rest))
+            )
+              context.report({ node, messageId: 'ownEntry', data: { source } });
+            return;
+          }
+          if (ENTRIES.has(to.rest)) return;
+          if (TEST_ENTRIES.has(to.rest)) {
+            if (!isTest)
+              context.report({ node, messageId: 'testingFromCode', data: { feature: to.feature } });
+            return;
+          }
+          context.report({ node, messageId: 'internal', data: { feature: to.feature, source } });
+        };
+        const fromSource = (node) => check(node.source, node.source?.value);
+        return {
+          ImportDeclaration: fromSource,
+          ExportNamedDeclaration: fromSource,
+          ExportAllDeclaration: fromSource,
+          ImportExpression: (node) => check(node.source, node.source?.value),
+          TSImportType: (node) => check(node, node.argument?.literal?.value ?? node.argument?.value)
+        };
+      }
+    }
+  }
+};
+
 const inward = (files, debt, group, message) => ({
   files,
   ignores: ['**/*.test.ts', ...debt],
@@ -121,22 +201,32 @@ export default ts.config(
       'svelte/no-unused-svelte-ignore': 'off'
     }
   },
+  {
+    files: ['src/features/**/*.ts', 'src/features/**/*.svelte'],
+    ignores: FEATURE_API_DEBT,
+    plugins: { features: featureBoundaries },
+    rules: { 'features/public-api': 'error' }
+  },
   inward(
     ['src/features/*/domain/**/*.ts'],
     DOMAIN_LAYER_DEBT,
-    ['**/application/**', '**/infrastructure/**', '**/presentation/**'],
+    ['**/application/**', '**/infrastructure/**', '**/presentation/**', '$features/*/ui'],
     'A domain depends on no outer layer.'
   ),
   inward(
     ['src/features/*/application/**/*.ts'],
     APPLICATION_LAYER_DEBT,
-    ['**/infrastructure/**', '**/presentation/**'],
+    ['**/infrastructure/**', '**/presentation/**', '$features/*/ui'],
     'An application layer reaches infrastructure through a port.'
   ),
   inward(
     ['src/features/*/presentation/**/*.ts', 'src/features/*/presentation/**/*.svelte'],
     PRESENTATION_LAYER_DEBT,
-    ['**/infrastructure/**', '!$shared/infrastructure/container', '!$shared/infrastructure/browserContainer'],
+    [
+      '**/infrastructure/**',
+      '!$shared/infrastructure/container',
+      '!$shared/infrastructure/browserContainer'
+    ],
     'Presentation reaches infrastructure through the container.'
   )
 );
