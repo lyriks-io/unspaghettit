@@ -1,15 +1,17 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { withBase } from '$shared/routing/appBase';
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
-  import { isHosted } from '$features/lyriks-community/presentation/hostProduct';
-  import TutorialSection from "$features/tutorial/presentation/components/TutorialSection.svelte";
-  import CodeBlock from "$features/tutorial/presentation/components/CodeBlock.svelte";
-  import Callout from "$features/tutorial/presentation/components/Callout.svelte";
-  import { runLoadSamplesFlow } from "$features/behavior-model/presentation/loadSamplesFlow";
-  import { tourStore } from "$features/tutorial/presentation/stores/tourStore.svelte";
-  import { firstFeatureTour } from "$features/tutorial/infrastructure/tours/firstFeatureTour";
-
+  import { pageTitle } from '$features/app-shell/ui';
+  import { isHosted } from '$features/lyriks-community/ui';
+  import {
+    TutorialSection,
+    CodeBlock,
+    Callout,
+    tourStore,
+    firstFeatureTour
+  } from '$features/tutorial/ui';
+      import { runLoadSamplesFlow } from '$features/behavior-model/ui';
+    
   function startInteractiveTour(): void {
     tourStore.start(firstFeatureTour);
   }

@@ -1,13 +1,15 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import {
+  type Project,
+  type ProjectId,
+  getProjectUseCase,
+  saveProjectUseCase,
+  deleteProjectUseCase
+} from '$features/projects';
 import { systemClock } from '$shared/domain/Clock';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
 import { createSyncAwareProjectRepository } from '$lib/server/syncAwareRepositories';
-import { getProjectUseCase } from '$features/projects/application/use-cases/GetProject';
-import { saveProjectUseCase } from '$features/projects/application/use-cases/SaveProject';
-import { deleteProjectUseCase } from '$features/projects/application/use-cases/DeleteProject';
 
 export const prerender = false;
 

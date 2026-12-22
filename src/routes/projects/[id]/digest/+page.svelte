@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
+  import { pageTitle } from '$features/app-shell/ui';
   import { withBase } from '$shared/routing/appBase';
   import { onDestroy } from 'svelte';
   import { page } from '$app/stores';
-  import { projectStore } from '$features/projects/presentation/stores/projectStore.svelte';
-  import { projectFeaturesStore } from '$features/projects/presentation/stores/projectFeaturesStore.svelte';
-  import { asProjectId } from '$features/projects/domain/value-objects/ids';
-  import DigestView from '$features/behavior-digest/presentation/components/DigestView.svelte';
+  import { projectStore, projectFeaturesStore } from '$features/projects/ui';
+    import { asProjectId } from '$features/projects';
+  import { DigestView } from '$features/behavior-digest/ui';
 
   // Reload when the project id changes, even if SvelteKit reuses this component
   // across a param-only navigation (onMount fires only once).

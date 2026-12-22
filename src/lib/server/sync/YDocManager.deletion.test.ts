@@ -7,7 +7,7 @@ import { YDocManager } from './YDocManager';
 import { HistoryStore } from './historyStore';
 import { loadSnapshotFromDisk } from './snapshotIo';
 import { makeRoomId, ROOM_DOC_MAP, ROOM_DOC_FIELD } from '../../sync/roomId';
-import { assertStateDefinitionsPreserved } from '../../../features/behavior-model/application/services/assertStateDefinitionsPreserved';
+import { assertStateDefinitionsPreserved } from '../../../features/behavior-model';
 
 it('refuses a raw collaborative deletion before broadcasting or persisting it', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'unspa-deletion-'));

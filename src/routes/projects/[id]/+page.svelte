@@ -1,14 +1,12 @@
 <script lang="ts">
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
+  import { pageTitle } from '$features/app-shell/ui';
   import { withBase } from '$shared/routing/appBase';
   import { goto } from '$app/navigation';
   import { onMount, onDestroy } from 'svelte';
   import { page } from '$app/stores';
-  import { projectStore } from '$features/projects/presentation/stores/projectStore.svelte';
-  import { projectFeaturesStore } from '$features/projects/presentation/stores/projectFeaturesStore.svelte';
-  import { asProjectId } from '$features/projects/domain/value-objects/ids';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import ProjectEditor from '$features/projects/presentation/components/ProjectEditor.svelte';
+  import { projectStore, projectFeaturesStore, ProjectEditor } from '$features/projects/ui';
+  import { asProjectId } from '$features/projects';
+  import { asFeatureId } from '$features/behavior-model';
   import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
 
   let unsubscribeSync: (() => void) | null = null;

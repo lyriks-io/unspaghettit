@@ -2,11 +2,10 @@
   import { onMount } from 'svelte';
   import { withBase } from '$shared/routing/appBase';
   import { page } from '$app/stores';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { provenanceStore } from '$features/source-provenance/presentation/stores/provenanceStore.svelte';
-  import SourceViewer from '$features/source-provenance/presentation/components/SourceViewer.svelte';
-
+  import { asFeatureId } from '$features/behavior-model';
+  import { featureStore } from '$features/behavior-model/ui';
+  import { provenanceStore, SourceViewer } from '$features/source-provenance/ui';
+  
   const featureId = $derived($page.params.id ?? '');
 
   onMount(() => {

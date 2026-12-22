@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
-import { verifyFeaturesUseCase } from '$features/verification/application/use-cases/VerifyFeatures';
-import { fileBehavioralIndexReader } from '$features/verification/infrastructure/persistence/FileBehavioralIndexReader';
+import { verifyFeaturesUseCase } from '$features/verification';
+import { fileBehavioralIndexReader } from '$composition/node.server';
 
 export const prerender = false;
 

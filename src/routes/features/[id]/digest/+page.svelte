@@ -1,11 +1,10 @@
 <script lang="ts">
   import { page } from '$app/stores';
   import { withBase } from '$shared/routing/appBase';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { projectContextStore } from '$features/projects/presentation/stores/projectContextStore.svelte';
-  import { setFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
-  import DigestView from '$features/behavior-digest/presentation/components/DigestView.svelte';
+  import { asFeatureId } from '$features/behavior-model';
+  import { featureStore, setFeatureQueueContext } from '$features/behavior-model/ui';
+  import { projectContextStore } from '$features/projects/ui';
+    import { DigestView } from '$features/behavior-digest/ui';
 
   // Provide the queue context for any editor descendant, mirroring the graph view.
   setFeatureQueueContext(projectContextStore);

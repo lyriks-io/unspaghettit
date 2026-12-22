@@ -1,14 +1,13 @@
 <script lang="ts">
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
+  import { pageTitle } from '$features/app-shell/ui';
   import { withBase } from '$shared/routing/appBase';
   import { onDestroy, onMount } from 'svelte';
   import { page } from '$app/stores';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import ProjectionViewer from '$features/diagram-projection/presentation/components/ProjectionViewer.svelte';
-  import { asProjectId } from '$features/projects/domain/value-objects/ids';
-  import { projectFeaturesStore } from '$features/projects/presentation/stores/projectFeaturesStore.svelte';
-  import { projectStore } from '$features/projects/presentation/stores/projectStore.svelte';
-  import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
+  import { asFeatureId } from '$features/behavior-model';
+  import { ProjectionViewer } from '$features/diagram-projection/ui';
+  import { asProjectId } from '$features/projects';
+  import { projectFeaturesStore, projectStore } from '$features/projects/ui';
+    import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
   import { fillViewportHeight } from '$shared/presentation/actions/fillViewportHeight';
 
   let unsubscribeSync: (() => void) | null = null;

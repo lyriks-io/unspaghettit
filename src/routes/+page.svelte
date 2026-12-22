@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
-  import ProjectsIndex from '$features/projects/presentation/components/ProjectsIndex.svelte';
+  import { pageTitle } from '$features/app-shell/ui';
+  import { ProjectsIndex } from '$features/projects/ui';
 </script>
 
 <svelte:head>

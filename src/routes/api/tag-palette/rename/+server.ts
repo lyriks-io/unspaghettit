@@ -7,7 +7,7 @@ import {
   createSyncAwareFeatureRepository,
   createSyncAwareProjectRepository
 } from '$lib/server/syncAwareRepositories';
-import { renameTagUseCase } from '$features/tag-palette/application/use-cases/RenameTag';
+import { renameTagUseCase } from '$features/tag-palette';
 
 export const prerender = false;
 

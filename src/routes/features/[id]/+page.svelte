@@ -2,14 +2,12 @@
   import { onMount } from 'svelte';
   import { withBase } from '$shared/routing/appBase';
   import { page } from '$app/stores';
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
-  import { projectContextStore } from '$features/projects/presentation/stores/projectContextStore.svelte';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import { setFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
-  import FeatureEditor from '$features/behavior-model/presentation/components/FeatureEditor.svelte';
-
+  import { pageTitle } from '$features/app-shell/ui';
+  import { featureStore, setFeatureQueueContext, FeatureEditor } from '$features/behavior-model/ui';
+  import { implementationStatusStore } from '$features/implementation-status/ui';
+  import { projectContextStore } from '$features/projects/ui';
+  import { asFeatureId } from '$features/behavior-model';
+    
   // Composition root: provide the projects-feature queue context to the
   // behavior-model editors via a port they own, so they never import a sibling
   // feature's store directly.

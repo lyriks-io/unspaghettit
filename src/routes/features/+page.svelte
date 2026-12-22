@@ -1,24 +1,27 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
+  import { pageTitle } from '$features/app-shell/ui';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { withBase } from '$shared/routing/appBase';
-  import { featuresStore } from '$features/behavior-model/presentation/stores/featuresStore.svelte';
-  import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
+  import {
+    featuresStore,
+    formatSampleSummary,
+    FeatureCard,
+    NewFeatureForm
+  } from '$features/behavior-model/ui';
+  import { projectsStore } from '$features/projects/ui';
   import { alertDialog, chooseDialog, confirmDialog } from '$shared/presentation/dialogs/dialogStore.svelte';
-  import { formatSampleSummary } from '$features/behavior-model/presentation/loadSamplesMessage';
-  import FeatureCard from '$features/behavior-model/presentation/components/FeatureCard.svelte';
-  import NewFeatureForm from '$features/behavior-model/presentation/components/NewFeatureForm.svelte';
-  import { getBrowserContainer } from '$composition/browserContainer';
-  import { asProjectId, type ProjectId } from '$features/projects/domain/value-objects/ids';
+        import { getBrowserContainer } from '$composition/browserContainer';
+  import { asProjectId, type ProjectId } from '$features/projects';
   import { humanizeTagText, tagKey, type Tag } from '$shared/domain/Tags';
-  import { tagPaletteStore } from '$features/tag-palette/presentation/stores/tagPaletteStore.svelte';
-  import TagFilterSelect, {
-    type TagFilterValue
-  } from '$features/tag-palette/presentation/components/TagFilterSelect.svelte';
-  import ManageTagsDialog from '$features/tag-palette/presentation/components/ManageTagsDialog.svelte';
-
+  import {
+    tagPaletteStore,
+    TagFilterSelect,
+    type TagFilterValue,
+    ManageTagsDialog
+  } from '$features/tag-palette/ui';
+    
   onMount(() => {
     featuresStore.refresh();
     projectsStore.refresh();

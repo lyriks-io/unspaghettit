@@ -1,15 +1,15 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { ProjectBundleV1 } from '$features/projects/domain/entities/ProjectBundle';
+import {
+  type ProjectBundleV1,
+  BundleValidationError,
+  importProjectBundleUseCase
+} from '$features/projects';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
 import {
   createSyncAwareFeatureRepository,
   createSyncAwareProjectRepository
 } from '$lib/server/syncAwareRepositories';
-import {
-  BundleValidationError,
-  importProjectBundleUseCase
-} from '$features/projects/application/use-cases/ImportProjectBundle';
 
 export const prerender = false;
 

@@ -1,15 +1,17 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import writeFileAtomic from 'write-file-atomic';
-import { buildSearchDocs } from '$features/global-search/domain/buildSearchDocs';
-import type {
-  SearchDoc,
-  SearchDomainInput,
-  SearchProjectInput
-} from '$features/global-search/domain/SearchDoc';
-import { JsonFolderFeatureRepository } from '$features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
-import { JsonFolderProjectRepository } from '$features/projects/infrastructure/persistence/JsonFolderProjectRepository';
-import { JsonFolderDomainRepository } from '$features/domains/infrastructure/persistence/JsonFolderDomainRepository';
+import {
+  buildSearchDocs,
+  type SearchDoc,
+  type SearchDomainInput,
+  type SearchProjectInput
+} from '$features/global-search';
+import {
+  JsonFolderFeatureRepository,
+  JsonFolderProjectRepository,
+  JsonFolderDomainRepository
+} from '$composition/node.server';
 import {
   DOMAIN_SUFFIX,
   FEATURE_SUFFIX,

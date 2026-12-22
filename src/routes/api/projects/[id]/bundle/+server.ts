@@ -1,10 +1,8 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { ImplementationStatus } from '$features/implementation-status/domain/ImplementationStatus';
-import type { ProjectBundleV1 } from '$features/projects/domain/entities/ProjectBundle';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import { type Feature, asFeatureId } from '$features/behavior-model';
+import type { ImplementationStatus } from '$features/implementation-status';
+import type { ProjectBundleV1, ProjectId } from '$features/projects';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
 
 export const prerender = false;

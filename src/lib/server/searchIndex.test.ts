@@ -2,24 +2,22 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import {
+  type Feature,
   asActionId,
   asFeatureId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
-import type { Project } from '$features/projects/domain/entities/Project';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import { exportProjectToJson } from '$features/projects/infrastructure/io/ProjectJson';
-import type { Domain } from '$features/domains/domain/entities/Domain';
-import { asDomainId } from '$features/domains/domain/value-objects/ids';
-import { exportDomainToJson } from '$features/domains/infrastructure/io/DomainJson';
+  asSurfaceId,
+  exportFeatureToJson
+} from '$features/behavior-model';
+import { type Project, asProjectId } from '$features/projects';
+import { exportProjectToJson } from '$features/projects/testing';
+import { type Domain, asDomainId } from '$features/domains';
+import { exportDomainToJson } from '$features/domains/testing';
 import {
   featureFilePath,
   projectFilePath
 } from '$shared/infrastructure/persistence/snapshotLayout';
-import type { SearchDoc } from '$features/global-search/domain/SearchDoc';
+import type { SearchDoc } from '$features/global-search';
 import { getSearchIndexFor } from './searchIndex';
 
 const TS = '2026-06-08T00:00:00.000Z';

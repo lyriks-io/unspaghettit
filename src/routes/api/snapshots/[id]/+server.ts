@@ -1,16 +1,18 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import {
+  type Feature,
+  type FeatureId,
+  getFeatureUseCase,
+  saveFeatureUseCase,
+  deleteFeatureUseCase,
+  FeatureValidationError,
+  StateDeletionCommandRequiredError
+} from '$features/behavior-model';
 import { systemClock } from '$shared/domain/Clock';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
 import { createSyncAwareFeatureRepository } from '$lib/server/syncAwareRepositories';
-import { withProjectLibrary } from '$features/projects/infrastructure/persistence/ProjectScopedFeatureRepository';
-import { getFeatureUseCase } from '$features/behavior-model/application/use-cases/GetFeature';
-import { saveFeatureUseCase } from '$features/behavior-model/application/use-cases/SaveFeature';
-import { deleteFeatureUseCase } from '$features/behavior-model/application/use-cases/DeleteFeature';
-import { FeatureValidationError } from '$features/behavior-model/application/use-cases/MutateFeature';
-import { StateDeletionCommandRequiredError } from '$features/behavior-model/application/services/assertStateDefinitionsPreserved';
+import { withProjectLibrary } from '$composition/node.server';
 
 export const prerender = false;
 

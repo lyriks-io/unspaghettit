@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import pkg from '../../../../package.json';
-import { resolveUpdateStatus } from '$features/update-check/infrastructure/updateCheck';
+import { resolveUpdateStatus } from '$composition/node.server';
 
 export const prerender = false;
 

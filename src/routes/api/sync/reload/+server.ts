@@ -7,7 +7,7 @@ import { computeChangeDescriptor } from '$lib/server/sync/changeDescriptor';
 import { currentActiveUser } from '$lib/server/sync/identityRegistry';
 import { loadSnapshotFromDisk } from '$lib/server/sync/snapshotIo';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { asProjectId } from '$features/projects';
 
 export const prerender = false;
 

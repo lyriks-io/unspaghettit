@@ -1,7 +1,5 @@
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { ProjectRepository, Project } from '$features/projects';
+import type { FeatureRepository, Feature } from '$features/behavior-model';
 import { replaceSnapshotViaSync } from '$lib/server/syncBridge';
 
 /**

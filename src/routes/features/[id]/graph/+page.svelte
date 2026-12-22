@@ -2,12 +2,11 @@
   import { onMount } from 'svelte';
   import { withBase } from '$shared/routing/appBase';
   import { page } from '$app/stores';
-  import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
-  import { projectContextStore } from '$features/projects/presentation/stores/projectContextStore.svelte';
-  import { setFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
-  import ProjectionViewer from '$features/diagram-projection/presentation/components/ProjectionViewer.svelte';
+  import { asFeatureId } from '$features/behavior-model';
+  import { featureStore, setFeatureQueueContext } from '$features/behavior-model/ui';
+  import { implementationStatusStore } from '$features/implementation-status/ui';
+  import { projectContextStore } from '$features/projects/ui';
+    import { ProjectionViewer } from '$features/diagram-projection/ui';
   import { fillViewportHeight } from '$shared/presentation/actions/fillViewportHeight';
 
   // Provide the queue context for any editor descendant (e.g. FeatureHeader)

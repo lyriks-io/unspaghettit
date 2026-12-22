@@ -7,17 +7,18 @@
   import AppDialog from '$shared/presentation/dialogs/AppDialog.svelte';
   import FlyingSpaghettiEasterEgg from '$shared/presentation/easter-eggs/FlyingSpaghettiEasterEgg.svelte';
   import SyncToast from '$shared/presentation/toast/SyncToast.svelte';
-  import TourOverlay from '$features/tutorial/presentation/components/TourOverlay.svelte';
-  import GettingStartedBanner from '$features/tutorial/presentation/components/GettingStartedBanner.svelte';
-  import FloatingQueueWidget from '$features/implementation-queue/presentation/components/FloatingQueueWidget.svelte';
-  import AppHeader from '$features/app-shell/presentation/components/AppHeader.svelte';
-  import UpdateBanner from '$features/update-check/presentation/components/UpdateBanner.svelte';
-  import LyriksCommunitySplash from '$features/lyriks-community/presentation/components/LyriksCommunitySplash.svelte';
-  import { bootstrapDashboard } from '$features/app-shell/presentation/bootstrapDashboard';
-  import { isBuilderRoute } from '$features/app-shell/presentation/routeContext';
+  import { TourOverlay, GettingStartedBanner } from '$features/tutorial/ui';
+  import { FloatingQueueWidget } from '$features/implementation-queue/ui';
+  import {
+    AppHeader,
+    bootstrapDashboard,
+    isBuilderRoute,
+    withPersistentNavigationParams
+  } from '$features/app-shell/ui';
+  import { UpdateBanner } from '$features/update-check/ui';
+  import { LyriksCommunitySplash } from '$features/lyriks-community/ui';
   import { isEmbedded } from '$features/app-shell';
   import { themeStore } from '$lib/theme/themeStore.svelte';
-  import { withPersistentNavigationParams } from '$features/app-shell/presentation/navigationContext';
   import '../app.css';
 
   let { children } = $props();

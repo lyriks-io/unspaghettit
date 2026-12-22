@@ -16,31 +16,20 @@
  * alias config of their own.
  */
 
-export { computeFeatureMaturity } from '$features/maturity/domain/computeFeatureMaturity';
-export type {
-  FeatureMaturity,
-  MaturityBreakdownEntry
-} from '$features/maturity/domain/computeFeatureMaturity';
-export type {
-  MaturityIssue,
-  MaturityReport,
-  MaturitySeverity
-} from '$features/maturity/domain/MaturityReport';
+export { computeFeatureMaturity } from '$features/maturity';
+export type { FeatureMaturity, MaturityBreakdownEntry } from '$features/maturity';
+export type { MaturityIssue, MaturityReport, MaturitySeverity } from '$features/maturity';
 
-export { validateFeature, validateReferenceIntegrity } from '$features/behavior-model/domain/services/FeatureValidator';
-export type { ValidationResult } from '$features/behavior-model/domain/services/validation/shared';
+export { validateFeature, validateReferenceIntegrity } from '$features/behavior-model';
+export type { ValidationResult } from '$features/behavior-model';
 
-export { importFeatureFromJson, exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
+export { importFeatureFromJson, exportFeatureToJson } from '$features/behavior-model';
 
-export {
-  danglingLibraryRefs,
-  resolveLibraryRefs,
-  stripLibraryRefs
-} from '$features/projects/domain/services/projectLibrary';
-export type { LibraryKind } from '$features/projects/domain/services/projectLibrary';
+export { danglingLibraryRefs, resolveLibraryRefs, stripLibraryRefs } from '$features/projects';
+export type { LibraryKind } from '$features/projects';
 
-export type { Feature } from '$features/behavior-model/domain/entities/Feature';
-export type { Disabled } from '$features/behavior-model/domain/entities/Disabled';
+export type { Feature } from '$features/behavior-model';
+export type { Disabled } from '$features/behavior-model';
 
 export {
   DISABLE_REFUSALS,
@@ -52,13 +41,9 @@ export {
   enableElement,
   operativeFeature,
   scenariosLeftOut
-} from '$features/behavior-model/domain/services/DisabledElements';
-export type {
-  DisableableKind,
-  DisabledElement,
-  LeftOutScenario
-} from '$features/behavior-model/domain/services/DisabledElements';
-export type { Project } from '$features/projects/domain/entities/Project';
+} from '$features/behavior-model';
+export type { DisableableKind, DisabledElement, LeftOutScenario } from '$features/behavior-model';
+export type { Project } from '$features/projects';
 
 // The requirement sentences of a model (EARS for rules, statements and goals,
 // Given/When/Then for scenarios), built by a fixed template: one template for
@@ -83,9 +68,6 @@ export {
   refusalLead,
   statesRead,
   words
-} from '$features/behavior-model/domain/services/requirementSentences';
-export type {
-  ActionContext,
-  Constants
-} from '$features/behavior-model/domain/services/requirementSentences';
+} from '$features/behavior-model';
+export type { ActionContext, Constants } from '$features/behavior-model';
 export type { ReportLanguage } from '$shared/language';

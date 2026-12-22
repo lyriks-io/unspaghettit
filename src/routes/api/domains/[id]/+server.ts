@@ -1,12 +1,14 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { Domain } from '$features/domains/domain/entities/Domain';
-import type { DomainId } from '$features/domains/domain/value-objects/ids';
+import {
+  type Domain,
+  type DomainId,
+  getDomainUseCase,
+  saveDomainUseCase,
+  deleteDomainUseCase
+} from '$features/domains';
 import { systemClock } from '$shared/domain/Clock';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';
-import { getDomainUseCase } from '$features/domains/application/use-cases/GetDomain';
-import { saveDomainUseCase } from '$features/domains/application/use-cases/SaveDomain';
-import { deleteDomainUseCase } from '$features/domains/application/use-cases/DeleteDomain';
 
 export const prerender = false;
 

@@ -1,10 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import {
-  createProjectSource,
-  toSourceMeta
-} from '$features/source-provenance/domain/ProjectSource';
+import type { ProjectId } from '$features/projects';
+import { createProjectSource, toSourceMeta } from '$features/source-provenance';
 import { systemClock } from '$shared/domain/Clock';
 import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
 import { getSnapshotRepository } from '$lib/server/snapshotRepository';

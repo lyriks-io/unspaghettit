@@ -1,14 +1,16 @@
-import { JsonFolderFeatureRepository } from '$features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
+import {
+  JsonFolderFeatureRepository,
+  JsonFolderImplementationStatusRepository,
+  JsonFolderProvenanceRepository,
+  JsonFolderProjectSourceRepository,
+  migrateEmbeddedSourceDocsAndLog,
+  JsonFolderProjectRepository,
+  JsonFolderDomainRepository,
+  JsonFileTagPaletteRepository,
+  withProjectLibrary
+} from '$composition/node.server';
 import { discoverSnapshotDirectory } from '$shared/infrastructure/persistence/snapshotDiscovery';
-import { JsonFolderImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/JsonFolderImplementationStatusRepository';
-import { JsonFolderProvenanceRepository } from '$features/source-provenance/infrastructure/persistence/JsonFolderProvenanceRepository';
-import { JsonFolderProjectSourceRepository } from '$features/source-provenance/infrastructure/persistence/JsonFolderProjectSourceRepository';
-import { migrateEmbeddedSourceDocsAndLog } from '$features/source-provenance/infrastructure/persistence/migrateEmbeddedSourceDocs';
-import { JsonFolderProjectRepository } from '$features/projects/infrastructure/persistence/JsonFolderProjectRepository';
-import { JsonFolderDomainRepository } from '$features/domains/infrastructure/persistence/JsonFolderDomainRepository';
-import { JsonFileTagPaletteRepository } from '$features/tag-palette/infrastructure/persistence/JsonFileTagPaletteRepository';
-import { withProjectLibrary } from '$features/projects/infrastructure/persistence/ProjectScopedFeatureRepository';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
+import type { FeatureRepository } from '$features/behavior-model';
 import {
   fileNamingFromEnv,
   migrateFlatLayoutAndLog

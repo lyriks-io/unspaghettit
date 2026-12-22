@@ -1,31 +1,27 @@
 <script lang="ts">
-  import { pageTitle } from '$features/app-shell/presentation/pageTitle';
+  import { pageTitle } from '$features/app-shell/ui';
   import { withBase } from '$shared/routing/appBase';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { featuresStore } from '$features/behavior-model/presentation/stores/featuresStore.svelte';
-  import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
+  import { featuresStore } from '$features/behavior-model/ui';
+  import { projectsStore } from '$features/projects/ui';
   import { getBrowserContainer } from '$composition/browserContainer';
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Action } from '$features/behavior-model/domain/entities/Action';
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-  import type { Project } from '$features/projects/domain/entities/Project';
-  import type { ProjectAggregateRead } from '$features/projects/application/use-cases/GetProjectAggregate';
-  import { asProjectId } from '$features/projects/domain/value-objects/ids';
   import {
+    type Feature,
+    type Action,
+    type Surface,
     asFeatureId,
     asActionId,
-    asSurfaceId
-  } from '$features/behavior-model/domain/value-objects/ids';
-  import {
+    asSurfaceId,
     asStatePath,
     writePath,
     type StatePath,
-    type StateSnapshot
-  } from '$features/behavior-model/domain/value-objects/StatePath';
-  import { exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
-  import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-  import {
+    type StateSnapshot,
+    exportFeatureToJson,
+    type ParameterValues
+  } from '$features/behavior-model';
+      import { type Project, type ProjectAggregateRead, asProjectId } from '$features/projects';
+              import {
     estimateTokens,
     listFeaturesTool,
     getFeatureIndexTool,
@@ -34,8 +30,8 @@
     findStateReferencesTool,
     dryRunSimulateTool,
     scoreFeatureTool
-  } from '$features/mcp-tools/application/tools';
-  import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
+  } from '$features/mcp-tools';
+  import { runScenariosUseCase } from '$features/simulator';
 
   // Project-scoped MCP playground. The project comes from the route
   // (/projects/[id]/mcp), so unlike the old global /mcp page there is no

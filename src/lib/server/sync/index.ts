@@ -1,4 +1,7 @@
 import { YDocManager } from './YDocManager';
+// vite.config.ts loads this module through its own bundler, which resolves no path alias:
+// the public entry of behavior-model reaches modules that import through `$features`, so
+// this file imports the one guard it needs by its relative path.
 import { assertStateDefinitionsPreserved } from '../../../features/behavior-model/application/services/assertStateDefinitionsPreserved';
 import { hostOwnsStateDeletion } from '../hostIntegration';
 import { HistoryStore } from './historyStore';
