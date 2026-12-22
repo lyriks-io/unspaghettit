@@ -154,7 +154,7 @@ const withCrossRefs = (op: Op, refs: Refs): Op => {
     const { valueSetRef, ...rest } = target;
     const resolved = { ...rest, valueSetId: refId(refs, valueSetRef, 'valueSetRef') };
     if (holder) set({ [holder]: resolved });
-    else next = { ...(resolved as Op), kind: op.kind };
+    else next = { ...(resolved as unknown as Op), kind: op.kind };
   }
   if (next.effect !== undefined) set({ effect: effectWithRefs(next.effect, refs) });
   const rule = next.rule as Record<string, unknown> | undefined;

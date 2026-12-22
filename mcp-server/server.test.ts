@@ -1657,7 +1657,7 @@ describe('MCP server', () => {
     expect(result.ok).toBe(true);
 
     const persisted = await repo.get(created.id as never);
-    const step = persisted?.surfaces[0]?.actions[1]?.scenarios[0]?.steps?.[0];
+    const step = persisted?.surfaces[0]?.actions[1]?.scenarios?.[0]?.steps?.[0];
     expect(step?.actionId).toBe(result.refs.first);
     expect(step?.surfaceId).toBe(result.refs.screen);
     await server.close();
@@ -4659,7 +4659,7 @@ describe('MCP server', () => {
     ) as { ok: boolean; id: string; rewrittenFeatures: readonly string[] };
     expect(promoted.ok).toBe(true);
     // All three features were collapsed onto the one canonical definition.
-    expect(promoted.rewrittenFeatures.sort()).toEqual(
+    expect([...promoted.rewrittenFeatures].sort()).toEqual(
       [dataModelId, checkoutId, fulfilmentId].sort()
     );
 

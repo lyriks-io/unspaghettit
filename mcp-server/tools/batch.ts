@@ -268,7 +268,7 @@ export const registerBatchTool = (deps: ToolDeps): void => {
             return errorText('apply_batch requires `featureId` when passing `operations`.');
           }
           featureId = await expandFeatureId(repo, featureId);
-          ops = operations as readonly Op[];
+          ops = operations as unknown as readonly Op[];
         }
         const current = await repo.get(asFeatureId(featureId));
         if (!current) throw new FeatureNotFoundError(featureId);

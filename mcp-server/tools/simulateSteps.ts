@@ -208,7 +208,7 @@ export const registerSimulateStepsTool = ({ server, repo, readings, projectRepo,
       let batch: Record<string, unknown> | undefined;
       if (operations && operations.length > 0) {
         try {
-          const ops = operations as readonly Op[];
+          const ops = operations as unknown as readonly Op[];
           const taken = collectFeatureEntityIds(base);
           const recorder = recordingIdGenerator(
             replayingIdGenerator(input.mintedIds ?? [], ids, (id) => taken.has(id))

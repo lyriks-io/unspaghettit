@@ -98,7 +98,7 @@ const setup = async () => {
     call('apply_batch', { featureId: VALIDATION.feature, operations }).then((r) =>
       errored(r) ? { ok: false, error: rawText(r) } : parse<{ ok: boolean; error?: string }>(r)
     );
-  const disable = (elementId: string, reason = ADRIEN.reason) =>
+  const disable = (elementId: string, reason: string = ADRIEN.reason) =>
     batch([{ kind: 'disable_element', elementId, reason, by: ADRIEN.by }]);
   return { client, server, repo, call, batch, disable, prover };
 };

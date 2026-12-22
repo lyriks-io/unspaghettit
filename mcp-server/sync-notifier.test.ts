@@ -18,7 +18,7 @@ const D6 = `http://[::1]:${DEFAULT_DASHBOARD_PORT}`; // uncommon default (IPv6)
 const PROD = 'http://127.0.0.1:3000'; // legacy prod
 const DEV6 = 'http://[::1]:8173'; // legacy dev (IPv6)
 
-const urlOf = (call: unknown[]): string => String(call[0]);
+const urlOf = (call: readonly unknown[] | undefined): string => String(call?.[0]);
 
 let tmpDir: string;
 let endpointFile: string;
@@ -139,7 +139,7 @@ describe('notifySyncReload discovery', () => {
     const { notifySyncReload } = await loadFresh();
     await notifySyncReload('project', 'abc');
 
-    const init = fetchMock.mock.calls[0][1] as RequestInit;
+    const init = (fetchMock.mock.calls[0] as unknown[] | undefined)?.[1] as RequestInit;
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer secret');
   });
 

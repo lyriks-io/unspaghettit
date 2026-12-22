@@ -52,7 +52,7 @@ export const isValidSessionToken = (token: string | null, secret: string): boole
   }
   let actual: Buffer;
   try {
-    actual = b64urlToBuffer(signature);
+    actual = b64urlToBuffer(signature!);
   } catch {
     return false;
   }
@@ -61,7 +61,7 @@ export const isValidSessionToken = (token: string | null, secret: string): boole
   if (!timingSafeEqual(actual, expected)) return false;
 
   try {
-    const claims = JSON.parse(b64urlToBuffer(payload).toString('utf8')) as { exp?: number };
+    const claims = JSON.parse(b64urlToBuffer(payload!).toString('utf8')) as { exp?: number };
     // `exp` is optional in the spec; when present it is authoritative. A token
     // without one stays valid, which matches the host issuing session cookies
     // whose lifetime is carried by the cookie itself.

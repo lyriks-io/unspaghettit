@@ -31,7 +31,7 @@ async function setup(subject = feature('feature-a')) {
   await Promise.all([server.connect(y), client.connect(x)]); opened.push(client, server);
   const ask = async (args: Record<string, unknown>) => {
     const r = await client.callTool({ name: 'compare_behavior', arguments: { featureId: a.id, projectId: 'project', operations: [{ kind: 'update_action', surfaceId: 's-feature-a', actionId: 'a-feature-a', intent: 'Still read.' }], ...args } });
-    return JSON.parse((r.content as { text: string }[])[0].text);
+    return JSON.parse((r.content as { text: string }[])[0]!.text);
   };
   return { repo, a, b, ask };
 }
@@ -77,12 +77,12 @@ describe('request verification without a solver (EVO-200)', () => {
       { id: 'access-state', path: 'access.granted', type: 'boolean', defaultValue: true },
       { id: 'comment-state', path: 'comment.posted', type: 'boolean', defaultValue: false }
     ], actions: [
-      { ...base.surfaces[0].actions[0], name: 'Post a comment',
+      { ...base.surfaces[0]!.actions[0], name: 'Post a comment',
         rules: [{ id: 'r-feature-a', category: 'permissions', condition: { left: 'access.granted', operator: 'is_false' }, effect: { id: 'e-deny', type: 'block_action', reason: 'No access, no comment' } }],
         effects: [{ id: 'post', type: 'set_state', path: 'comment.posted', value: true }],
         scenarios: [{ id: 'no-access-no-comment', name: 'Removed member cannot comment', description: 'Access is removed before the comment.', stateOverrides: [], parameterOverrides: [], expectedStatus: 'blocked', steps: [{ surfaceId: 's-feature-a', actionId: 'remove-access', parameterOverrides: [], expectedAssertions: [], expectedStatus: 'success' }] }]
       },
-      { ...base.surfaces[0].actions[0], id: 'remove-access', name: 'Remove from the list', rules: [{ id: 'allow-remove', category: 'business', effect: { id: 'allow-remove-effect', type: 'allow_action' } }], effects: [{ id: 'remove', type: 'set_state', path: 'access.granted', value: false }], scenarios: [] }
+      { ...base.surfaces[0]!.actions[0], id: 'remove-access', name: 'Remove from the list', rules: [{ id: 'allow-remove', category: 'business', effect: { id: 'allow-remove-effect', type: 'allow_action' } }], effects: [{ id: 'remove', type: 'set_state', path: 'access.granted', value: false }], scenarios: [] }
     ] }] } as unknown as Feature;
     const { ask, repo } = await setup(subject);
     expect(runScenariosUseCase()({ feature: subject }).results).toEqual(expect.arrayContaining([expect.objectContaining({ scenarioId: 'no-access-no-comment', pass: true })]));

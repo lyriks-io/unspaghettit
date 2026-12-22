@@ -3,6 +3,10 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { isIndexSourceError, resolveIndexSource, type IndexSource } from './_index-source';
+import type { RepoContext } from '../server';
+
+/** A repo context that only carries the link path the resolver reads. */
+const linkedAt = (linkPath: string): RepoContext => ({ cwd: '', link: null, linkPath });
 
 const asSource = (value: IndexSource | { readonly error: string }): IndexSource => {
   if (isIndexSourceError(value)) throw new Error(`expected a source, got: ${value.error}`);
@@ -32,7 +36,7 @@ describe('resolveIndexSource', () => {
       'utf8'
     );
 
-    const source = asSource(resolveIndexSource({ linkPath }));
+    const source = asSource(resolveIndexSource(linkedAt(linkPath)));
 
     expect(source.projectId).toBe('proj-1');
     expect(source.repoRoot).toBe(root);
@@ -44,7 +48,7 @@ describe('resolveIndexSource', () => {
 
     const source = asSource(
       resolveIndexSource(
-        { linkPath },
+        linkedAt(linkPath),
         {
           projectId: 'from-caller',
           index: { 'surface:s': { status: 'partial', file: 's.ts', line: 1, signature: 'class S' } }
@@ -84,7 +88,7 @@ describe('resolveIndexSource', () => {
   it('reports an unreadable link file rather than silently returning an empty index', () => {
     writeFileSync(linkPath, 'not json', 'utf8');
 
-    const result = resolveIndexSource({ linkPath });
+    const result = resolveIndexSource(linkedAt(linkPath));
 
     expect(isIndexSourceError(result)).toBe(true);
     expect(isIndexSourceError(result) && result.error).toMatch(/Could not read/);
@@ -93,7 +97,7 @@ describe('resolveIndexSource', () => {
   it('treats a link with no index as empty, not as an error', () => {
     writeFileSync(linkPath, JSON.stringify({ projectId: 'proj-1' }), 'utf8');
 
-    const source = asSource(resolveIndexSource({ linkPath }));
+    const source = asSource(resolveIndexSource(linkedAt(linkPath)));
 
     expect(source.index).toEqual({});
     expect(source.projectId).toBe('proj-1');

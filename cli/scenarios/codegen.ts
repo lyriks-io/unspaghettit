@@ -13,7 +13,9 @@ import {
   isExpression,
   type Disabled,
   operativeFeature,
-  scenariosLeftOut
+  scenariosLeftOut,
+  type ParameterValues,
+  type StateSnapshot
 } from '../../src/features/behavior-model';
 import { simulate } from '../../src/features/simulator';
 import { scenarioTitleToken } from './results';
@@ -363,8 +365,8 @@ export const generateScenarioSpec = (
         const simResult = simulate({
           surface: liveSurface,
           action: liveAction,
-          snapshot: resolved.initialState,
-          parameters: resolved.parameters,
+          snapshot: resolved.initialState as StateSnapshot,
+          parameters: resolved.parameters as ParameterValues,
           featureInvariants: operative.featureInvariants,
           feature: operative
         });

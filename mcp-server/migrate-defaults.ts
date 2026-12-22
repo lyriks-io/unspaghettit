@@ -20,6 +20,7 @@ import {
   type Feature,
   type Parameter,
   type StateDefinition,
+  type StateType,
   type Surface,
   coerceDefaultValue
 } from '../src/features/behavior-model';
@@ -47,7 +48,12 @@ const migrateParameter = (
   p: Parameter
 ): { readonly next: Parameter; readonly changed: boolean } => {
   if (p.defaultValue === undefined) return { next: p, changed: false };
-  const result = coerceDefaultValue(p.defaultValue, p.type, p.enumValues);
+  // A parameter of a format type (date, email, url...) reaches the coercion under
+  // its own name, as it always has. The coercion knows only state types, so such a
+  // default is never accepted and is rewritten to null. Kept as is by this type-only
+  // change: mapping the type through parameterTypeToStateType would change what the
+  // migration writes.
+  const result = coerceDefaultValue(p.defaultValue, p.type as StateType, p.enumValues);
   return {
     next: result.changed ? { ...p, defaultValue: result.value } : p,
     changed: result.changed

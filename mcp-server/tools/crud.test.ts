@@ -45,7 +45,7 @@ const setup = async () => {
 const names = async (repo: InMemoryFeatureRepository, pick: 'resources' | 'personas' | 'events') => {
   const feature = await repo.get(storefrontFeature.id);
   if (!feature) throw new Error('feature vanished');
-  return feature[pick].map((e) => String(e.id));
+  return feature[pick]!.map((e) => String(e.id));
 };
 
 describe('entity CRUD round-trips', () => {
@@ -138,7 +138,7 @@ describe('entity CRUD round-trips', () => {
     const eventIds = async () => {
       const feature = await repo.get(fid);
       if (!feature) throw new Error('feature vanished');
-      return feature.events.map((e) => String(e.id));
+      return feature.events!.map((e) => String(e.id));
     };
 
     const added = parse<{ ok: boolean; id: string }>(
@@ -166,7 +166,7 @@ describe('entity CRUD round-trips', () => {
     );
     expect(updated.ok).toBe(true);
     const feature = await repo.get(fid);
-    expect(feature?.events.find((e) => String(e.id) === added.id)?.description).toContain('partially');
+    expect(feature?.events!.find((e) => String(e.id) === added.id)?.description).toContain('partially');
 
     await client.callTool({
       name: 'remove_event',

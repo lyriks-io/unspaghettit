@@ -9,14 +9,15 @@ import {
 import {
   asAcceptanceCriterionId,
   exportFeatureToJson,
-  importFeatureFromJson
+  importFeatureFromJson,
+  type Disabled
 } from '../../src/features/behavior-model';
 import { buildServer } from '../server';
 import { detectSpecGaps } from './specGaps';
 
 const opened: { close(): Promise<void> }[] = [];
 afterEach(async () => { await Promise.all(opened.splice(0).map((s) => s.close())); });
-const unpack = (result: unknown) => JSON.parse((result as { content: { text: string }[] }).content[0].text);
+const unpack = (result: unknown) => JSON.parse((result as { content: { text: string }[] }).content[0]!.text);
 async function setup() {
   const repo = new InMemoryFeatureRepository();
   const feature = structuredClone({ ...storefrontFeature, acceptanceCriteria: [
@@ -31,8 +32,8 @@ async function setup() {
   const client = new Client({ name: 'criterion-coverage-test', version: '1' });
   await Promise.all([server.connect(b), client.connect(a)]);
   opened.push(client, server);
-  const surface = feature.surfaces[0];
-  const action = surface.actions[0];
+  const surface = feature.surfaces[0]!;
+  const action = surface.actions[0]!;
   const args = { featureId: String(feature.id), surfaceId: String(surface.id), actionId: String(action.id), name: 'Exercise the criterion', description: 'An executable example linked to its requirement.', expectedStatus: 'success' };
   const read = async () => (await repo.get(feature.id))!;
   return { client, repo, feature, surface, action, args, read };
@@ -49,7 +50,7 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
     const { client, args, read } = await setup();
     await client.callTool({ name: 'add_scenario', arguments: { ...args, acceptanceCriterionIds: ['active'] } });
     const linked = await read();
-    const scenario = linked.surfaces[0].actions[0].scenarios!.at(-1)!;
+    const scenario = linked.surfaces[0]!.actions[0]!.scenarios!.at(-1)!;
     expect(scenario.acceptanceCriterionIds).toEqual(['active']);
     expect(uncovered(importFeatureFromJson(exportFeatureToJson(linked)))).toEqual([]);
     const answer = unpack(await client.callTool({ name: 'apply_batch', arguments: { featureId: args.featureId, operations: [{ kind: 'update_scenario', surfaceId: args.surfaceId, actionId: args.actionId, scenarioId: scenario.id, acceptanceCriterionIds: [] }] } }));
@@ -72,12 +73,12 @@ describe('scenario links to acceptance criteria (EVO-202)', () => {
     await client.callTool({ name: 'add_scenario', arguments: { ...args, acceptanceCriterionIds: ['active'] } });
     for (const level of ['scenario', 'action']) {
       const candidate = structuredClone(await read());
-      const action = candidate.surfaces[0].actions[0] as unknown as Record<string, unknown>;
-      const scenario = candidate.surfaces[0].actions[0].scenarios!.at(-1)! as unknown as Record<string, unknown>;
+      const action = candidate.surfaces[0]!.actions[0] as unknown as Record<string, unknown>;
+      const scenario = candidate.surfaces[0]!.actions[0]!.scenarios!.at(-1)! as unknown as Record<string, unknown>;
       (level === 'action' ? action : scenario).disabled = { reason: 'Put aside', at: 'now' };
       expect(uncovered(candidate)).toHaveLength(1);
     }
-    expect(uncovered({ ...(await read()), disabled: { reason: 'Put aside', at: 'now' } })).toEqual([]);
+    expect(uncovered({ ...(await read()), disabled: { reason: 'Put aside', at: 'now' } as Disabled })).toEqual([]);
   });
 
   it('[criterion:ac-leaf-208331a5-bca5-412f-b3db-55d1a9a22f17] several examples cover the same criterion once', async () => {

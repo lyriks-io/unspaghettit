@@ -24,7 +24,7 @@ const tablePath = (serverName: string): string => `mcp_servers.${serverName}`;
  */
 const headerKey = (line: string): string | null => {
   const m = /^\s*\[\[?\s*([^\]]+?)\s*\]\]?\s*$/.exec(line);
-  return m ? m[1].trim() : null;
+  return m ? m[1]!.trim() : null;
 };
 
 /** Does this header belong to our table or one of its sub-tables? */
@@ -75,13 +75,13 @@ export const renderTomlServerBlock = (serverName: string, entry: McpServerEntry)
 
 const trimTrailingEmpty = (arr: readonly string[]): string[] => {
   let end = arr.length;
-  while (end > 0 && arr[end - 1].trim() === '') end -= 1;
+  while (end > 0 && arr[end - 1]!.trim() === '') end -= 1;
   return arr.slice(0, end);
 };
 
 const trimLeadingEmpty = (arr: readonly string[]): string[] => {
   let start = 0;
-  while (start < arr.length && arr[start].trim() === '') start += 1;
+  while (start < arr.length && arr[start]!.trim() === '') start += 1;
   return arr.slice(start);
 };
 
@@ -89,7 +89,7 @@ const trimLeadingEmpty = (arr: readonly string[]): string[] => {
 const findBlock = (lines: readonly string[], name: string): { start: number; end: number } | null => {
   let start = -1;
   for (let i = 0; i < lines.length; i += 1) {
-    if (headerKey(lines[i]) === tablePath(name)) {
+    if (headerKey(lines[i]!) === tablePath(name)) {
       start = i;
       break;
     }
@@ -97,7 +97,7 @@ const findBlock = (lines: readonly string[], name: string): { start: number; end
   if (start === -1) return null;
   let end = lines.length;
   for (let i = start + 1; i < lines.length; i += 1) {
-    const key = headerKey(lines[i]);
+    const key = headerKey(lines[i]!);
     if (key && !belongsToBlock(key, name)) {
       end = i;
       break;

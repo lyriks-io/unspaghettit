@@ -34,7 +34,10 @@ const indexReader = (
   repoContext: ToolDeps['repoContext'],
   inlineIndex?: Record<string, unknown>
 ): BehavioralIndexReader => {
-  if (inlineIndex) return inlineBehavioralIndexReader(inlineIndex);
+  if (inlineIndex)
+    return inlineBehavioralIndexReader(
+      inlineIndex as Parameters<typeof inlineBehavioralIndexReader>[0]
+    );
   return repoContext?.linkPath
     ? fileBehavioralIndexReader({ path: repoContext.linkPath })
     : staticBehavioralIndexReader([]);
