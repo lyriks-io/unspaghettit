@@ -39,6 +39,27 @@ const FEATURE_API_DEBT = [];
 // to the Node runtimes). Server code (CLI, MCP server, lib-entry, scripts) never imports
 // a `ui` entry. What breaks the rule today is listed here, and this list only shrinks.
 const OUTSIDE_API_DEBT = [];
+// A feature never imports the composition root (src/composition): the root wires the
+// features. These stores and host adapters still fetch the browser container
+// themselves (a service locator) instead of receiving what they need; the list only
+// shrinks.
+const COMPOSITION_ROOT_DEBT = new Set([
+  'src/features/behavior-model/presentation/stores/featureStore.svelte.ts',
+  'src/features/behavior-model/presentation/stores/featuresStore.svelte.ts',
+  'src/features/builder-mode/infrastructure/adapters/defaultBuilderHost.ts',
+  'src/features/builder-mode/presentation/ports/BuilderHostPorts.ts',
+  'src/features/builder-mode/presentation/stores/builderModeStore.svelte.ts',
+  'src/features/global-search/infrastructure/adapters/defaultSearchHost.ts',
+  'src/features/global-search/presentation/ports/SearchHostPorts.ts',
+  'src/features/implementation-queue/presentation/stores/globalQueueStore.svelte.ts',
+  'src/features/projects/presentation/components/ProjectFeaturesPanel.svelte',
+  'src/features/projects/presentation/components/ProjectsIndex.svelte',
+  'src/features/projects/presentation/stores/projectContextStore.svelte.ts',
+  'src/features/projects/presentation/stores/projectFeaturesStore.svelte.ts',
+  'src/features/projects/presentation/stores/projectStore.svelte.ts',
+  'src/features/projects/presentation/stores/projectsStore.svelte.ts',
+  'src/features/tag-palette/presentation/stores/tagPaletteStore.svelte.ts'
+]);
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const FEATURES_DIR = path.join(ROOT_DIR, 'src', 'features');
 const COMPOSITION_DIR = path.join(ROOT_DIR, 'src', 'composition');
@@ -73,6 +94,8 @@ const featureBoundaries = {
             "Import the {{feature}} feature through its public entry ('$features/{{feature}}', '$features/{{feature}}/ui', or '$features/{{feature}}/testing' from a test), not '{{source}}'. An adapter comes from the composition root (src/composition).",
           adapterSeam:
             "'{{source}}' hands out adapters: only the composition root (src/composition) imports it.",
+          compositionRoot:
+            "A feature does not import the composition root ('{{source}}'): the root wires the features, not the other way round.",
           uiFromServer:
             "'{{source}}' loads Svelte modules: server code (CLI, MCP server, lib-entry, scripts) imports '$features/{{feature}}'."
         }
@@ -85,6 +108,22 @@ const featureBoundaries = {
         const check = (node, source) => {
           if (typeof source !== 'string') return;
           let target;
+          if (from) {
+            const root =
+              source === '$composition' ||
+              source.startsWith('$composition/') ||
+              (source.startsWith('.') &&
+                (path.resolve(path.dirname(file), source) === COMPOSITION_DIR ||
+                  inside(COMPOSITION_DIR, path.resolve(path.dirname(file), source))));
+            if (root) {
+              if (
+                COMPOSITION_ROOT_DEBT.has(path.relative(ROOT_DIR, file).split(path.sep).join('/'))
+              )
+                return;
+              context.report({ node, messageId: 'compositionRoot', data: { source } });
+              return;
+            }
+          }
           if (source === '$features' || source.startsWith('$features/'))
             target = path.join(FEATURES_DIR, source.slice('$features'.length));
           else if (source.startsWith('.')) target = path.resolve(path.dirname(file), source);
