@@ -2,8 +2,10 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { JsonFolderFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
-import { storefrontFeature } from '../../src/features/behavior-model/infrastructure/seed/seedStorefront';
+import {
+  JsonFolderFeatureRepository,
+  storefrontFeature
+} from '../../src/features/behavior-model/testing';
 import { runCheckCommand } from './check';
 
 /**

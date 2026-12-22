@@ -3,7 +3,7 @@ import {
   formatUpdateNotice,
   PACKAGE_NAME,
   resolveUpdateStatus
-} from '../../src/features/update-check/infrastructure/updateCheck';
+} from '../../src/composition/node.server';
 import { log } from '../util/log';
 
 // Same single source of truth for the running version as the CLI entry.

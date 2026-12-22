@@ -1,28 +1,22 @@
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Action } from '../../src/features/behavior-model/domain/entities/Action';
-import type { Surface } from '../../src/features/behavior-model/domain/entities/Surface';
-import type {
-  Scenario,
-  ScenarioAssertion
-} from '../../src/features/behavior-model/domain/entities/Scenario';
-import type { Persona } from '../../src/features/behavior-model/domain/entities/Persona';
 import {
+  type Feature,
+  type Action,
+  type Surface,
+  type Scenario,
+  type ScenarioAssertion,
+  type Persona,
   applyPersonaToParameters,
-  applyPersonaToSnapshot
-} from '../../src/features/behavior-model/domain/services/PersonaApplier';
-import {
+  applyPersonaToSnapshot,
   applyScenarioToParameters,
-  applyScenarioToSnapshot
-} from '../../src/features/behavior-model/domain/services/ScenarioApplier';
-import { mergeSnapshotWithDefaults } from '../../src/features/behavior-model/domain/services/StateSnapshot';
-import { isExpression } from '../../src/features/behavior-model/domain/value-objects/Expression';
-import { simulate } from '../../src/features/simulator/domain/SimulatorEngine';
-import { scenarioTitleToken } from './results';
-import type { Disabled } from '../../src/features/behavior-model/domain/entities/Disabled';
-import {
+  applyScenarioToSnapshot,
+  mergeSnapshotWithDefaults,
+  isExpression,
+  type Disabled,
   operativeFeature,
   scenariosLeftOut
-} from '../../src/features/behavior-model/domain/services/DisabledElements';
+} from '../../src/features/behavior-model';
+import { simulate } from '../../src/features/simulator';
+import { scenarioTitleToken } from './results';
 
 
 export type CodegenOptions = {

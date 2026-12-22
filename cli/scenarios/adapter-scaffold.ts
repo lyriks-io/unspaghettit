@@ -1,4 +1,4 @@
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../src/features/behavior-model';
 
 /**
  * Scaffolds the user-authored adapter that `unspa scenarios export` calls. The

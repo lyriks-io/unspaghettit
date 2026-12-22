@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { relative } from 'node:path';
 import pc from 'picocolors';
-import { JsonFolderProjectRepository } from '../../src/features/projects/infrastructure/persistence/JsonFolderProjectRepository';
+import { JsonFolderProjectRepository } from '../../src/composition/node.server';
 import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { ask } from '../util/ask';
 import { log } from '../util/log';

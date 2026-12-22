@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { generateScenarioSpec } from '../codegen';
-import { disableElement } from '../../../src/features/behavior-model/domain/services/DisabledElements';
+import { disableElement } from '../../../src/features/behavior-model';
 import {
   ADRIEN,
   VALIDATION,
   validationFeature
-} from '../../../src/features/behavior-model/domain/services/DisabledElements.fixture';
+} from '../../../src/features/behavior-model/testing';
 
 describe('generateScenarioSpec with disabled elements', () => {
   it('writes the scenario of a disabled element skipped, saying who, when and why [criterion:ac-leaf-7c70d116-f395-4fd1-9e12-d41790f6e070]', () => {

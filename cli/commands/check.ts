@@ -1,27 +1,30 @@
 import { existsSync } from 'node:fs';
 import pc from 'picocolors';
 import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
-import { JsonFolderFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
-import { JsonFolderProjectRepository } from '../../src/features/projects/infrastructure/persistence/JsonFolderProjectRepository';
-import { withProjectLibrary } from '../../src/features/projects/infrastructure/persistence/ProjectScopedFeatureRepository';
-import { asFeatureId, type FeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { fileBehavioralIndexReader } from '../../src/features/verification/infrastructure/persistence/FileBehavioralIndexReader';
+import {
+  JsonFolderFeatureRepository,
+  JsonFolderProjectRepository,
+  withProjectLibrary,
+  fileBehavioralIndexReader,
+  activeProver
+} from '../../src/composition/node.server';
+import {
+  asFeatureId,
+  type FeatureId,
+  type Invariant,
+  loadFeaturesByIds,
+  type Feature
+} from '../../src/features/behavior-model';
+import { asProjectId, findOwningProject } from '../../src/features/projects';
 import {
   verifyFeaturesUseCase,
-  type DriftOwnership
-} from '../../src/features/verification/application/use-cases/VerifyFeatures';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import { strictThresholds } from '../../src/features/verification/domain/VerificationThresholds';
-import type { CheckStatus, FeatureVerdict } from '../../src/features/verification/domain/VerificationVerdict';
-import {
+  type DriftOwnership,
+  strictThresholds,
+  type CheckStatus,
+  type FeatureVerdict,
   mergeVerificationReports,
   type VerificationReport
-} from '../../src/features/verification/domain/VerificationReport';
-import { activeProver } from '../../src/features/prover/loadProver';
-import { loadFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+} from '../../src/features/verification';
 import { readRepoLink } from '../util/link';
 import { log } from '../util/log';
 

@@ -1,4 +1,4 @@
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../../src/features/behavior-model';
 
 /**
  * Minimal synthetic feature used by the codegen test suite. Three scenarios

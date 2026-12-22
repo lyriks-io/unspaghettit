@@ -21,7 +21,7 @@ import {
   formatUpdateNotice,
   readCachedUpdateStatus,
   resolveUpdateStatus
-} from '../src/features/update-check/infrastructure/updateCheck';
+} from '../src/composition/node.server';
 
 /**
  * The package publishes two bin aliases for the same CLI: `unspa` (short)

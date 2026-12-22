@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { validateFeature } from '../src/features/behavior-model/domain/services/FeatureValidator';
+import { validateFeature } from '../src/features/behavior-model';
 
 const dir = 'samples/eshop';
 let anyFailed = false;

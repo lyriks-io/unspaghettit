@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Action } from '../../../src/features/behavior-model/domain/entities/Action';
 import {
+  type Feature,
+  type Action,
   asActionId,
   asFeatureId,
   asScenarioId,
   asSurfaceId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../../src/features/behavior-model';
 import { generateAdapterStub } from '../adapter-scaffold';
 
 const action = (id: string, name: string, withScenario: boolean): Action => ({
