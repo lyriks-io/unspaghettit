@@ -1,4 +1,4 @@
-import type { Container } from '$shared/infrastructure/container';
+import type { Container } from '$composition/container';
 import type { SyncEvent } from '$lib/client/sync/syncEvents';
 import type { Tag } from '$shared/domain/Tags';
 import type { TagColor } from '$shared/domain/TagPalette';

@@ -1,4 +1,4 @@
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
 import { apiFetch } from '$shared/security/apiFetch';
 import type { SearchDoc } from '$features/global-search/domain/SearchDoc';

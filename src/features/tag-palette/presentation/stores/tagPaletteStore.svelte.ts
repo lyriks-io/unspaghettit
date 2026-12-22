@@ -6,7 +6,7 @@ import {
   type TagColor,
   type TagPalette
 } from '$shared/domain/TagPalette';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import type { Tag } from '$shared/domain/Tags';
 import { assignAutoColors } from '$features/tag-palette/presentation/services/autoColorAssigner';
 

@@ -10,7 +10,7 @@
   import { formatSampleSummary } from '$features/behavior-model/presentation/loadSamplesMessage';
   import FeatureCard from '$features/behavior-model/presentation/components/FeatureCard.svelte';
   import NewFeatureForm from '$features/behavior-model/presentation/components/NewFeatureForm.svelte';
-  import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+  import { getBrowserContainer } from '$composition/browserContainer';
   import { asProjectId, type ProjectId } from '$features/projects/domain/value-objects/ids';
   import { humanizeTagText, tagKey, type Tag } from '$shared/domain/Tags';
   import { tagPaletteStore } from '$features/tag-palette/presentation/stores/tagPaletteStore.svelte';

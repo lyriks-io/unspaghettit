@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
 import { type Project, asProjectId } from '$features/projects';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { projectStore, projectContextStore } from '$features/projects/ui';
 import type { QueueView } from '../../application/use-cases/ListQueue';
 import type { QueueItemId } from '../../domain/entities/QueueItem';

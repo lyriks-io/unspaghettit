@@ -15,7 +15,7 @@
     confirmDialog,
     promptDialog
   } from '$shared/presentation/dialogs/dialogStore.svelte';
-  import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+  import { getBrowserContainer } from '$composition/browserContainer';
   import {
     downloadEnvelopeAs,
     exportProjectBundle,

@@ -5,7 +5,7 @@
   import { page } from '$app/state';
   import { featuresStore } from '$features/behavior-model/presentation/stores/featuresStore.svelte';
   import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
-  import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+  import { getBrowserContainer } from '$composition/browserContainer';
   import type { Feature } from '$features/behavior-model/domain/entities/Feature';
   import type { Action } from '$features/behavior-model/domain/entities/Action';
   import type { Surface } from '$features/behavior-model/domain/entities/Surface';

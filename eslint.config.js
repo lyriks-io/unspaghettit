@@ -222,11 +222,32 @@ export default ts.config(
   inward(
     ['src/features/*/presentation/**/*.ts', 'src/features/*/presentation/**/*.svelte'],
     PRESENTATION_LAYER_DEBT,
-    [
-      '**/infrastructure/**',
-      '!$shared/infrastructure/container',
-      '!$shared/infrastructure/browserContainer'
-    ],
+    ['**/infrastructure/**'],
     'Presentation reaches infrastructure through the container.'
-  )
+  ),
+  {
+    // The shared kernel sits under every feature: it depends on none of them, nor
+    // on the composition root that wires them together (src/composition).
+    files: ['src/shared/**/*.ts', 'src/shared/**/*.svelte'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '$features',
+                '$features/**',
+                '$composition',
+                '$composition/**',
+                '**/features/**',
+                '**/composition/**'
+              ],
+              message: 'Shared code depends on no feature and not on the composition root.'
+            }
+          ]
+        }
+      ]
+    }
+  }
 );

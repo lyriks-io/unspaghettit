@@ -7,6 +7,7 @@ const config = {
   kit: {
     adapter: adapter(),
     alias: {
+      $composition: 'src/composition',
       $features: 'src/features',
       $shared: 'src/shared'
     }

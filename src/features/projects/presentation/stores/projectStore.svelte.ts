@@ -22,7 +22,7 @@ import {
 } from '$features/projects/domain/services/stateRegistry';
 import { asStateVariableId } from '$features/projects/domain/value-objects/ids';
 import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { reconcileInPlace } from '$lib/client/reconcile';
 import { emit } from '$shared/events/eventBus';

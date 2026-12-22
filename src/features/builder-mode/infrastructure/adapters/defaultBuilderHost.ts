@@ -1,4 +1,4 @@
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { tagPaletteStore } from '$features/tag-palette/ui';
 import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
 import type { BuilderHost } from '$features/builder-mode/presentation/ports/BuilderHostPorts';

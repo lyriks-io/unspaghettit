@@ -1,5 +1,5 @@
 import type { Feature, FeatureId, FeatureSummary } from '$features/behavior-model';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 
 /**
  * Loads full child Feature objects for a project so the project editor can

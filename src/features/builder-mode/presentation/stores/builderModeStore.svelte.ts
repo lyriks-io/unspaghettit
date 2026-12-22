@@ -14,7 +14,7 @@ import {
 } from '$features/behavior-model';
 import type { BuilderHost } from '$features/builder-mode/presentation/ports/BuilderHostPorts';
 import { defaultBuilderHost } from '$features/builder-mode/infrastructure/adapters/defaultBuilderHost';
-import type { Container } from '$shared/infrastructure/container';
+import type { Container } from '$composition/container';
 import { asProjectId } from '$features/projects';
 import {
   type QueueView,

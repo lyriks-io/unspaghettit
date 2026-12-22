@@ -11,7 +11,7 @@
   import { TagFilterSelect, type TagFilterValue, tagPaletteStore } from '$features/tag-palette/ui';
   import { projectStore } from "$features/projects/presentation/stores/projectStore.svelte";
   import { queueItemKey } from '$features/implementation-queue';
-  import { getBrowserContainer } from "$shared/infrastructure/browserContainer";
+  import { getBrowserContainer } from "$composition/browserContainer";
   import { tourStore } from '$features/tutorial/ui';
   import { evaluateTourSubmitGuard } from '$features/tutorial';
   import { subscribeSyncEvents } from "$lib/client/sync/syncEvents";

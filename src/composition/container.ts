@@ -1,3 +1,8 @@
+/**
+ * The composition root: the one place that knows every feature's use cases and
+ * adapters and wires them together. It lives outside src/shared so the shared
+ * kernel depends on no feature; browserContainer.ts builds it for the dashboard.
+ */
 import { systemClock, type Clock } from '$shared/domain/Clock';
 import type { StateDeletionCommand } from '$features/behavior-model/application/ports/StateDeletionCommand';
 import { DeleteStateDefinitionUseCase } from '$features/behavior-model/application/use-cases/DeleteStateDefinition';

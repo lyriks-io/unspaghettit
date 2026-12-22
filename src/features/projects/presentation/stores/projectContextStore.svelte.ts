@@ -1,6 +1,6 @@
 import type { Feature, ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 import type { Project } from '$features/projects/domain/entities/Project';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { queueItemKey, type QueueItemId } from '$features/implementation-queue';
 
 /**
