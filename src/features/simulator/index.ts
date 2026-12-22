@@ -3,7 +3,7 @@
  * Another feature imports `$features/simulator`, never a file inside this folder.
  */
 export { runScenariosUseCase } from './application/use-cases/RunScenarios';
-export type { RunScenariosOutput, ScenarioRunResult } from './application/use-cases/RunScenarios';
+export type { RunScenariosOutput, ScenarioRunResult } from './domain/ScenarioRunResult';
 export { simulateActionUseCase } from './application/use-cases/SimulateAction';
 export type { SimulateActionInput } from './application/use-cases/SimulateAction';
 export { DEFAULT_MAX_COMBOS, parameterCombinations } from './domain/ParameterDomains';

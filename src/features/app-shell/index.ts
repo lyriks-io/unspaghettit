@@ -1,6 +1,6 @@
 /**
- * The public surface of the app-shell feature: no other feature imports its domain,
- * application or infrastructure today. Its Svelte components and stores live in
- * `$features/app-shell/ui`.
+ * The public surface of the app-shell feature: what other features may import from it.
+ * Another feature imports `$features/app-shell`, never a file inside this folder. Its
+ * Svelte components and browser helpers live in `$features/app-shell/ui`.
  */
-export {};
+export { isEmbedded, isLyriksBrand } from './domain/hostBrand';

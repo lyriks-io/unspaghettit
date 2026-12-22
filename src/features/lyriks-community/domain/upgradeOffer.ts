@@ -1,4 +1,4 @@
-import { isEmbedded, isLyriksBrand } from '$features/app-shell/ui';
+import { isEmbedded, isLyriksBrand } from '$features/app-shell';
 
 /**
  * Should this runtime tell its user that Lyriks Community exists?

@@ -22,11 +22,7 @@ import { fileURLToPath } from 'node:url';
 // "through an entry" reaches an outer layer of ANOTHER feature through that
 // feature's public entry, which the import pattern alone cannot see: the debt is
 // real and stays listed until the dependency is turned around.
-const DOMAIN_LAYER_DEBT = [
-  'src/features/lyriks-community/domain/upgradeOffer.ts',
-  // through an entry: the run result types of simulator/application.
-  'src/features/verification/domain/aggregateVerdict.ts'
-];
+const DOMAIN_LAYER_DEBT = [];
 const APPLICATION_LAYER_DEBT = [
   'src/features/behavior-digest/application/digestComposition.ts',
   'src/features/diagram-projection/application/projectionComposition.ts',

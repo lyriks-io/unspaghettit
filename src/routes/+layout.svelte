@@ -15,7 +15,7 @@
   import LyriksCommunitySplash from '$features/lyriks-community/presentation/components/LyriksCommunitySplash.svelte';
   import { bootstrapDashboard } from '$features/app-shell/presentation/bootstrapDashboard';
   import { isBuilderRoute } from '$features/app-shell/presentation/routeContext';
-  import { isEmbedded } from '$features/app-shell/presentation/hostBrand';
+  import { isEmbedded } from '$features/app-shell';
   import { themeStore } from '$lib/theme/themeStore.svelte';
   import { withPersistentNavigationParams } from '$features/app-shell/presentation/navigationContext';
   import '../app.css';

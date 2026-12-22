@@ -12,7 +12,7 @@
  * section name.
  */
 
-import { isLyriksBrand } from './hostBrand';
+import { isLyriksBrand } from '../domain/hostBrand';
 
 export const UNSPAGHETTIT_TITLE = 'Unspaghettit';
 export const LYRIKS_TITLE = 'Lyriks - Behavior Editor';
