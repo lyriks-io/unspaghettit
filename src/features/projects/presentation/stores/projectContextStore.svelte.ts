@@ -1,6 +1,6 @@
 import type { Feature, ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 import type { Project } from '$features/projects/domain/entities/Project';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { projectsDependencies } from '../dependencies';
 import { queueItemKey, type QueueItemId } from '$features/implementation-queue';
 
 /**
@@ -23,7 +23,7 @@ class ProjectContextStore {
     this.loading = true;
     this.error = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const project = await container.useCases.findProjectContainingFeature(featureId);
       if (this.currentFeatureId !== featureId) return; // stale load, ignore
       this.project = project;
@@ -97,7 +97,7 @@ class ProjectContextStore {
     const project = this.project;
     if (!project) return false;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const result = await container.useCases.enqueueQueueItem(project.id, {
         kind: 'action',
         featureId,
@@ -118,7 +118,7 @@ class ProjectContextStore {
     const project = this.project;
     if (!project) return false;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const result = await container.useCases.enqueueQueueItem(project.id, {
         kind: 'surface',
         featureId,
@@ -140,7 +140,7 @@ class ProjectContextStore {
     const project = this.project;
     if (!project) return;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const next = await container.useCases.dequeueQueueItem(project.id, itemId);
       this.project = next;
     } catch (e) {

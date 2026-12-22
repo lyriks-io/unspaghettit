@@ -1,4 +1,4 @@
-import { getBrowserContainer } from '$composition/browserContainer';
+import { globalSearchDependencies } from '../../presentation/dependencies';
 import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
 import { apiFetch } from '$shared/security/apiFetch';
 import type { SearchDoc } from '$features/global-search/domain/SearchDoc';
@@ -20,7 +20,7 @@ export const defaultSearchHost: SearchHost = {
     }
   },
   data: {
-    getContainer: () => getBrowserContainer()
+    getContainer: () => globalSearchDependencies.get()
   },
   sync: {
     subscribe: (handler) => subscribeSyncEvents(handler)

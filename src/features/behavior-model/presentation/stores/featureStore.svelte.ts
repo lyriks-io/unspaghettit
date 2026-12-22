@@ -5,7 +5,7 @@ import type {
   StateDeletionResult
 } from '../../application/ports/StateDeletionCommand';
 import { FeatureValidationError } from '$features/behavior-model/application/use-cases/MutateFeature';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { behaviorModelDependencies } from '../dependencies';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { deepClonePlain, reconcileInPlace } from '$lib/client/reconcile';
 import type { HistoryEntry } from '$lib/sync/protocol';
@@ -37,7 +37,7 @@ class FeatureStore {
       this.loading = true;
       this.error = null;
       this.currentId = id;
-      const container = await getBrowserContainer();
+      const container = await behaviorModelDependencies.get();
       const fresh = await container.useCases.getFeature(id);
       this.feature = fresh;
       this.subscribeRoom(id);
@@ -89,7 +89,7 @@ class FeatureStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await behaviorModelDependencies.get();
       const result = await container.useCases.deleteStateDefinition({ ...input, featureId: id });
       if (!result.ok) this.saveError = result.message;
       else {

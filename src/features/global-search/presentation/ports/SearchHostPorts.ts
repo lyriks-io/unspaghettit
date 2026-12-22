@@ -1,6 +1,6 @@
-import type { Container } from '$composition/container';
 import type { SyncEvent } from '$lib/client/sync/syncEvents';
 import type { SearchDoc } from '$features/global-search/domain/SearchDoc';
+import type { GlobalSearchDependencies } from '../dependencies';
 
 /**
  * Driven ports for the global-search view (hexagonal architecture). Each
@@ -11,10 +11,10 @@ import type { SearchDoc } from '$features/global-search/domain/SearchDoc';
  * root (the store module) wires it in. Same shape as `BuilderHost`.
  */
 
-/** Hands the view the resolved DI container (repositories + use-cases). Used
- *  only by the in-browser fallback build when the index endpoint is down. */
+/** Hands the view the repositories it reads. Used only by the in-browser
+ *  fallback build when the index endpoint is down. */
 export interface SearchDataGateway {
-  getContainer(): Promise<Container>;
+  getContainer(): Promise<GlobalSearchDependencies>;
 }
 
 /**

@@ -1,7 +1,7 @@
 import type { FeatureCardModel } from '$features/behavior-model/application/use-cases/ListFeaturesWithMaturity';
 import type { LoadSamplesResult } from '$features/behavior-model/application/use-cases/LoadSamples';
 import { importFeatureFromJson } from '$features/behavior-model/domain/services/FeatureJson';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { behaviorModelDependencies } from '../dependencies';
 import { projectsStore } from '$features/projects/ui';
 import { emit } from '$shared/events/eventBus';
 import { addTag, removeTag, type Tag } from '$shared/domain/Tags';
@@ -16,7 +16,7 @@ class FeaturesStore {
     try {
       this.loading = true;
       this.error = null;
-      const container = await getBrowserContainer();
+      const container = await behaviorModelDependencies.get();
       this.summaries = [...(await container.useCases.listFeaturesWithMaturity())];
     } catch (e) {
       this.error = (e as Error).message;
@@ -33,7 +33,7 @@ class FeaturesStore {
    */
   async refreshSilent(): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await behaviorModelDependencies.get();
       this.summaries = [...(await container.useCases.listFeaturesWithMaturity())];
       this.error = null;
     } catch (e) {
@@ -42,7 +42,7 @@ class FeaturesStore {
   }
 
   async create(name: string, description: string): Promise<string> {
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const feature = await container.useCases.createFeature({ name, description });
     await this.refreshSilent();
     emit('feature.created', { id: feature.id, name: feature.name });
@@ -50,7 +50,7 @@ class FeaturesStore {
   }
 
   async addTag(id: string, tag: Tag): Promise<void> {
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const feature = await container.useCases.getFeature(id as never);
     if (!feature) return;
     await container.useCases.saveFeature({
@@ -61,7 +61,7 @@ class FeaturesStore {
   }
 
   async removeTag(id: string, tag: Tag): Promise<void> {
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const feature = await container.useCases.getFeature(id as never);
     if (!feature) return;
     await container.useCases.saveFeature({
@@ -76,7 +76,7 @@ class FeaturesStore {
    * reserved `core:` tag, enforcing at-most-one in a single save.
    */
   async setCore(id: string, value: string | null): Promise<void> {
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const feature = await container.useCases.getFeature(id as never);
     if (!feature) return;
     await container.useCases.saveFeature({
@@ -88,13 +88,13 @@ class FeaturesStore {
 
   async remove(id: string): Promise<void> {
     this.summaries = this.summaries.filter((s) => String(s.id) !== String(id));
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     await container.useCases.deleteFeature(id as never);
     emit('feature.deleted', { id });
   }
 
   async loadSamples(): Promise<LoadSamplesResult> {
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const result = await container.useCases.loadSamples();
     await this.refreshSilent();
     await projectsStore.refreshSilent();
@@ -103,7 +103,7 @@ class FeaturesStore {
 
   async importJson(json: string): Promise<{ id: string; name: string; overwrote: boolean }> {
     const parsed = importFeatureFromJson(json);
-    const container = await getBrowserContainer();
+    const container = await behaviorModelDependencies.get();
     const overwrote = this.summaries.some((s) => s.id === parsed.id);
     const saved = await container.useCases.saveFeature(parsed);
     await this.refreshSilent();

@@ -1,6 +1,9 @@
 import { browser } from '$app/environment';
 import { type Project, asProjectId } from '$features/projects';
-import { getBrowserContainer } from '$composition/browserContainer';
+import {
+  implementationQueueDependencies,
+  type ImplementationQueueDependencies
+} from '../dependencies';
 import { projectStore, projectContextStore } from '$features/projects/ui';
 import type { QueueView } from '../../application/use-cases/ListQueue';
 import type { QueueItemId } from '../../domain/entities/QueueItem';
@@ -105,7 +108,7 @@ class GlobalQueueStore {
       return;
     }
     try {
-      const container = await getBrowserContainer();
+      const container = await implementationQueueDependencies.get();
       this.views = await container.useCases.listQueue(asProjectId(projectId));
       this.error = null;
     } catch (e) {
@@ -138,16 +141,13 @@ class GlobalQueueStore {
    * before refreshing the widget's own enriched view.
    */
   private async mutate(
-    op: (
-      container: Awaited<ReturnType<typeof getBrowserContainer>>,
-      projectId: string
-    ) => Promise<Project>
+    op: (container: ImplementationQueueDependencies, projectId: string) => Promise<Project>
   ): Promise<void> {
     const projectId = this.projectId;
     if (!projectId) return;
     this.error = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await implementationQueueDependencies.get();
       const next = await op(container, projectId);
       this.syncLoadedStores(next);
       await this.refresh();

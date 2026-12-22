@@ -6,7 +6,7 @@ import {
   type TagColor,
   type TagPalette
 } from '$shared/domain/TagPalette';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { tagPaletteDependencies } from '../dependencies';
 import type { Tag } from '$shared/domain/Tags';
 import { assignAutoColors } from '$features/tag-palette/presentation/services/autoColorAssigner';
 
@@ -36,7 +36,7 @@ class TagPaletteStore {
 
   async refresh(): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await tagPaletteDependencies.get();
       this.palette = await container.useCases.getTagPalette();
       this.loaded = true;
       this.error = null;
@@ -99,7 +99,7 @@ class TagPaletteStore {
     const previous = this.palette;
     if (color !== null) this.palette = setTypeColor(previous, type, color);
     try {
-      const container = await getBrowserContainer();
+      const container = await tagPaletteDependencies.get();
       const next = await container.useCases.setTagTypeColor({ type, color });
       this.palette = next;
     } catch (e) {
@@ -113,7 +113,7 @@ class TagPaletteStore {
     readonly projectsUpdated: number;
     readonly featuresUpdated: number;
   }> {
-    const container = await getBrowserContainer();
+    const container = await tagPaletteDependencies.get();
     const result = await container.useCases.renameTag({ from, to });
     // Palette may have moved the color over; refresh from server.
     await this.refresh();

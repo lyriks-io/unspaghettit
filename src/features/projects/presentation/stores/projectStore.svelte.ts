@@ -22,7 +22,7 @@ import {
 } from '$features/projects/domain/services/stateRegistry';
 import { asStateVariableId } from '$features/projects/domain/value-objects/ids';
 import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { projectsDependencies } from '../dependencies';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { reconcileInPlace } from '$lib/client/reconcile';
 import { emit } from '$shared/events/eventBus';
@@ -82,7 +82,7 @@ class ProjectStore {
       this.loading = true;
       this.error = null;
       this.currentId = id;
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const fresh = await container.useCases.getProject(id);
       this.project = fresh;
       this.dirty = false;
@@ -115,7 +115,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const next = await container.useCases.addFeatureToProject(this.currentId, featureId);
       this.applyProject(next);
       emit('project.feature_added', {
@@ -134,7 +134,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const next = await container.useCases.removeFeatureFromProject(this.currentId, featureId);
       this.applyProject(next);
       emit('project.feature_removed', {
@@ -153,7 +153,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const next = await container.useCases.saveProject({
         ...this.project,
         name: name.trim()
@@ -173,7 +173,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const trimmedDescription = description.trim();
       const next = await container.useCases.saveProject({
         ...this.project,
@@ -194,7 +194,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const trimmed = description.trim();
       const next = await container.useCases.saveProject({
         ...this.project,
@@ -269,7 +269,7 @@ class ProjectStore {
     this.saving = true;
     this.saveError = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const next = await container.useCases.saveProject(transform(this.project));
       this.applyProject(next);
     } catch (e) {

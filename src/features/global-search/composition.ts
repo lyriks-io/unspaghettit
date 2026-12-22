@@ -5,3 +5,4 @@
  * outside the layers, because handing out concrete adapters is its whole job.
  */
 export { defaultSearchHost } from './infrastructure/adapters/defaultSearchHost';
+export { globalSearchDependencies } from './presentation/dependencies';

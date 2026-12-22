@@ -8,3 +8,4 @@ export { HttpFeatureRepository } from './infrastructure/persistence/HttpFeatureR
 export { HttpStateDeletionCommand } from './infrastructure/persistence/HttpStateDeletionCommand';
 export { InMemoryFeatureRepository } from './infrastructure/persistence/InMemoryFeatureRepository';
 export { seedFeatures } from './infrastructure/seed/seedFeatures';
+export { behaviorModelDependencies } from './presentation/dependencies';

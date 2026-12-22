@@ -11,7 +11,7 @@
   import { TagFilterSelect, type TagFilterValue, tagPaletteStore } from '$features/tag-palette/ui';
   import { projectStore } from "$features/projects/presentation/stores/projectStore.svelte";
   import { queueItemKey } from '$features/implementation-queue';
-  import { getBrowserContainer } from "$composition/browserContainer";
+  import { projectsDependencies } from '../dependencies';
   import { tourStore } from '$features/tutorial/ui';
   import { evaluateTourSubmitGuard } from '$features/tutorial';
   import { subscribeSyncEvents } from "$lib/client/sync/syncEvents";
@@ -98,7 +98,7 @@
     const ids = features.map((f) => String(f.id));
     let cancelled = false;
     void (async () => {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const missing = ids.filter((id) => !implByFeatureId.has(id));
       if (missing.length === 0) return;
       const entries = await Promise.all(
@@ -122,7 +122,7 @@
   // refreshes an already-cached entry on its own.
   async function refreshImplStatus(featureId: string): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const status = await container.statusRepository.get(featureId as FeatureId);
       const next = new Map(implByFeatureId);
       next.set(featureId, status);
@@ -235,7 +235,7 @@
 
   async function enqueueFeature(featureId: FeatureId) {
     if (!projectStore.project) return;
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const result = await container.useCases.enqueueQueueItem(projectStore.project.id, {
       kind: 'feature',
       featureId
@@ -251,7 +251,7 @@
     const key = `feature:${String(featureId)}`;
     const match = queue.find((q) => queueItemKey(q) === key);
     if (!match) return;
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const next = await container.useCases.dequeueQueueItem(projectStore.project.id, match.id);
     if (projectStore.project) projectStore.project = next;
   }

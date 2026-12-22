@@ -1,5 +1,5 @@
 import type { Feature, FeatureId, FeatureSummary } from '$features/behavior-model';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { projectsDependencies } from '../dependencies';
 
 /**
  * Loads full child Feature objects for a project so the project editor can
@@ -24,7 +24,7 @@ class ProjectFeaturesStore {
     this.loading = true;
     this.error = null;
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const fetched = await Promise.all(
         featureIds.map((id) => container.useCases.getFeature(id))
       );
@@ -51,7 +51,7 @@ class ProjectFeaturesStore {
     let nextHave = have;
     if (missing.length > 0) {
       try {
-        const container = await getBrowserContainer();
+        const container = await projectsDependencies.get();
         const fetched = await Promise.all(
           missing.map((id) => container.useCases.getFeature(id))
         );
@@ -75,7 +75,7 @@ class ProjectFeaturesStore {
    */
   async refetchOne(featureId: FeatureId): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       const fresh = await container.useCases.getFeature(featureId);
       const idx = this.features.findIndex((f) => String(f.id) === String(featureId));
       if (!fresh) {
@@ -94,7 +94,7 @@ class ProjectFeaturesStore {
 
   async loadAllSummaries(): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       this.allSummaries = [...(await container.useCases.listFeatures())];
     } catch (e) {
       this.error = (e as Error).message;

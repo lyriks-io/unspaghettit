@@ -14,7 +14,7 @@ import {
 } from '$features/behavior-model';
 import type { BuilderHost } from '$features/builder-mode/presentation/ports/BuilderHostPorts';
 import { defaultBuilderHost } from '$features/builder-mode/composition';
-import type { Container } from '$composition/container';
+import type { BuilderDependencies } from '../dependencies';
 import { asProjectId } from '$features/projects';
 import {
   type QueueView,
@@ -277,7 +277,7 @@ class BuilderModeStore {
 
   private async mutateTags(
     projectId: string | null,
-    op: (container: Container) => Promise<void>
+    op: (container: BuilderDependencies) => Promise<void>
   ): Promise<void> {
     try {
       const container = await this.host.data.getContainer();
@@ -909,7 +909,7 @@ class BuilderModeStore {
   }
 
   private async mutateQueue(
-    op: (container: Container) => Promise<void>
+    op: (container: BuilderDependencies) => Promise<void>
   ): Promise<void> {
     try {
       const container = await this.host.data.getContainer();

@@ -8,3 +8,4 @@ export { HttpTagOperations } from './infrastructure/adapters/HttpTagOperations';
 export { UseCaseTagOperations } from './infrastructure/adapters/UseCaseTagOperations';
 export { HttpTagPaletteRepository } from './infrastructure/persistence/HttpTagPaletteRepository';
 export { InMemoryTagPaletteRepository } from './infrastructure/persistence/InMemoryTagPaletteRepository';
+export { tagPaletteDependencies } from './presentation/dependencies';

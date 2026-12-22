@@ -15,7 +15,7 @@
     confirmDialog,
     promptDialog
   } from '$shared/presentation/dialogs/dialogStore.svelte';
-  import { getBrowserContainer } from '$composition/browserContainer';
+  import { projectsDependencies } from '../dependencies';
   import {
     downloadEnvelopeAs,
     exportProjectBundle,
@@ -191,7 +191,7 @@
     const summary = projectsStore.summaries.find((s) => String(s.id) === String(id));
     const name = summary?.name ?? 'this project';
 
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const project = await container.useCases.getProject(id);
     const featureIds = (project?.featureIds ?? []).map(String);
 
@@ -304,7 +304,7 @@
   }
 
   async function appendTag(id: ProjectId, type: string, value: string) {
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const project = await container.useCases.getProject(id);
     if (!project) return;
     await container.useCases.saveProject({
@@ -315,7 +315,7 @@
   }
 
   async function dropTag(id: ProjectId, type: string, value: string) {
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const project = await container.useCases.getProject(id);
     if (!project) return;
     const nextTags = removeTag(readTags(project), { type, value });

@@ -20,6 +20,11 @@
   import { isEmbedded } from '$features/app-shell';
   import { themeStore } from '$lib/theme/themeStore.svelte';
   import '../app.css';
+  import { provideBrowserDependencies } from '$composition/browserDependencies';
+
+  // The features' stores read their dependencies from slots: fill them before
+  // any page uses a store.
+  provideBrowserDependencies();
 
   let { children } = $props();
 

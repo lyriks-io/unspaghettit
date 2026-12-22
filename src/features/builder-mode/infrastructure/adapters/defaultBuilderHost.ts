@@ -1,4 +1,4 @@
-import { getBrowserContainer } from '$composition/browserContainer';
+import { builderDependencies } from '../../presentation/dependencies';
 import { tagPaletteStore } from '$features/tag-palette/ui';
 import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
 import type { BuilderHost } from '$features/builder-mode/presentation/ports/BuilderHostPorts';
@@ -11,7 +11,7 @@ import type { BuilderHost } from '$features/builder-mode/presentation/ports/Buil
  */
 export const defaultBuilderHost: BuilderHost = {
   data: {
-    getContainer: () => getBrowserContainer()
+    getContainer: () => builderDependencies.get()
   },
   tags: {
     refresh: () => tagPaletteStore.refresh(),

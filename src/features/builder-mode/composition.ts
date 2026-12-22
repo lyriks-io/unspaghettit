@@ -5,3 +5,4 @@
  * outside the layers, because handing out concrete adapters is its whole job.
  */
 export { defaultBuilderHost } from './infrastructure/adapters/defaultBuilderHost';
+export { builderDependencies } from './presentation/dependencies';

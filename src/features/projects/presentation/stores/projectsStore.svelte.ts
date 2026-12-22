@@ -1,7 +1,7 @@
 import type { ProjectSummary } from '$features/projects/application/ports/ProjectRepository';
 import type { ProjectId } from '$features/projects/domain/value-objects/ids';
 import type { FeatureId } from '$features/behavior-model';
-import { getBrowserContainer } from '$composition/browserContainer';
+import { projectsDependencies } from '../dependencies';
 import { emit } from '$shared/events/eventBus';
 
 const UNKNOWN_PROJECT_NAME = 'Unknown';
@@ -19,7 +19,7 @@ class ProjectsStore {
     try {
       this.loading = true;
       this.error = null;
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       this.summaries = [...(await container.useCases.listProjects())];
     } catch (e) {
       this.error = (e as Error).message;
@@ -34,7 +34,7 @@ class ProjectsStore {
    */
   async refreshSilent(): Promise<void> {
     try {
-      const container = await getBrowserContainer();
+      const container = await projectsDependencies.get();
       this.summaries = [...(await container.useCases.listProjects())];
       this.error = null;
     } catch (e) {
@@ -72,7 +72,7 @@ class ProjectsStore {
   }
 
   async create(name: string, description: string): Promise<ProjectId> {
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const project = await container.useCases.createProject({
       name,
       description
@@ -85,7 +85,7 @@ class ProjectsStore {
   async remove(id: ProjectId): Promise<void> {
     this.summaries = this.summaries.filter((s) => String(s.id) !== String(id));
     this.clearPendingDelete();
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     await container.useCases.deleteProject(id);
     emit('project.deleted', { id: String(id) });
   }
@@ -96,7 +96,7 @@ class ProjectsStore {
    * reused; if there are no orphans, nothing happens.
    */
   async reconcileOrphanFeatures(): Promise<void> {
-    const container = await getBrowserContainer();
+    const container = await projectsDependencies.get();
     const features = await container.useCases.listFeatures();
     if (features.length === 0) return;
 

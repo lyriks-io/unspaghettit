@@ -40,26 +40,9 @@ const FEATURE_API_DEBT = [];
 // a `ui` entry. What breaks the rule today is listed here, and this list only shrinks.
 const OUTSIDE_API_DEBT = [];
 // A feature never imports the composition root (src/composition): the root wires the
-// features. These stores and host adapters still fetch the browser container
-// themselves (a service locator) instead of receiving what they need; the list only
-// shrinks.
-const COMPOSITION_ROOT_DEBT = new Set([
-  'src/features/behavior-model/presentation/stores/featureStore.svelte.ts',
-  'src/features/behavior-model/presentation/stores/featuresStore.svelte.ts',
-  'src/features/builder-mode/infrastructure/adapters/defaultBuilderHost.ts',
-  'src/features/builder-mode/presentation/ports/BuilderHostPorts.ts',
-  'src/features/builder-mode/presentation/stores/builderModeStore.svelte.ts',
-  'src/features/global-search/infrastructure/adapters/defaultSearchHost.ts',
-  'src/features/global-search/presentation/ports/SearchHostPorts.ts',
-  'src/features/implementation-queue/presentation/stores/globalQueueStore.svelte.ts',
-  'src/features/projects/presentation/components/ProjectFeaturesPanel.svelte',
-  'src/features/projects/presentation/components/ProjectsIndex.svelte',
-  'src/features/projects/presentation/stores/projectContextStore.svelte.ts',
-  'src/features/projects/presentation/stores/projectFeaturesStore.svelte.ts',
-  'src/features/projects/presentation/stores/projectStore.svelte.ts',
-  'src/features/projects/presentation/stores/projectsStore.svelte.ts',
-  'src/features/tag-palette/presentation/stores/tagPaletteStore.svelte.ts'
-]);
+// features. A store reads what it needs from its feature's dependency slot, which
+// the root fills. What breaks the rule today is listed here, and this list only shrinks.
+const COMPOSITION_ROOT_DEBT = new Set([]);
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const FEATURES_DIR = path.join(ROOT_DIR, 'src', 'features');
 const COMPOSITION_DIR = path.join(ROOT_DIR, 'src', 'composition');

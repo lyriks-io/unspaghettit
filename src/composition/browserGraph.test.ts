@@ -83,7 +83,8 @@ const pages = (dir: string): string[] =>
 
 describe('the browser loads no Node module', () => {
   it('reaches no Node builtin from the browser composition root', () => {
-    expect(nodeReach(join(ROOT, 'src/composition/browserContainer.ts'))).toBeNull();
+    for (const root of ['browserContainer.ts', 'browserDependencies.ts'])
+      expect(nodeReach(join(ROOT, 'src/composition', root))).toBeNull();
   });
 
   it('reaches no Node builtin from any page', () => {

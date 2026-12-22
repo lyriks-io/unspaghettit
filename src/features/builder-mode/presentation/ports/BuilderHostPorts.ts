@@ -1,7 +1,7 @@
-import type { Container } from '$composition/container';
 import type { SyncEvent } from '$lib/client/sync/syncEvents';
 import type { Tag } from '$shared/domain/Tags';
 import type { TagColor } from '$shared/domain/TagPalette';
+import type { BuilderDependencies } from '../dependencies';
 
 /**
  * Driven ports for the builder view (hexagonal architecture). Each interface is
@@ -13,9 +13,9 @@ import type { TagColor } from '$shared/domain/TagPalette';
  * under `infrastructure/adapters`, and the composition root wires them in.
  */
 
-/** Hands the view the resolved DI container (repositories + use-cases). */
+/** Hands the view the repositories and use cases it works with. */
 export interface BuilderDataGateway {
-  getContainer(): Promise<Container>;
+  getContainer(): Promise<BuilderDependencies>;
 }
 
 /** Tag colors and cross-entity tag rename. */
