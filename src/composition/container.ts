@@ -20,7 +20,7 @@ import {
   mutateFeatureUseCase
 } from '$features/behavior-model';
 import { cryptoIdGenerator, type IdGenerator } from '$shared/domain/IdGenerator';
-import { simulateActionUseCase } from '$features/simulator';
+import { simulateActionUseCase } from '$features/simulator/composition';
 import { scoreFeatureUseCase } from '$features/maturity';
 import {
   type Project,
