@@ -13,3 +13,4 @@ export type {
 } from './domain/MaturityReport';
 export { scoreFeature, scoreFeatureBreakdown, scoreSurface } from './domain/MaturityScorer';
 export { computeFeatureMaturity } from './domain/computeFeatureMaturity';
+export type { FeatureMaturity, MaturityBreakdownEntry } from './domain/computeFeatureMaturity';

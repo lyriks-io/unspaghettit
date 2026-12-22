@@ -4,4 +4,7 @@
  * seam rather than on infrastructure modules. It sits at the feature's root,
  * outside the layers, because handing out concrete adapters is its whole job.
  */
-export {};
+export { HttpFeatureRepository } from './infrastructure/persistence/HttpFeatureRepository';
+export { HttpStateDeletionCommand } from './infrastructure/persistence/HttpStateDeletionCommand';
+export { InMemoryFeatureRepository } from './infrastructure/persistence/InMemoryFeatureRepository';
+export { seedFeatures } from './infrastructure/seed/seedFeatures';

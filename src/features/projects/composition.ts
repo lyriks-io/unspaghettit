@@ -11,3 +11,5 @@ export {
   WeakPassphraseError,
   WrongPassphraseError
 } from './infrastructure/io/bundleCrypto';
+export { HttpProjectRepository } from './infrastructure/persistence/HttpProjectRepository';
+export { InMemoryProjectRepository } from './infrastructure/persistence/InMemoryProjectRepository';
