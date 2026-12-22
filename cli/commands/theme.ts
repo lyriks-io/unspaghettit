@@ -1,5 +1,5 @@
 import pc from 'picocolors';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { ALL_THEMES, isThemeId, parseThemeId } from '../../src/lib/theme/registry';
 import { readSelectedTheme, writeSelectedTheme } from '../util/theme';
 import { log } from '../util/log';

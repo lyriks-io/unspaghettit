@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { DEFAULT_THEME_ID, parseThemeId } from '../../src/lib/theme/registry';
 import { readEnabledViews } from '../util/views';
 import { readSelectedTheme } from '../util/theme';

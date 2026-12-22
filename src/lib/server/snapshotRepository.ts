@@ -1,5 +1,5 @@
 import { JsonFolderFeatureRepository } from '$features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
-import { discoverSnapshotDirectory } from '$features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '$shared/infrastructure/persistence/snapshotDiscovery';
 import { JsonFolderImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/JsonFolderImplementationStatusRepository';
 import { JsonFolderProvenanceRepository } from '$features/source-provenance/infrastructure/persistence/JsonFolderProvenanceRepository';
 import { JsonFolderProjectSourceRepository } from '$features/source-provenance/infrastructure/persistence/JsonFolderProjectSourceRepository';

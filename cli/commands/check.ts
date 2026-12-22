@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import pc from 'picocolors';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { JsonFolderFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
 import { JsonFolderProjectRepository } from '../../src/features/projects/infrastructure/persistence/JsonFolderProjectRepository';
 import { withProjectLibrary } from '../../src/features/projects/infrastructure/persistence/ProjectScopedFeatureRepository';

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import pc from 'picocolors';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { JsonFolderFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
 import { toSlug } from '../../src/features/behavior-model/domain/value-objects/slug';
 import type { FeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';

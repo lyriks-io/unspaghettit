@@ -2,7 +2,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join, relative, resolve as resolvePath } from 'node:path';
 import pc from 'picocolors';
-import { defaultHubDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { defaultHubDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { ALL_CLIENTS, clientById, SERVER_NAME, type ClientAdapter } from '../clients/registry';
 import { buildUnspaMcpEntry } from '../clients/claude-code';
 import type { ApplyResult, ConfigScope, McpServerEntry } from '../clients/types';

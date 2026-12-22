@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import pc from 'picocolors';
 import { JsonFolderProjectRepository } from '../../src/features/projects/infrastructure/persistence/JsonFolderProjectRepository';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { ask } from '../util/ask';
 import { readRepoLink, writeRepoLink, type RepoLink } from '../util/link';
 import { log } from '../util/log';

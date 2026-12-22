@@ -2,7 +2,7 @@ import { YDocManager } from './YDocManager';
 import { assertStateDefinitionsPreserved } from '../../../features/behavior-model/application/services/assertStateDefinitionsPreserved';
 import { hostOwnsStateDeletion } from '../hostIntegration';
 import { HistoryStore } from './historyStore';
-import { discoverSnapshotDirectory } from '../../../features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../../shared/infrastructure/persistence/snapshotDiscovery';
 import { migrateFlatLayoutAndLog } from '../../../shared/infrastructure/persistence/snapshotLayout';
 
 type SyncSingleton = {

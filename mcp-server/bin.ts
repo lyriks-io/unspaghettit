@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { resolveUpdateStatus } from '../src/features/update-check/infrastructure/updateCheck';
 import { JsonFolderFeatureRepository } from '../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
-import { discoverSnapshotDirectory } from '../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { JsonFolderImplementationStatusRepository } from '../src/features/implementation-status/infrastructure/persistence/JsonFolderImplementationStatusRepository';
 import { JsonFolderProvenanceRepository } from '../src/features/source-provenance/infrastructure/persistence/JsonFolderProvenanceRepository';
 import { JsonFolderProjectSourceRepository } from '../src/features/source-provenance/infrastructure/persistence/JsonFolderProjectSourceRepository';

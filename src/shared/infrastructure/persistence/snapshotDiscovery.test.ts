@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { discoverSnapshotDirectory } from './snapshot-discovery';
+import { discoverSnapshotDirectory } from './snapshotDiscovery';
 
 const tempRoots: string[] = [];
 const makeTempRoot = (): string => {

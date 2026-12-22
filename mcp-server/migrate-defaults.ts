@@ -21,7 +21,7 @@ import type { Parameter } from '../src/features/behavior-model/domain/entities/P
 import type { StateDefinition } from '../src/features/behavior-model/domain/entities/StateDefinition';
 import type { Surface } from '../src/features/behavior-model/domain/entities/Surface';
 import { coerceDefaultValue } from '../src/features/behavior-model/domain/services/StateValueCoercion';
-import { discoverSnapshotDirectory } from '../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
 
 const SNAPSHOT_SUFFIX = '.feature.json';
 

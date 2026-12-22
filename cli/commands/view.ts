@@ -1,5 +1,5 @@
 import pc from 'picocolors';
-import { discoverSnapshotDirectory } from '../../src/features/behavior-model/infrastructure/persistence/snapshot-discovery';
+import { discoverSnapshotDirectory } from '../../src/shared/infrastructure/persistence/snapshotDiscovery';
 import { isOptionalViewId, optionalViews } from '../../src/lib/views/registry';
 import { readEnabledViews, writeEnabledViews } from '../util/views';
 import { log } from '../util/log';
