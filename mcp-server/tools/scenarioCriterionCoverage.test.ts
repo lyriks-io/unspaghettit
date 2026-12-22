@@ -5,7 +5,7 @@ import { fixedClock } from '../../src/shared/domain/Clock';
 import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
 import { storefrontFeature } from '../../src/features/behavior-model/infrastructure/seed/seedStorefront';
 import { asAcceptanceCriterionId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson, importFeatureFromJson } from '../../src/features/behavior-model/infrastructure/io/FeatureJson';
+import { exportFeatureToJson, importFeatureFromJson } from '../../src/features/behavior-model/domain/services/FeatureJson';
 import { buildServer } from '../server';
 import { detectSpecGaps } from './specGaps';
 

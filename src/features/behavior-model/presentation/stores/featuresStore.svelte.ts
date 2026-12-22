@@ -1,6 +1,6 @@
 import type { FeatureCardModel } from '$features/behavior-model/application/use-cases/ListFeaturesWithMaturity';
 import type { LoadSamplesResult } from '$features/behavior-model/application/use-cases/LoadSamples';
-import { importFeatureFromJson } from '$features/behavior-model/composition';
+import { importFeatureFromJson } from '$features/behavior-model/domain/services/FeatureJson';
 import { getBrowserContainer } from '$composition/browserContainer';
 import { projectsStore } from '$features/projects/ui';
 import { emit } from '$shared/events/eventBus';

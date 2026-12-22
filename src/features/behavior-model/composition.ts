@@ -4,4 +4,4 @@
  * seam rather than on infrastructure modules. It sits at the feature's root,
  * outside the layers, because handing out concrete adapters is its whole job.
  */
-export { importFeatureFromJson } from './infrastructure/io/FeatureJson';
+export {};

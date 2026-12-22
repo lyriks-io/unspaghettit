@@ -7,7 +7,7 @@ import {
   asFeatureId,
   asSurfaceId
 } from '$features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+import { exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
 import { JsonFolderFeatureRepository } from './JsonFolderFeatureRepository';
 import { exportProjectToJson } from '$features/projects/testing';
 import { asProjectId } from '$features/projects';

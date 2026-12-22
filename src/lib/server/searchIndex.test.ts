@@ -8,7 +8,7 @@ import {
   asFeatureId,
   asSurfaceId
 } from '$features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+import { exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
 import type { Project } from '$features/projects/domain/entities/Project';
 import { asProjectId } from '$features/projects/domain/value-objects/ids';
 import { exportProjectToJson } from '$features/projects/infrastructure/io/ProjectJson';

@@ -10,7 +10,7 @@ import { summarizeFeature as toSummary } from '$features/behavior-model/domain/s
 import {
   exportFeatureToJson,
   importFeatureFromJson
-} from '$features/behavior-model/infrastructure/io/FeatureJson';
+} from '$features/behavior-model/domain/services/FeatureJson';
 import {
   FEATURE_SUFFIX,
   UNASSIGNED_FOLDER,

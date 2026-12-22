@@ -5,7 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { FeatureRepository } from '../src/features/behavior-model/application/ports/FeatureRepository';
 import { mutateFeatureUseCase } from '../src/features/behavior-model/application/use-cases/MutateFeature';
 import { projectInvariantGuard } from '../src/features/projects/application/services/projectInvariantGuard';
-import { exportFeatureToJson } from '../src/features/behavior-model/infrastructure/io/FeatureJson';
+import { exportFeatureToJson } from '../src/features/behavior-model/domain/services/FeatureJson';
 import type { ImplementationStatusRepository } from '../src/features/implementation-status/application/ports/ImplementationStatusRepository';
 import { InMemoryImplementationStatusRepository } from '../src/features/implementation-status/infrastructure/persistence/InMemoryImplementationStatusRepository';
 import type { ProvenanceRepository } from '../src/features/source-provenance/application/ports/ProvenanceRepository';

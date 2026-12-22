@@ -23,7 +23,7 @@
     type StatePath,
     type StateSnapshot
   } from '$features/behavior-model/domain/value-objects/StatePath';
-  import { exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+  import { exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
   import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
   import {
     estimateTokens,

@@ -9,7 +9,7 @@ import {
 import {
   exportFeatureToJson,
   importFeatureFromJson
-} from '$features/behavior-model/infrastructure/io/FeatureJson';
+} from '$features/behavior-model/domain/services/FeatureJson';
 import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
 import { scoreFeature } from '$features/maturity';
 import {

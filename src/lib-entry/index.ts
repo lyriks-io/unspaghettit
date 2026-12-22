@@ -30,7 +30,7 @@ export type {
 export { validateFeature, validateReferenceIntegrity } from '$features/behavior-model/domain/services/FeatureValidator';
 export type { ValidationResult } from '$features/behavior-model/domain/services/validation/shared';
 
-export { importFeatureFromJson, exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+export { importFeatureFromJson, exportFeatureToJson } from '$features/behavior-model/domain/services/FeatureJson';
 
 export {
   danglingLibraryRefs,

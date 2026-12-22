@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { importFeatureFromJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+import { importFeatureFromJson } from '$features/behavior-model/domain/services/FeatureJson';
 import { introducedValidationErrors } from '$features/behavior-model/domain/services/FeatureValidator';
 
 /**
