@@ -5,7 +5,7 @@ import {
   flattenLeafConditions,
   isParamLeft
 } from '$features/behavior-model/domain/value-objects/RuleCondition';
-import type { Project } from '$features/projects/domain/entities/Project';
+import type { Project } from '$features/projects';
 
 export type BehaviorGraphNodeType =
   | 'feature'

@@ -24,7 +24,7 @@
   import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
   import ResourceEditor from './ResourceEditor.svelte';
   import { useFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
-  import { inheritedResources } from '$features/projects/domain/services/InheritedFromProject';
+  import { inheritedResources } from '$features/projects';
 
   type Props = { feature: Feature };
   let { feature }: Props = $props();

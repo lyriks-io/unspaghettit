@@ -1,32 +1,35 @@
-import { CALLER_CHANNEL_PARAM, isEvolution } from '$features/behavior-model/domain/entities/Action';
-import { statesReadBy } from '$features/behavior-model/domain/services/conditionReads';
 import {
+  CALLER_CHANNEL_PARAM,
+  isEvolution,
+  statesReadBy,
   decidedBy,
   guardReads,
   stateWritesOf,
-  writeMoves
-} from '$features/behavior-model/domain/services/stateWrites';
-import { analyzeActionDecisions } from '$features/behavior-model/domain/services/DecisionAnalysis';
-import { checkInvariants } from '$features/behavior-model/domain/services/InvariantChecker';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import {
+  writeMoves,
+  analyzeActionDecisions,
+  checkInvariants,
+  evaluateCondition,
   buildInitialSnapshot,
-  startingDeclarations
-} from '$features/behavior-model/domain/services/StateSnapshot';
-import { ALL_EFFECT_TYPES } from '$features/behavior-model/domain/value-objects/Effect';
-import { deepEqualValue, isExpression } from '$features/behavior-model/domain/value-objects/Expression';
-import { ALL_OPERATORS } from '$features/behavior-model/domain/value-objects/Operator';
-import { parameterTypeToStateType } from '$features/behavior-model/domain/value-objects/ParameterType';
-import {
+  startingDeclarations,
+  ALL_EFFECT_TYPES,
+  deepEqualValue,
+  isExpression,
+  ALL_OPERATORS,
+  parameterTypeToStateType,
   flattenLeafConditions,
   isCompositeCondition,
   isParamLeft,
-  isQuantifierCondition
-} from '$features/behavior-model/domain/value-objects/RuleCondition';
-import { asStatePath, readPath, writePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
-import { DEFAULT_MAX_COMBOS, parameterCombinations } from '$features/simulator/domain/ParameterDomains';
-import { simulate } from '$features/simulator/domain/SimulatorEngine';
+  isQuantifierCondition,
+  asStatePath,
+  readPath,
+  writePath
+} from '$features/behavior-model';
+import {
+  runScenariosUseCase,
+  DEFAULT_MAX_COMBOS,
+  parameterCombinations,
+  simulate
+} from '$features/simulator';
 import { NBSP, quoteName } from '$shared/language';
 
 /**

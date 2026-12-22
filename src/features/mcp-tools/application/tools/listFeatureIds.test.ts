@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
 import {
+  type Action,
+  type Feature,
+  type Surface,
+  asEventName,
   asActionId,
   asEffectId,
   asEventDefinitionId,
@@ -15,9 +15,9 @@ import {
   asScenarioId,
   asStateDefinitionId,
   asSurfaceId,
-  asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asTransitionId,
+  asStatePath
+} from '$features/behavior-model';
 import { listFeatureIdsTool } from './listFeatureIds';
 
 const surface: Surface = {

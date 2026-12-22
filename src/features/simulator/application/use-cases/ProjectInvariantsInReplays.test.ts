@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import { staticBehavioralIndexReader } from '$features/verification/infrastructure/persistence/StaticBehavioralIndexReader';
-import { verifyFeaturesUseCase } from '$features/verification/application/use-cases/VerifyFeatures';
+import type {
+  Action,
+  Feature,
+  Invariant,
+  StateDefinition,
+  Surface,
+  FeatureRepository
+} from '$features/behavior-model';
+import { staticBehavioralIndexReader } from '$features/verification/testing';
+import { verifyFeaturesUseCase } from '$features/verification';
 import { runScenariosUseCase } from './RunScenarios';
 import { simulateActionUseCase } from './SimulateAction';
 

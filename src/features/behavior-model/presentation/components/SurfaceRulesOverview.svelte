@@ -4,7 +4,7 @@
   import type { Rule } from '$features/behavior-model/domain/entities/Rule';
   import { effectTypeLabel } from '$features/behavior-model/domain/value-objects/Effect';
   import { ruleCategoryLabel } from '$features/behavior-model/domain/value-objects/RuleCategory';
-  import { featureHref, surfaceTabFocus } from '$features/global-search/domain/searchNav';
+  import { featureHref, surfaceTabFocus } from '$features/global-search';
 
   type Props = { features: readonly Feature[]; search?: string };
   let { features, search = '' }: Props = $props();

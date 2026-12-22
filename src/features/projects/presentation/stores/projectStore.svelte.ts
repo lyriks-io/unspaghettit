@@ -1,6 +1,9 @@
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { StateType, StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+import {
+  type FeatureId,
+  type StateType,
+  type StateValue,
+  asStatePath
+} from '$features/behavior-model';
 import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
 import type { Project } from '$features/projects/domain/entities/Project';
 import type {

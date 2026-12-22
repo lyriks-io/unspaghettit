@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
-import { asActionId } from '$features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
+import { storefrontFeature, exportFeatureToJson } from '$features/behavior-model/testing';
+import { asActionId } from '$features/behavior-model';
 import { getActionTool } from './getAction';
 import { estimateTokens } from './tokenEstimate';
 

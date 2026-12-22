@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import {
+  type Feature,
   asActionId,
   asEffectId,
   asEntityId,
@@ -9,12 +9,11 @@ import {
   asRuleId,
   asStateDefinitionId,
   asSurfaceId,
-  asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { SourceSpan } from '$features/source-provenance/domain/Provenance';
-import type { AdoptionSourceMeta } from '$features/source-provenance/domain/CodeAdoption';
+  asTransitionId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
+import type { SourceSpan, AdoptionSourceMeta } from '$features/source-provenance';
 import {
   buildSpanEvidenceMap,
   capSnippet,

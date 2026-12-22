@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { fixedClock } from '$shared/domain/Clock';
 import type { Tag } from '$shared/domain/Tags';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import type { Project } from '$features/projects/domain/entities/Project';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
+import { type Feature, asFeatureId } from '$features/behavior-model';
+import { InMemoryFeatureRepository } from '$features/behavior-model/testing';
+import { type Project, asProjectId } from '$features/projects';
+import { InMemoryProjectRepository } from '$features/projects/testing';
 import type { TagPalette } from '$shared/domain/TagPalette';
 import { InMemoryTagPaletteRepository } from '../../infrastructure/persistence/InMemoryTagPaletteRepository';
 import type { TagPaletteRepository } from '../ports/TagPaletteRepository';

@@ -1,8 +1,5 @@
 <script lang="ts">
-  import type { Action } from '$features/behavior-model/domain/entities/Action';
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Scenario } from '$features/behavior-model/domain/entities/Scenario';
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
+  import type { Action, Feature, Scenario, Surface } from '$features/behavior-model';
   import { simulatorStore } from '$features/simulator/presentation/stores/simulatorStore.svelte';
 
   type Props = {

@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Project } from '$features/projects/domain/entities/Project';
+import type { Action, Feature, Surface } from '$features/behavior-model';
+import type { Project } from '$features/projects';
 import { buildBuilderModeDashboard } from './BuilderModeDashboard';
 
 const now = '2026-05-30T00:00:00.000Z';

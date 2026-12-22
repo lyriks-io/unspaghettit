@@ -1,6 +1,12 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
+import {
+  type Feature,
+  type FeatureId,
+  type FeatureRepository,
+  rollupActions,
+  type ActionCatalogEntry,
+  type ActionConcept,
+  type ActionStats
+} from '$features/behavior-model';
 import type { CoreFeature } from '$features/projects/domain/entities/CoreFeature';
 import {
   coreFeatureReport,
@@ -16,12 +22,6 @@ import {
   stateCoherenceIssues,
   type StateCoherenceIssue
 } from '$features/projects/domain/services/stateRegistry';
-import {
-  rollupActions,
-  type ActionCatalogEntry,
-  type ActionConcept,
-  type ActionStats
-} from '$features/behavior-model/domain/services/ActionRollup';
 
 export type AggregatedResource = {
   readonly featureId: FeatureId;

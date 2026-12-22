@@ -3,13 +3,11 @@ import {
   withExposures,
   type ActionActor,
   type Evolution,
-  type ExposureSummary
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  ActionId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+  type ExposureSummary,
+  type Feature,
+  type ActionId,
+  type SurfaceId
+} from '$features/behavior-model';
 
 export type ActionListing = {
   readonly actionId: ActionId;

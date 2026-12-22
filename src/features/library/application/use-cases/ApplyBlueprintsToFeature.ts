@@ -1,5 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { SurfaceId } from '$features/behavior-model/domain/value-objects/ids';
+import type { Feature, SurfaceId } from '$features/behavior-model';
 import type { IdGenerator } from '$shared/domain/IdGenerator';
 import type { BlueprintRepository } from '../../domain/repositories/BlueprintRepository';
 import { applyBlueprints, expandWithSiblings } from '../../domain/services/BlueprintApplier';

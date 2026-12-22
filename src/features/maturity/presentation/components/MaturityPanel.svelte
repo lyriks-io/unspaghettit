@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import { editorStore } from '$features/behavior-model/presentation/stores/editorStore.svelte';
+  import type { Feature } from '$features/behavior-model';
+  import { editorStore } from '$features/behavior-model/ui';
   import { scoreFeatureBreakdown } from '$features/maturity/domain/MaturityScorer';
   import ProgressBar from '$shared/presentation/components/ProgressBar.svelte';
   import type {

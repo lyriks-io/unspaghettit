@@ -1,10 +1,10 @@
-import type { MaturityReport } from '$features/maturity/domain/MaturityReport';
-import type { ExplorationReport } from '$features/simulator/domain/StateExplorer';
-import type { SurfaceReachabilityReport } from '$features/simulator/domain/SurfaceReachability';
+import type { MaturityReport } from '$features/maturity';
 import type {
+  ExplorationReport,
+  SurfaceReachabilityReport,
   RunScenariosOutput,
   ScenarioRunResult
-} from '$features/simulator/application/use-cases/RunScenarios';
+} from '$features/simulator';
 import type { DriftEntry } from './DriftReport';
 import type { EventHandlerFinding } from './EventCoherenceReport';
 import type { VerifiedCoverage } from './verifiedCoverage';
@@ -15,7 +15,7 @@ import {
   type ScenarioVerdict,
   type VerdictCheck
 } from './VerificationVerdict';
-import type { VerdictProof } from '$features/prover/ProverPort';
+import type { VerdictProof } from '$features/prover';
 
 /** Whether the exploration ran beside a proof, and why: said in the verdict, never guessed. */
 export type ExplorationPlan = VerdictProof['explorationPlan'];

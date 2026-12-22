@@ -1,5 +1,5 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '$features/projects/domain/entities/Project';
+import type { Feature } from '$features/behavior-model';
+import type { Project } from '$features/projects';
 import type { DiagramFormat, DiagramSpec } from '../DiagramSpec';
 
 /**

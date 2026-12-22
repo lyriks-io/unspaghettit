@@ -2,8 +2,7 @@
   import type { Feature } from '$features/behavior-model/domain/entities/Feature';
   import { withBase } from '$shared/routing/appBase';
   import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import TagDotStrip from '$features/tag-palette/presentation/components/TagDotStrip.svelte';
-  import { tagPaletteStore } from '$features/tag-palette/presentation/stores/tagPaletteStore.svelte';
+  import { TagDotStrip, tagPaletteStore } from '$features/tag-palette/ui';
 
   type Props = {
     feature: Feature;

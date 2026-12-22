@@ -9,8 +9,8 @@ import {
 } from '$features/behavior-model/domain/value-objects/ids';
 import { exportFeatureToJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
 import { JsonFolderFeatureRepository } from './JsonFolderFeatureRepository';
-import { exportProjectToJson } from '$features/projects/infrastructure/io/ProjectJson';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { exportProjectToJson } from '$features/projects/testing';
+import { asProjectId } from '$features/projects';
 import {
   PROJECT_SUFFIX,
   UNASSIGNED_FOLDER

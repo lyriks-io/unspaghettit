@@ -3,18 +3,16 @@ import {
   withExposures,
   type Action,
   type ActionActor,
-  type ExposureSummary
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Transition } from '$features/behavior-model/domain/entities/Transition';
-import type {
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+  type ExposureSummary,
+  type Feature,
+  type Invariant,
+  type Rule,
+  type StateDefinition,
+  type Surface,
+  type Transition,
+  type FeatureId,
+  type SurfaceId
+} from '$features/behavior-model';
 
 export type FocusedSurfaceIndex = {
   readonly featureId: FeatureId;

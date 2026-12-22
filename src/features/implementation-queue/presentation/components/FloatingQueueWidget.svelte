@@ -3,8 +3,7 @@
   import { withBase } from '$shared/routing/appBase';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { projectStore } from '$features/projects/presentation/stores/projectStore.svelte';
-  import { projectContextStore } from '$features/projects/presentation/stores/projectContextStore.svelte';
+  import { projectStore, projectContextStore } from '$features/projects/ui';
   import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
   import { globalQueueStore } from '../stores/globalQueueStore.svelte';
   import type { QueueItemId } from '../../domain/entities/QueueItem';

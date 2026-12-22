@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  asActionId,
-  asFeatureId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import { asActionId, asFeatureId, asSurfaceId } from '$features/behavior-model';
 import { asQueueItemId, queueItemKey, type QueueItem } from '../entities/QueueItem';
 import { dequeue, enqueue, isQueued, moveBy, moveTo, setTarget } from './QueueOperations';
 

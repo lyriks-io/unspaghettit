@@ -1,4 +1,4 @@
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import type { ProjectId } from '$features/projects';
 import type { Domain } from '$features/domains/domain/entities/Domain';
 
 const CANONICAL_FORMAT = 'unspaghettit-domain';

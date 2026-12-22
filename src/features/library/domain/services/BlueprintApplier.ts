@@ -1,9 +1,11 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { asSurfaceId } from '$features/behavior-model/domain/value-objects/ids';
-import type { SurfaceId } from '$features/behavior-model/domain/value-objects/ids';
+import {
+  type Feature,
+  type Persona,
+  type Resource,
+  type Surface,
+  asSurfaceId,
+  type SurfaceId
+} from '$features/behavior-model';
 import type { IdGenerator } from '$shared/domain/IdGenerator';
 import type {
   BlueprintBuildContext,

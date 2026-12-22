@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import { type Feature, asFeatureId } from '$features/behavior-model';
 import { diagramHasContent } from '../../DiagramSpec';
 import { erProjector } from './erProjector';
 

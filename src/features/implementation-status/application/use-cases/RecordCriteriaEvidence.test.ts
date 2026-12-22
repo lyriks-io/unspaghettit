@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fixedClock } from '$shared/domain/Clock';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
+import { asFeatureId, type Feature } from '$features/behavior-model';
+import { InMemoryFeatureRepository } from '$features/behavior-model/testing';
 import { InMemoryImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/InMemoryImplementationStatusRepository';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import { FeatureNotFoundForReportError } from './ReportImplementationStatus';
 import { recordCriteriaEvidenceUseCase } from './RecordCriteriaEvidence';
 

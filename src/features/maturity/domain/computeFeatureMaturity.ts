@@ -1,4 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { Feature } from '$features/behavior-model';
 import type { MaturityIssue, MaturityReport } from './MaturityReport';
 import { scoreFeature, scoreFeatureBreakdown } from './MaturityScorer';
 import type { ReportLanguage } from '$shared/language';

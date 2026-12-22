@@ -2,7 +2,7 @@ import type { Expression } from '../value-objects/Expression';
 import type { StateDefinitionId, SurfaceId, ValueSetId } from '../value-objects/ids';
 import type { StatePath } from '../value-objects/StatePath';
 import type { StateType, StateValue } from '../value-objects/StateValue';
-import type { StateVariableId } from '$features/projects/domain/value-objects/ids';
+import type { StateVariableId } from '$features/projects';
 
 export type StateDefinition = {
   readonly id: StateDefinitionId;

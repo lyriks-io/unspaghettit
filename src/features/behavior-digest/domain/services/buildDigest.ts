@@ -1,15 +1,15 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
 import {
+  type Action,
   committedActions,
   effectiveActor,
-  isOffered
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import { humanizeStatePath } from '$features/behavior-model/domain/value-objects/humanize';
+  isOffered,
+  type Feature,
+  type Invariant,
+  type Surface,
+  type Effect,
+  humanizeStatePath
+} from '$features/behavior-model';
+import type { Project } from '$features/projects';
 import { NBSP, numberText, quoteName, truthText, type ReportLanguage } from '$shared/language';
 import type {
   DigestDetailLevel,

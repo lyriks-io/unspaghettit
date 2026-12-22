@@ -1,6 +1,4 @@
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
+import type { Project, ProjectId, ProjectRepository } from '$features/projects';
 import type { Clock } from '$shared/domain/Clock';
 import type { QueueItemId } from '../../domain/entities/QueueItem';
 import { dequeue } from '../../domain/services/QueueOperations';

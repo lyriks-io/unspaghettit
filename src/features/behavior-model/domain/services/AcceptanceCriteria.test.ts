@@ -11,7 +11,7 @@ import {
   importFeatureFromJson
 } from '$features/behavior-model/infrastructure/io/FeatureJson';
 import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
-import { scoreFeature } from '$features/maturity/domain/MaturityScorer';
+import { scoreFeature } from '$features/maturity';
 import {
   addAcceptanceCriterion,
   removeAcceptanceCriterion,

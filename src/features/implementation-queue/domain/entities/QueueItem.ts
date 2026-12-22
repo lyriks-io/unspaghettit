@@ -1,9 +1,5 @@
 import type { Brand } from '$shared/domain/Brand';
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import type { ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 
 export type QueueItemId = Brand<string, 'QueueItemId'>;
 

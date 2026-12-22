@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import writeFileAtomic from 'write-file-atomic';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { ImplementationStatus } from '$features/implementation-status/domain/ImplementationStatus';
 import type { ImplementationStatusRepository } from '$features/implementation-status/application/ports/ImplementationStatusRepository';
 import {

@@ -17,11 +17,7 @@ import {
   ALL_ENTITY_TYPES,
   readScenarioResults
 } from '$features/implementation-status/domain/ImplementationStatus';
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import type { ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 
 type Envelope = {
   readonly format: 'unspaghettit-implementation-status';

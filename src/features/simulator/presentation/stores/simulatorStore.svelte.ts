@@ -1,27 +1,25 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Scenario } from '$features/behavior-model/domain/entities/Scenario';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
 import {
+  type Action,
+  type Feature,
+  type Persona,
+  type Scenario,
+  type Surface,
+  type ParameterValues,
   applyPersonaToParameters,
-  applyPersonaToSnapshot
-} from '$features/behavior-model/domain/services/PersonaApplier';
-import {
+  applyPersonaToSnapshot,
   applyScenarioToParameters,
-  applyScenarioToSnapshot
-} from '$features/behavior-model/domain/services/ScenarioApplier';
-import { buildInitialSnapshot } from '$features/behavior-model/domain/services/StateSnapshot';
-import type { StatePath, StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import type {
-  ActionId,
-  PersonaId,
-  ScenarioId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { readPath, writePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  applyScenarioToSnapshot,
+  buildInitialSnapshot,
+  type StatePath,
+  type StateSnapshot,
+  type StateValue,
+  type ActionId,
+  type PersonaId,
+  type ScenarioId,
+  type SurfaceId,
+  readPath,
+  writePath
+} from '$features/behavior-model';
 import type { SimulationResult } from '$features/simulator/domain/SimulationResult';
 import { simulate } from '$features/simulator/domain/SimulatorEngine';
 import { emit } from '$shared/events/eventBus';

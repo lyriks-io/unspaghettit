@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { forAll, type Rng } from '$shared/__tests__/property';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import { checkInvariants } from '$features/behavior-model/domain/services/InvariantChecker';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import { buildInitialSnapshot } from '$features/behavior-model/domain/services/StateSnapshot';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import type { Expression } from '$features/behavior-model/domain/value-objects/Expression';
 import {
+  type Action,
+  type Feature,
+  type Invariant,
+  checkInvariants,
+  evaluateCondition,
+  buildInitialSnapshot,
+  type Effect,
+  type Expression,
   asActionId,
   asEffectId,
   asFeatureId,
   asInvariantId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { RuleCondition } from '$features/behavior-model/domain/value-objects/RuleCondition';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
+  asSurfaceId,
+  type RuleCondition,
+  asStatePath,
+  type StateValue
+} from '$features/behavior-model';
 import { simulateSteps, type WalkInput, type WalkResult } from './SimulateSteps';
 
 /**

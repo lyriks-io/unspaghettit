@@ -1,7 +1,6 @@
 import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import type { FeatureRepository } from '../ports/FeatureRepository';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
+import type { Project, ProjectRepository } from '$features/projects';
 
 export type SampleEntry = { readonly id: string; readonly name: string };
 

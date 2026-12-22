@@ -1,4 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { Feature } from '$features/behavior-model';
 import type { Tag } from '$shared/domain/Tags';
 
 /**

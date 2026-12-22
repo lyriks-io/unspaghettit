@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
-import {
-  asActionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import { storefrontFeature } from '$features/behavior-model/testing';
+import { asActionId, asSurfaceId } from '$features/behavior-model';
 import { dryRunSimulateTool } from './dryRunSimulate';
 
 describe('dryRunSimulateTool', () => {

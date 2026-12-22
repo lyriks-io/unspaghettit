@@ -2,7 +2,7 @@ import type { FeatureCardModel } from '$features/behavior-model/application/use-
 import type { LoadSamplesResult } from '$features/behavior-model/application/use-cases/LoadSamples';
 import { importFeatureFromJson } from '$features/behavior-model/infrastructure/io/FeatureJson';
 import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
-import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
+import { projectsStore } from '$features/projects/ui';
 import { emit } from '$shared/events/eventBus';
 import { addTag, removeTag, type Tag } from '$shared/domain/Tags';
 import { setCoreTag } from '$shared/domain/coreFeatureTag';

@@ -1,8 +1,10 @@
-import { scoreFeature } from '$features/maturity/domain/MaturityScorer';
-import { computeImplementationBreakdown } from '$features/implementation-status/domain/ImplementationBreakdown';
+import { scoreFeature } from '$features/maturity';
+import {
+  computeImplementationBreakdown,
+  type ImplementationStatusRepository
+} from '$features/implementation-status';
 import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
 import type { FeatureRepository } from '../ports/FeatureRepository';
-import type { ImplementationStatusRepository } from '$features/implementation-status/application/ports/ImplementationStatusRepository';
 import type { FeatureCardModel } from './ListFeaturesWithMaturity';
 
 export const getFeatureCardUseCase = (deps: {

@@ -1,10 +1,6 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+  import { type Feature, rollupActions, type ActionCatalogEntry } from '$features/behavior-model';
   import { withBase } from '$shared/routing/appBase';
-  import {
-    rollupActions,
-    type ActionCatalogEntry
-  } from '$features/behavior-model/domain/services/ActionRollup';
 
   type Props = { features: readonly Feature[]; search: string };
   let { features, search }: Props = $props();

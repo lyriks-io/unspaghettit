@@ -8,22 +8,23 @@ import { getBuilderModeDashboardUseCase } from '$features/builder-mode/applicati
 import { getBuilderModeProjectUseCase } from '$features/builder-mode/application/use-cases/GetBuilderModeProject';
 import {
   clearActionEvolution,
-  dismissActionEvolution
-} from '$features/behavior-model/domain/services/FeatureTransforms';
+  dismissActionEvolution,
+  asActionId,
+  asFeatureId
+} from '$features/behavior-model';
 import type { BuilderHost } from '$features/builder-mode/presentation/ports/BuilderHostPorts';
 import { defaultBuilderHost } from '$features/builder-mode/infrastructure/adapters/defaultBuilderHost';
 import type { Container } from '$shared/infrastructure/container';
-import { asActionId, asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import type { QueueView } from '$features/implementation-queue/application/use-cases/ListQueue';
-import type { SyncEvent } from '$lib/client/sync/syncEvents';
-import type { TagColor } from '$shared/domain/TagPalette';
+import { asProjectId } from '$features/projects';
 import {
+  type QueueView,
   queueItemKey,
   type QueueItemId,
   type QueueTarget,
   type QueueTargetMetric
-} from '$features/implementation-queue/domain/entities/QueueItem';
+} from '$features/implementation-queue';
+import type { SyncEvent } from '$lib/client/sync/syncEvents';
+import type { TagColor } from '$shared/domain/TagPalette';
 import {
   addTag as addTagToList,
   removeTag as removeTagFromList,

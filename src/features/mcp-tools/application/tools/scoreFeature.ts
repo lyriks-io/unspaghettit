@@ -1,11 +1,12 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  MaturityIssue,
-  MaturityReport,
-  MaturitySeverity
-} from '$features/maturity/domain/MaturityReport';
-import { computeConfidence, type ConfidenceMatrix } from '$features/maturity/domain/ConfidenceMatrix';
-import { scoreFeatureUseCase } from '$features/maturity/application/use-cases/ScoreFeature';
+import type { Feature } from '$features/behavior-model';
+import {
+  type MaturityIssue,
+  type MaturityReport,
+  type MaturitySeverity,
+  computeConfidence,
+  type ConfidenceMatrix,
+  scoreFeatureUseCase
+} from '$features/maturity';
 import { frenchTypography, type ReportLanguage } from '$shared/language';
 
 /**

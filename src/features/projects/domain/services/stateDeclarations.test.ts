@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
+import type { Feature, Invariant, StateDefinition } from '$features/behavior-model';
 import { stateCoherenceIssues, stateDeclarationIssues } from './stateRegistry';
 
 /**

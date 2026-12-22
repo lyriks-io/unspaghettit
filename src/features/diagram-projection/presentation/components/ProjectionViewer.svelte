@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Project } from '$features/projects/domain/entities/Project';
-  import BehaviorGraph from '$features/behavior-model/presentation/components/BehaviorGraph.svelte';
+  import type { Feature } from '$features/behavior-model';
+  import type { Project } from '$features/projects';
+  import { BehaviorGraph } from '$features/behavior-model/ui';
   import {
     diagramHasContent,
     type DiagramFormat,

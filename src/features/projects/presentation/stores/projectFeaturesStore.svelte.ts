@@ -1,6 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { FeatureSummary } from '$features/behavior-model/application/ports/FeatureRepository';
+import type { Feature, FeatureId, FeatureSummary } from '$features/behavior-model';
 import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
 
 /**

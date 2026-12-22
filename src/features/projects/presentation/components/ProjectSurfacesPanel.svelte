@@ -1,7 +1,6 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import { surfaceTypeLabel } from '$features/behavior-model/domain/entities/Surface';
-  import { featureHref } from '$features/global-search/domain/searchNav';
+  import { type Feature, surfaceTypeLabel } from '$features/behavior-model';
+  import { featureHref } from '$features/global-search';
 
   type Props = { features: readonly Feature[]; search: string };
   let { features, search }: Props = $props();

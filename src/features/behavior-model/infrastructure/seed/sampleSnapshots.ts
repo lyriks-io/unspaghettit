@@ -1,5 +1,5 @@
 import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '$features/projects/domain/entities/Project';
+import type { Project } from '$features/projects';
 
 type FeatureEnvelope = { feature: Feature };
 type ProjectEnvelope = { project: Project };

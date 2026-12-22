@@ -15,13 +15,13 @@
     BuilderModeFeature,
     BuilderModeSuggestion
   } from '$features/builder-mode/domain/BuilderModeDashboard';
-  import type { QueueView } from '$features/implementation-queue/application/use-cases/ListQueue';
   import {
+    type QueueView,
     clampPercent,
     isEmptyTarget,
     type QueueTarget,
     type QueueTargetMetric
-  } from '$features/implementation-queue/domain/entities/QueueItem';
+  } from '$features/implementation-queue';
 
   // Honour the OS "reduce motion" setting: collapse transition durations to 0.
   const reduceMotion =

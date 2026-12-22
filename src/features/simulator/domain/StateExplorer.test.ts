@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   asActionId,
   asConstantId,
   asEffectId,
@@ -13,10 +13,10 @@ import {
   asReachabilityGoalId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
+  asSurfaceId,
+  asStatePath,
+  asEventName
+} from '$features/behavior-model';
 import { exploreStateSpace } from './StateExplorer';
 
 const featureWith = (surface: Surface): Feature => ({

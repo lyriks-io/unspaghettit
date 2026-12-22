@@ -1,10 +1,10 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import {
+  type Feature,
   countStatePathReferences,
   totalReferences,
-  type StatePathReferences
-} from '$features/behavior-model/domain/services/StatePathReferences';
-import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  type StatePathReferences,
+  type StatePath
+} from '$features/behavior-model';
 
 export type FindStateReferencesOutput = StatePathReferences & {
   readonly total: number;

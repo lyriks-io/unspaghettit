@@ -1,14 +1,14 @@
 <script lang="ts">
-  import type { Action } from '$features/behavior-model/domain/entities/Action';
-  import type {
-    ParameterId,
-    SurfaceId
-  } from '$features/behavior-model/domain/value-objects/ids';
-  import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-  import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-  import type { ParameterType } from '$features/behavior-model/domain/value-objects/ParameterType';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { moveParameterBy } from '$features/behavior-model/domain/services/FeatureTransforms';
+  import {
+    type Action,
+    type ParameterId,
+    type SurfaceId,
+    type StatePath,
+    type StateValue,
+    type ParameterType,
+    moveParameterBy
+  } from '$features/behavior-model';
+  import { featureStore } from '$features/behavior-model/ui';
   import { simulatorStore } from '$features/simulator/presentation/stores/simulatorStore.svelte';
 
   type Props = { surfaceId: SurfaceId; action: Action };

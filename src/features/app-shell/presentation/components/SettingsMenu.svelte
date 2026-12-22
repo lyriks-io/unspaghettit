@@ -5,8 +5,7 @@
   import LyriksLogo from '$features/app-shell/presentation/components/LyriksLogo.svelte';
   import { hubDirectoryStore } from '$features/app-shell/presentation/stores/hubDirectoryStore.svelte';
   import { resetLocalData } from '$features/app-shell/presentation/resetLocalData';
-  import { isHosted } from '$features/lyriks-community/presentation/hostProduct';
-  import { communitySplashStore } from '$features/lyriks-community/presentation/stores/communitySplashStore.svelte';
+  import { isHosted, communitySplashStore } from '$features/lyriks-community/ui';
 
   /**
    * The gear menu: open the hub snapshots folder in the OS file manager, the

@@ -1,9 +1,7 @@
 import { browser } from '$app/environment';
-import type { Project } from '$features/projects/domain/entities/Project';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { type Project, asProjectId } from '$features/projects';
 import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
-import { projectStore } from '$features/projects/presentation/stores/projectStore.svelte';
-import { projectContextStore } from '$features/projects/presentation/stores/projectContextStore.svelte';
+import { projectStore, projectContextStore } from '$features/projects/ui';
 import type { QueueView } from '../../application/use-cases/ListQueue';
 import type { QueueItemId } from '../../domain/entities/QueueItem';
 

@@ -1,8 +1,10 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Scenario } from '$features/behavior-model/domain/entities/Scenario';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { stable } from '$features/behavior-model/domain/services/FeatureElementVersions';
+import {
+  type Action,
+  type Feature,
+  type Scenario,
+  type Surface,
+  stable
+} from '$features/behavior-model';
 
 /**
  * Which scenarios a change can have moved.

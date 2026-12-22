@@ -1,6 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import { loadFeaturesByIds } from '$features/behavior-model/application/services/bulkRead';
+import { type Feature, type FeatureRepository, loadFeaturesByIds } from '$features/behavior-model';
 import type { ProjectRepository } from '../ports/ProjectRepository';
 import {
   invariantPathsLost,

@@ -2,8 +2,8 @@ import type { Clock } from '$shared/domain/Clock';
 import { renameTagInList, tagKey, type Tag } from '$shared/domain/Tags';
 import { renameTypeColor } from '$shared/domain/TagPalette';
 import type { TagPaletteRepository } from '$features/tag-palette/application/ports/TagPaletteRepository';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
+import type { ProjectRepository } from '$features/projects';
+import type { FeatureRepository } from '$features/behavior-model';
 
 export type RenameTagInput = {
   readonly from: Tag;

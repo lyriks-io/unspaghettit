@@ -1,12 +1,12 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  ActionId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-import type { StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import { seedOtherFeatureDefaults } from '$features/behavior-model/domain/services/StateSnapshot';
+import {
+  type Feature,
+  type ActionId,
+  type SurfaceId,
+  type ParameterValues,
+  type StateSnapshot,
+  type Invariant,
+  seedOtherFeatureDefaults
+} from '$features/behavior-model';
 import { simulate } from '$features/simulator/domain/SimulatorEngine';
 import type { SimulationResult } from '$features/simulator/domain/SimulationResult';
 

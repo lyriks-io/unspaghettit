@@ -1,7 +1,6 @@
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { ImplementationStatusRepository } from '$features/implementation-status/application/ports/ImplementationStatusRepository';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import type { FeatureRepository } from '$features/behavior-model';
+import type { ImplementationStatusRepository } from '$features/implementation-status';
+import type { ProjectRepository, ProjectId } from '$features/projects';
 import {
   buildBuilderModeDashboard,
   type BuilderModeProject,

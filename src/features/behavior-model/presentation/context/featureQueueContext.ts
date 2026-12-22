@@ -6,7 +6,7 @@ import type {
   FeatureId,
   SurfaceId
 } from '$features/behavior-model/domain/value-objects/ids';
-import type { StateVariable } from '$features/projects/domain/entities/StateVariable';
+import type { StateVariable } from '$features/projects';
 
 /**
  * Opaque queue-entry id. Structurally identical to implementation-queue's

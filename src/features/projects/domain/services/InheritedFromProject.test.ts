@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
 import {
+  type Feature,
+  type Resource,
+  type Surface,
+  asEventName,
   asEntityId,
   asEventDefinitionId,
   asFeatureId,
   asResourceId,
   asSurfaceId,
   asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 import { inheritedData, inheritedEvents, inheritedResources, inheritedTransitions } from './InheritedFromProject';
 
 const surface = (id: string, name: string, transitions: Surface['transitions'] = []): Surface => ({

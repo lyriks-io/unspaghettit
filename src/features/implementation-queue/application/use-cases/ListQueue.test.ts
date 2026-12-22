@@ -1,15 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fixedClock } from '$shared/domain/Clock';
-import {
-  asActionId,
-  asFeatureId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '$features/projects/domain/entities/Project';
+import { asActionId, asFeatureId, asSurfaceId, type Feature } from '$features/behavior-model';
+import { asProjectId, type Project } from '$features/projects';
+import { InMemoryFeatureRepository } from '$features/behavior-model/testing';
+import { InMemoryProjectRepository } from '$features/projects/testing';
 import { asQueueItemId } from '../../domain/entities/QueueItem';
 import { getNextQueuedUseCase } from './GetNextQueued';
 import { listQueueUseCase } from './ListQueue';

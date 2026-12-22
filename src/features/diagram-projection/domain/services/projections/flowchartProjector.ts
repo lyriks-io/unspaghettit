@@ -1,4 +1,4 @@
-import { committedActions } from '$features/behavior-model/domain/entities/Action';
+import { committedActions } from '$features/behavior-model';
 import type { DiagramEdge, DiagramNode, DiagramSpec } from '../../DiagramSpec';
 import type { ProjectionSource, Projector } from '../../ports/Projector';
 

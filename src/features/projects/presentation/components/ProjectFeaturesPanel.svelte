@@ -1,22 +1,19 @@
 <script lang="ts">
   import { tick } from "svelte";
-  import FeatureCard from "$features/behavior-model/presentation/components/FeatureCard.svelte";
-  import type { Feature } from "$features/behavior-model/domain/entities/Feature";
-  import type { FeatureId } from "$features/behavior-model/domain/value-objects/ids";
-  import type { FeatureCardModel } from "$features/behavior-model/application/use-cases/ListFeaturesWithMaturity";
-  import { scoreFeature } from "$features/maturity/domain/MaturityScorer";
-  import { computeImplementationBreakdown } from "$features/implementation-status/domain/ImplementationBreakdown";
-  import type { ImplementationStatus } from "$features/implementation-status/domain/ImplementationStatus";
+  import { FeatureCard } from '$features/behavior-model/ui';
+  import type { Feature, FeatureId, FeatureCardModel } from '$features/behavior-model';
+  import { scoreFeature } from '$features/maturity';
+  import {
+    computeImplementationBreakdown,
+    type ImplementationStatus
+  } from '$features/implementation-status';
   import { humanizeTagText, tagKey, type Tag } from "$shared/domain/Tags";
-  import TagFilterSelect, {
-    type TagFilterValue
-  } from "$features/tag-palette/presentation/components/TagFilterSelect.svelte";
-  import { tagPaletteStore } from "$features/tag-palette/presentation/stores/tagPaletteStore.svelte";
+  import { TagFilterSelect, type TagFilterValue, tagPaletteStore } from '$features/tag-palette/ui';
   import { projectStore } from "$features/projects/presentation/stores/projectStore.svelte";
-  import { queueItemKey } from "$features/implementation-queue/domain/entities/QueueItem";
+  import { queueItemKey } from '$features/implementation-queue';
   import { getBrowserContainer } from "$shared/infrastructure/browserContainer";
-  import { tourStore } from "$features/tutorial/presentation/stores/tourStore.svelte";
-  import { evaluateTourSubmitGuard } from "$features/tutorial/domain/services/SubmitGuard";
+  import { tourStore } from '$features/tutorial/ui';
+  import { evaluateTourSubmitGuard } from '$features/tutorial';
   import { subscribeSyncEvents } from "$lib/client/sync/syncEvents";
 
   type Props = {

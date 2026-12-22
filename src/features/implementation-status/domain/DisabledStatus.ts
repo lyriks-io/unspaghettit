@@ -1,6 +1,4 @@
-import type { Disabled } from '$features/behavior-model/domain/entities/Disabled';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { disabledIndexKeys } from '$features/behavior-model/domain/services/DisabledElements';
+import { type Disabled, type Feature, disabledIndexKeys } from '$features/behavior-model';
 import type {
   ActionImplementationStatus,
   ImplementationStatus,

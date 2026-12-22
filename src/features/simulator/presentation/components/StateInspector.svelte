@@ -1,12 +1,15 @@
 <script lang="ts">
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-  import type { StateDefinitionId } from '$features/behavior-model/domain/value-objects/ids';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { moveStateDefinitionBy } from '$features/behavior-model/domain/services/FeatureTransforms';
+  import {
+    type Surface,
+    type StateDefinitionId,
+    moveStateDefinitionBy,
+    readPath,
+    type StatePath,
+    type StateValue,
+    humanizeStatePath
+  } from '$features/behavior-model';
+  import { featureStore } from '$features/behavior-model/ui';
   import { simulatorStore } from '$features/simulator/presentation/stores/simulatorStore.svelte';
-  import { readPath, type StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-  import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-  import { humanizeStatePath } from '$features/behavior-model/domain/value-objects/humanize';
 
   type Props = { surface: Surface };
   let { surface }: Props = $props();

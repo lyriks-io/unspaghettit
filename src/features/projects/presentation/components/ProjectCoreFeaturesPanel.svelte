@@ -1,6 +1,5 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+  import type { Feature, FeatureId } from '$features/behavior-model';
   import type { Project } from '$features/projects/domain/entities/Project';
   import { coreFeatureReport } from '$features/projects/domain/services/coreFeatures';
   import { coreValueOf } from '$shared/domain/coreFeatureTag';

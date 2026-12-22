@@ -2,7 +2,7 @@
   import type { Feature } from '$features/behavior-model/domain/entities/Feature';
   import type { Surface } from '$features/behavior-model/domain/entities/Surface';
   import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-  import { featureHref, surfaceTabFocus } from '$features/global-search/domain/searchNav';
+  import { featureHref, surfaceTabFocus } from '$features/global-search';
 
   type Props = { features: readonly Feature[]; search?: string };
   let { features, search = '' }: Props = $props();

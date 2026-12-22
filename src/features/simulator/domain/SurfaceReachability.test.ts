@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Feature,
+  type Surface,
   asActionId,
   asEffectId,
   asFeatureId,
   asSurfaceId,
   asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 import { analyzeSurfaceReachability } from './SurfaceReachability';
 
 type SurfaceSpec = {

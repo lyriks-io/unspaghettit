@@ -1,6 +1,5 @@
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
+import type { FeatureRepository } from '$features/behavior-model';
+import type { ProjectId, ProjectRepository } from '$features/projects';
 import type { QueueItem } from '../../domain/entities/QueueItem';
 import { ProjectNotFoundForQueueError } from './EnqueueQueueItem';
 

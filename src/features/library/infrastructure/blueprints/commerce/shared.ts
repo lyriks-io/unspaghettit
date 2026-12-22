@@ -1,5 +1,4 @@
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import { asResourceId } from '$features/behavior-model/domain/value-objects/ids';
+import { type Resource, asResourceId } from '$features/behavior-model';
 import { asBlueprintId } from '../../../domain/value-objects/BlueprintId';
 
 export const COMMERCE_BLUEPRINT_IDS = {

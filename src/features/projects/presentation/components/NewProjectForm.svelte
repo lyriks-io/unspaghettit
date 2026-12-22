@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
-  import { evaluateTourSubmitGuard } from '$features/tutorial/domain/services/SubmitGuard';
+  import { tourStore } from '$features/tutorial/ui';
+  import { evaluateTourSubmitGuard } from '$features/tutorial';
 
   type Props = {
     onSubmit: (name: string, description: string) => void | Promise<void>;

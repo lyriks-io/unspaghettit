@@ -24,7 +24,7 @@
   import { editorStore } from '$features/behavior-model/presentation/stores/editorStore.svelte';
   import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
   import { useFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
-  import { inheritedEvents } from '$features/projects/domain/services/InheritedFromProject';
+  import { inheritedEvents } from '$features/projects';
 
   type Props = { feature: Feature };
   let { feature }: Props = $props();

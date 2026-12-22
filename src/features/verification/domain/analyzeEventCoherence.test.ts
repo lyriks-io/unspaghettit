@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import {
+  type Action,
+  type Feature,
   asActionId,
   asFeatureId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
+  asSurfaceId,
+  asEventName
+} from '$features/behavior-model';
 import { analyzeEventCoherence } from './analyzeEventCoherence';
 
 const action = (id: string, name: string, over: Partial<Action> = {}): Action => ({

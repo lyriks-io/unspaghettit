@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+  import type { Feature } from '$features/behavior-model';
   import type {
     ElementType,
     Provenance,

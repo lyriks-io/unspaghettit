@@ -1,6 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { criterionStandings } from '$features/behavior-model/domain/services/CriterionStanding';
-import { elementVersionOf } from '$features/behavior-model/domain/services/FeatureElementVersions';
+import { type Feature, criterionStandings, elementVersionOf } from '$features/behavior-model';
 import type {
   CriterionEvidence,
   CriterionVerification,

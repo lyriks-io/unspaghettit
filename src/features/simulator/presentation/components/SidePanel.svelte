@@ -1,13 +1,14 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
+  import type { Feature, Surface } from '$features/behavior-model';
   import SimulatorPanel from './SimulatorPanel.svelte';
-  import MaturityPanel from '$features/maturity/presentation/components/MaturityPanel.svelte';
-  import ImplementationStatusPanel from '$features/implementation-status/presentation/components/ImplementationStatusPanel.svelte';
-  import { editorStore, type InsightTab } from '$features/behavior-model/presentation/stores/editorStore.svelte';
-  import { scoreFeatureBreakdown } from '$features/maturity/domain/MaturityScorer';
-  import { computeImplementationBreakdown } from '$features/implementation-status/domain/ImplementationBreakdown';
-  import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
+  import { MaturityPanel } from '$features/maturity/ui';
+  import {
+    ImplementationStatusPanel,
+    implementationStatusStore
+  } from '$features/implementation-status/ui';
+  import { editorStore, type InsightTab } from '$features/behavior-model/ui';
+  import { scoreFeatureBreakdown } from '$features/maturity';
+  import { computeImplementationBreakdown } from '$features/implementation-status';
   import { fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
 

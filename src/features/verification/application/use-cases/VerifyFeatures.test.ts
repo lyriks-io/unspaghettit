@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  FeatureRepository,
-  FeatureSummary
-} from '$features/behavior-model/application/ports/FeatureRepository';
 import {
+  type Feature,
+  type FeatureRepository,
+  type FeatureSummary,
   asActionId,
   asEffectId,
   asEventDefinitionId,
@@ -12,14 +10,14 @@ import {
   asInvariantId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
+  asSurfaceId,
+  asStatePath,
+  asEventName
+} from '$features/behavior-model';
 import { staticBehavioralIndexReader } from '../../infrastructure/persistence/StaticBehavioralIndexReader';
 import type { IndexedImplementation } from '../../domain/IndexedImplementation';
 import { verifyFeaturesUseCase } from './VerifyFeatures';
-import type { ProofContext, VerdictProof } from '$features/prover/ProverPort';
+import type { ProofContext, VerdictProof } from '$features/prover';
 
 const feature = (id: string, updatedAt = '2026-06-01T00:00:00.000Z'): Feature => ({
   id: asFeatureId(id),

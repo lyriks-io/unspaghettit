@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   asActionId,
   asExposureId,
   asEffectId,
@@ -10,10 +10,10 @@ import {
   asInvariantId,
   asRuleId,
   asSurfaceId,
-  asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asTransitionId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
 import { digestHasContent, digestLineCount } from '../DigestSpec';
 import { buildDigest } from './buildDigest';
 

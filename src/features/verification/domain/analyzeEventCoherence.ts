@@ -1,5 +1,4 @@
-import { isEvolution } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import { isEvolution, type Feature } from '$features/behavior-model';
 import type { EventCoherenceReport, EventHandlerFinding } from './EventCoherenceReport';
 
 /**

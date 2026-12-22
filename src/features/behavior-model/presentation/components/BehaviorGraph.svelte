@@ -19,7 +19,7 @@
     VisBehaviorGraphRenderer,
     type VisNetworkRuntime
   } from '$features/behavior-model/presentation/adapters/VisBehaviorGraphRenderer';
-  import type { Project } from '$features/projects/domain/entities/Project';
+  import type { Project } from '$features/projects';
 
   type Props = {
     feature?: Feature;

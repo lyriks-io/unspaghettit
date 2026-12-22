@@ -1,18 +1,16 @@
 import type {
   AppliedEffectRecord,
-  EffectApplication
-} from '$features/behavior-model/domain/services/EffectApplier';
-import type { ParameterError } from '$features/behavior-model/domain/services/ParameterValidator';
-import type { InvariantViolation } from '$features/behavior-model/domain/services/InvariantChecker';
-import type {
+  EffectApplication,
+  ParameterError,
+  InvariantViolation,
   ActionId,
   OutcomeId,
   RuleId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { ActionOutcomeKind } from '$features/behavior-model/domain/entities/ActionOutcome';
-import type { EventName } from '$features/behavior-model/domain/value-objects/EventName';
-import type { StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
+  SurfaceId,
+  ActionOutcomeKind,
+  EventName,
+  StateSnapshot
+} from '$features/behavior-model';
 
 export type SimulationStatus = 'success' | 'blocked';
 

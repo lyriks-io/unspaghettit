@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { FeatureCardModel } from '$features/behavior-model/application/use-cases/ListFeaturesWithMaturity';
   import { withBase } from '$shared/routing/appBase';
-  import TagDotStrip from '$features/tag-palette/presentation/components/TagDotStrip.svelte';
+  import { TagDotStrip } from '$features/tag-palette/ui';
   import ProgressBar from '$shared/presentation/components/ProgressBar.svelte';
 
   type Props = {

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { asFeatureId, asSurfaceId, asTransitionId } from '$features/behavior-model/domain/value-objects/ids';
+import {
+  type Feature,
+  type Surface,
+  asFeatureId,
+  asSurfaceId,
+  asTransitionId
+} from '$features/behavior-model';
 import { sourceFacts } from './sourceFacts';
 
 const surface = (over: Partial<Surface> = {}): Surface => ({

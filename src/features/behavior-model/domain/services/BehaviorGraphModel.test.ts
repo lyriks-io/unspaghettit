@@ -16,8 +16,7 @@ import {
   deriveBehaviorGraphView,
   filterBehaviorGraphView
 } from './BehaviorGraphModel';
-import type { Project } from '$features/projects/domain/entities/Project';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { type Project, asProjectId } from '$features/projects';
 
 const surface: Surface = {
   id: asSurfaceId('checkout'),

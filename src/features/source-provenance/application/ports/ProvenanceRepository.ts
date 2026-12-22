@@ -1,4 +1,4 @@
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { Provenance } from '$features/source-provenance/domain/Provenance';
 
 export interface ProvenanceRepository {

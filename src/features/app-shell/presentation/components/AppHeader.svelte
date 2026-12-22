@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import GlobalSearch from '$features/global-search/presentation/components/GlobalSearch.svelte';
-  import { builderModeStore } from '$features/builder-mode/presentation/stores/builderModeStore.svelte';
+  import { GlobalSearch } from '$features/global-search/ui';
+  import { builderModeStore } from '$features/builder-mode/ui';
   import { themeStore } from '$lib/theme/themeStore.svelte';
   import { isBuilderRoute, usesWideContent } from '$features/app-shell/presentation/routeContext';
   import HeaderBrand from '$features/app-shell/presentation/components/HeaderBrand.svelte';

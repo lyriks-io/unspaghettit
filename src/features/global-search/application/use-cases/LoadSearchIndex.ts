@@ -1,9 +1,6 @@
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import type { DomainRepository } from '$features/domains/application/ports/DomainRepository';
+import { type FeatureRepository, type Feature, asFeatureId } from '$features/behavior-model';
+import { type ProjectRepository, asProjectId } from '$features/projects';
+import type { DomainRepository } from '$features/domains';
 import { buildSearchDocs } from '../../domain/buildSearchDocs';
 import type {
   SearchDoc,

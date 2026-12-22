@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
-import { asValueSetId } from '$features/behavior-model/domain/value-objects/ids';
+import { storefrontFeature } from '$features/behavior-model/testing';
+import { asValueSetId } from '$features/behavior-model';
 import { generateTypesTool } from './generateTypes';
 
 describe('generateTypesTool', () => {

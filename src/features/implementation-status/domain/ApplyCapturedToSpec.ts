@@ -1,21 +1,19 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
 import {
+  type Action,
+  type Feature,
+  type Invariant,
+  type Rule,
   isCompositeCondition,
   isQuantifierCondition,
   type LeafRuleCondition,
-  type RuleCondition
-} from '$features/behavior-model/domain/value-objects/RuleCondition';
-import type { ResourceId } from '$features/behavior-model/domain/value-objects/ids';
-import type { Operator } from '$features/behavior-model/domain/value-objects/Operator';
-import { ALL_OPERATORS } from '$features/behavior-model/domain/value-objects/Operator';
-import type { RuleCategory } from '$features/behavior-model/domain/value-objects/RuleCategory';
-import { ALL_RULE_CATEGORIES } from '$features/behavior-model/domain/value-objects/RuleCategory';
-import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import {
+  type RuleCondition,
+  type ResourceId,
+  type Operator,
+  ALL_OPERATORS,
+  type RuleCategory,
+  ALL_RULE_CATEGORIES,
+  type StatePath,
+  type StateValue,
   updateAction,
   updateEntity,
   updateInvariantOnCapability,
@@ -23,7 +21,7 @@ import {
   updateRuleOnCapability,
   updateRuleOnSurface,
   updateStateDefinition
-} from '$features/behavior-model/domain/services/FeatureTransforms';
+} from '$features/behavior-model';
 import type { EntityType } from './ImplementationStatus';
 
 /**

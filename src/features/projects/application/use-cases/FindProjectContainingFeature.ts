@@ -1,4 +1,4 @@
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { Project } from '$features/projects/domain/entities/Project';
 import type { ProjectRepository } from '../ports/ProjectRepository';
 

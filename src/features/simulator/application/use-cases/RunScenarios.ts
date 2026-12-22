@@ -1,41 +1,33 @@
 import { createHash } from 'node:crypto';
 import {
   callableParameterNames,
-  type Action
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type {
-  Scenario,
-  ScenarioAssertion
-} from '$features/behavior-model/domain/entities/Scenario';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { readPath, type StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
-import { evaluateExpression, isExpression } from '$features/behavior-model/domain/value-objects/Expression';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import { otherFeatureSeeder } from '$features/behavior-model/domain/services/StateSnapshot';
-import { advanceClock } from '$features/behavior-model/domain/value-objects/SimulationClock';
-import {
+  type Action,
+  type Feature,
+  type Persona,
+  type Scenario,
+  type ScenarioAssertion,
+  type Surface,
+  readPath,
+  type StateSnapshot,
+  evaluateExpression,
+  isExpression,
+  type StateValue,
+  type Invariant,
+  otherFeatureSeeder,
+  advanceClock,
   fillDefaults,
   type ParameterError,
-  type ParameterValues
-} from '$features/behavior-model/domain/services/ParameterValidator';
-import type { InvariantViolation } from '$features/behavior-model/domain/services/InvariantChecker';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import {
+  type ParameterValues,
+  type InvariantViolation,
+  evaluateCondition,
   applyPersonaToParameters,
-  applyPersonaToSnapshot
-} from '$features/behavior-model/domain/services/PersonaApplier';
-import {
+  applyPersonaToSnapshot,
   applyScenarioToParameters,
-  applyScenarioToSnapshot
-} from '$features/behavior-model/domain/services/ScenarioApplier';
-import type {
-  ActionId,
-  ScenarioId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+  applyScenarioToSnapshot,
+  type ActionId,
+  type ScenarioId,
+  type SurfaceId
+} from '$features/behavior-model';
 import { scenarioExercises } from '$features/simulator/domain/ScenarioScope';
 import { simulate } from '$features/simulator/domain/SimulatorEngine';
 import type { EvaluatedRuleRecord } from '$features/simulator/domain/SimulationResult';

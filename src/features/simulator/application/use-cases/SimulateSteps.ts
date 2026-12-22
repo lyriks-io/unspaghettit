@@ -1,17 +1,17 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Invariant,
+  type StateDefinition,
+  type Surface,
   applyPersonaToParameters,
-  applyPersonaToSnapshot
-} from '$features/behavior-model/domain/services/PersonaApplier';
-import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-import { advanceClock } from '$features/behavior-model/domain/value-objects/SimulationClock';
-import type { StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import { seedOtherFeatureDefaults } from '$features/behavior-model/domain/services/StateSnapshot';
+  applyPersonaToSnapshot,
+  type ParameterValues,
+  advanceClock,
+  type StateSnapshot,
+  type StateValue,
+  seedOtherFeatureDefaults
+} from '$features/behavior-model';
 import { simulate } from '$features/simulator/domain/SimulatorEngine';
 import type {
   ActionOutcomeResult,

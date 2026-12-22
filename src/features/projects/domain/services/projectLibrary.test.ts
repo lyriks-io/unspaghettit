@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Entity } from '$features/behavior-model/domain/entities/Entity';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
 import {
+  type Entity,
+  type Feature,
+  type Persona,
   asEntityId,
   asFeatureId,
   asPersonaId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 import type { Project } from '../entities/Project';
 import { asProjectId } from '../value-objects/ids';
 import {

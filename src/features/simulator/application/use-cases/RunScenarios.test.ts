@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Scenario } from '$features/behavior-model/domain/entities/Scenario';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Scenario,
+  type Feature,
+  type Persona,
+  type Surface,
   asActionId,
   asConstantId,
   asEffectId,
@@ -15,9 +15,9 @@ import {
   asRuleId,
   asScenarioId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '$features/behavior-model';
 import { runScenariosUseCase } from './RunScenarios';
 
 const makeFeature = (action: Action, personas: readonly Persona[] = []): Feature => {

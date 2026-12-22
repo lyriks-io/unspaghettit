@@ -4,7 +4,7 @@
   import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
   import { onboardingStore } from '$features/tutorial/presentation/stores/onboardingStore.svelte';
   import { firstFeatureTour } from '$features/tutorial/infrastructure/tours/firstFeatureTour';
-  import { runLoadSamplesFlow } from '$features/behavior-model/presentation/loadSamplesFlow';
+  import { runLoadSamplesFlow } from '$features/behavior-model/ui';
 
   /**
    * Persistent "Getting started" strip under the header. Stays visible

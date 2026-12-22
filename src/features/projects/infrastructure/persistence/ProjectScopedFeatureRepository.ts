@@ -1,13 +1,13 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  FeatureRepository,
-  FeatureSummary
-} from '$features/behavior-model/application/ports/FeatureRepository';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import {
+  type Feature,
+  type FeatureRepository,
+  type FeatureSummary,
+  type FeatureId,
+  listAllFeatures
+} from '$features/behavior-model';
 import type { ProjectRepository } from '../../application/ports/ProjectRepository';
 import type { Project } from '../../domain/entities/Project';
 import { resolveLibraryRefs, stripLibraryRefs } from '../../domain/services/projectLibrary';
-import { listAllFeatures } from '$features/behavior-model/application/services/bulkRead';
 import { listAllProjects } from '../../application/services/bulkRead';
 
 /**

@@ -1,9 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fixedClock } from '$shared/domain/Clock';
-import { asActionId, asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
-import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { Project } from '$features/projects/domain/entities/Project';
+import { asActionId, asFeatureId } from '$features/behavior-model';
+import { asProjectId, type Project } from '$features/projects';
+import { InMemoryProjectRepository } from '$features/projects/testing';
 import { asQueueItemId, type QueueItem } from '../../domain/entities/QueueItem';
 import { dequeueQueueItemUseCase } from './DequeueQueueItem';
 import { moveQueueItemUseCase } from './MoveQueueItem';

@@ -1,10 +1,10 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { SourceSpan } from '$features/source-provenance/domain/Provenance';
+import type { Feature } from '$features/behavior-model';
 import {
+  type SourceSpan,
   deriveIndexKey,
   normalizeRepoPath,
   type AdoptionSourceMeta
-} from '$features/source-provenance/domain/CodeAdoption';
+} from '$features/source-provenance';
 
 /**
  * Code evidence for spec↔code mappings: one concept, whichever direction the

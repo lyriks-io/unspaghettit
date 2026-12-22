@@ -1,10 +1,12 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Entity } from '$features/behavior-model/domain/entities/Entity';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Transition } from '$features/behavior-model/domain/entities/Transition';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type {
+  Action,
+  Entity,
+  Invariant,
+  Rule,
+  StateDefinition,
+  Transition,
+  Feature
+} from '$features/behavior-model';
 import type { EntityType } from './ImplementationStatus';
 
 /** A single field comparison row. `path` is dot-notation (e.g. `condition.left`). */

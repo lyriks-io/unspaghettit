@@ -1,12 +1,15 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { StateType, StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
+  import {
+    type Feature,
+    type StateType,
+    type StateValue,
+    statePathFromName,
+    isStatePath
+  } from '$features/behavior-model';
   import type {
     StateVariable,
     StateVariableProjection
   } from '$features/projects/domain/entities/StateVariable';
-  import { statePathFromName } from '$features/behavior-model/domain/value-objects/humanize';
-  import { isStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
 
   type DeclareInput = {
     path: string;
