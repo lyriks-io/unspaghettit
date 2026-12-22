@@ -20,28 +20,20 @@
  * so the builders see only ids.
  */
 
-import type {
-  Action,
-  ActionExposure
-} from '../../src/features/behavior-model/domain/entities/Action';
-import type {
-  AcceptanceCriterion,
-  AcceptanceOutcome,
-  CriterionRelation
-} from '../../src/features/behavior-model/domain/entities/AcceptanceCriterion';
-import { ALL_ACCEPTANCE_OUTCOMES } from '../../src/features/behavior-model/domain/entities/AcceptanceCriterion';
-import type {
-  Invariant
-} from '../../src/features/behavior-model/domain/entities/Invariant';
-import type { ReachabilityGoal } from '../../src/features/behavior-model/domain/entities/ReachabilityGoal';
-import type { Rule } from '../../src/features/behavior-model/domain/entities/Rule';
-import type {
-  Scenario,
-  ScenarioAssertion,
-  ScenarioStep
-} from '../../src/features/behavior-model/domain/entities/Scenario';
-import type { Effect } from '../../src/features/behavior-model/domain/value-objects/Effect';
 import {
+  type Action,
+  type ActionExposure,
+  type AcceptanceCriterion,
+  type AcceptanceOutcome,
+  type CriterionRelation,
+  ALL_ACCEPTANCE_OUTCOMES,
+  type Invariant,
+  type ReachabilityGoal,
+  type Rule,
+  type Scenario,
+  type ScenarioAssertion,
+  type ScenarioStep,
+  type Effect,
   asAcceptanceCriterionId,
   asActionId,
   asEffectId,
@@ -50,9 +42,9 @@ import {
   asReachabilityGoalId,
   asRuleId,
   asScenarioId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '../../src/features/behavior-model';
 
 type Raw = Record<string, unknown>;
 
@@ -540,6 +532,6 @@ export const patchActionExposure = (current: ActionExposure, input: Raw): Action
 
 // Re-export the effect-id helper so batch.ts builders can reuse it without
 // importing from a deep value-object path.
-export { asEffectId as mintEffectId } from '../../src/features/behavior-model/domain/value-objects/ids';
+export { asEffectId as mintEffectId } from '../../src/features/behavior-model';
 // Same for the Effect type so callers can type their effect builders.
 export type { Effect };

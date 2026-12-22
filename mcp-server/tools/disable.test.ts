@@ -2,20 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryProjectRepository } from '../../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import type { ProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { stable } from '../../src/features/behavior-model/domain/services/FeatureElementVersions';
-import { unavailableProver } from '../../src/features/prover/unavailableProver';
-import type { Prover } from '../../src/features/prover/ProverPort';
+import { type Feature, asFeatureId, stable } from '../../src/features/behavior-model';
 import {
+  InMemoryFeatureRepository,
   ADRIEN,
   VALIDATION,
   validationFeature
-} from '../../src/features/behavior-model/domain/services/DisabledElements.fixture';
+} from '../../src/features/behavior-model/testing';
+import { InMemoryProjectRepository } from '../../src/features/projects/testing';
+import type { Project, ProjectId } from '../../src/features/projects';
+import { unavailableProver } from '../../src/features/prover/testing';
+import type { Prover } from '../../src/features/prover';
 import { buildServer } from '../server';
 
 /**

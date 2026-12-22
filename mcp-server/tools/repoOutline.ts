@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync, type Dirent } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { z } from 'zod';
-import { normalizeRepoPath } from '../../src/features/source-provenance/domain/CodeAdoption';
+import { normalizeRepoPath } from '../../src/features/source-provenance';
 import { trackTokens } from '../metrics';
 import { errorText, text, type ToolDeps } from './_shared';
 

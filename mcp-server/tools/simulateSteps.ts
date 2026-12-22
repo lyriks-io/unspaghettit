@@ -1,21 +1,27 @@
 import { z } from 'zod';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import { introducedValidationErrors } from '../../src/features/behavior-model/domain/services/FeatureValidator';
-import { normalizeFeatureEmittedEvents } from '../../src/features/behavior-model/domain/services/FeatureEmittedEventsNormalizer';
-import type { ParameterValues } from '../../src/features/behavior-model/domain/services/ParameterValidator';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { StateSnapshot } from '../../src/features/behavior-model/domain/value-objects/StatePath';
-import { batchScenariosTool } from '../../src/features/mcp-tools/application/tools/batchScenarios';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
 import {
+  type Feature,
+  type Invariant,
+  introducedValidationErrors,
+  normalizeFeatureEmittedEvents,
+  type ParameterValues,
+  asFeatureId,
+  type StateSnapshot,
+  disableInMemory,
+  disabledActionRefusal,
+  operativeFeature,
+  scenariosLeftOut
+} from '../../src/features/behavior-model';
+import { batchScenariosTool } from '../../src/features/mcp-tools';
+import {
+  runScenariosUseCase,
   simulateSteps,
   WalkStepNotFoundError,
-  type WalkStep
-} from '../../src/features/simulator/application/use-cases/SimulateSteps';
-import { exploreStateSpace } from '../../src/features/simulator/domain/StateExplorer';
-import { analyzeSurfaceReachability } from '../../src/features/simulator/domain/SurfaceReachability';
-import { scenarioVerdict } from '../../src/features/verification/domain/aggregateVerdict';
+  type WalkStep,
+  exploreStateSpace,
+  analyzeSurfaceReachability
+} from '../../src/features/simulator';
+import { scenarioVerdict } from '../../src/features/verification';
 import {
   recordingIdGenerator,
   replayingIdGenerator
@@ -24,15 +30,8 @@ import { trackTokens } from '../metrics';
 import { applyOps } from './batch-ops/applyOps';
 import type { Op } from './batch-ops/opHelpers';
 import { collectFeatureEntityIds } from './short-ids';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { activeProver } from '../../src/features/prover/loadProver';
-import {
-  disableInMemory,
-  disabledActionRefusal,
-  operativeFeature,
-  scenariosLeftOut
-} from '../../src/features/behavior-model/domain/services/DisabledElements';
+import { findOwningProject, asProjectId } from '../../src/features/projects';
+import { activeProver } from '../../src/composition/node.server';
 import { errorText, text, type ToolDeps } from './_shared';
 
 /** The most steps one walk runs: a flow, not a load test. */

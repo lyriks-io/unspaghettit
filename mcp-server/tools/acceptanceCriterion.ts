@@ -2,14 +2,12 @@ import { z } from 'zod';
 import {
   addAcceptanceCriterion,
   removeAcceptanceCriterion,
-  updateAcceptanceCriterion
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { AcceptanceCriterion } from '../../src/features/behavior-model/domain/entities/AcceptanceCriterion';
-import { criterionStandingWarnings } from '../../src/features/behavior-model/domain/services/CriterionStanding';
-import {
+  updateAcceptanceCriterion,
+  type AcceptanceCriterion,
+  criterionStandingWarnings,
   asAcceptanceCriterionId,
   asFeatureId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import {
   buildAcceptanceCriterion as buildAcceptanceCriterionBody,
   buildAcceptanceCriterionPatch

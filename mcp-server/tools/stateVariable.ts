@@ -1,23 +1,21 @@
 import { z } from 'zod';
-import { saveProjectUseCase } from '../../src/features/projects/application/use-cases/SaveProject';
-import type { StateVariable } from '../../src/features/projects/domain/entities/StateVariable';
 import {
+  saveProjectUseCase,
+  type StateVariable,
   projectStateVariables,
-  stateCoherenceIssues
-} from '../../src/features/projects/domain/services/stateRegistry';
-import {
+  stateCoherenceIssues,
   asProjectId,
   asStateVariableId
-} from '../../src/features/projects/domain/value-objects/ids';
+} from '../../src/features/projects';
 import {
   asEntityFieldId,
   asEntityId,
   asFeatureId,
   asSurfaceId,
-  asValueSetId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
-import type { StateType } from '../../src/features/behavior-model/domain/value-objects/StateValue';
+  asValueSetId,
+  asStatePath,
+  type StateType
+} from '../../src/features/behavior-model';
 import { coerceScalarByType, errorText, text, writeErrorText, type ToolDeps } from './_shared';
 import { expandProjectId } from './short-ids';
 

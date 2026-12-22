@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-import { JsonFolderFeatureRepository } from '../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
+import { JsonFolderFeatureRepository, seedFeatures } from '../src/composition/node.server';
 import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
-import { seedFeatures } from '../src/features/behavior-model/infrastructure/seed/seedFeatures';
 
 const main = async (): Promise<void> => {
   const override = process.env.UNSPA_SNAPSHOTS;

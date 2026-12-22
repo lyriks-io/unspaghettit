@@ -1,17 +1,23 @@
 import { z } from 'zod';
-import type { ParameterValues } from '../../src/features/behavior-model/domain/services/ParameterValidator';
-import type { StateSnapshot } from '../../src/features/behavior-model/domain/value-objects/StatePath';
 import {
+  type ParameterValues,
+  type StateSnapshot,
   asActionId,
   asFeatureId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
-import { exploreStateSpace } from '../../src/features/simulator/domain/StateExplorer';
-import { analyzeSurfaceReachability } from '../../src/features/simulator/domain/SurfaceReachability';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath,
+  type Feature,
+  type FeatureRepository,
+  loadFeaturesByIds as readFeaturesByIds,
+  disabledActionRefusal,
+  scenariosLeftOut
+} from '../../src/features/behavior-model';
+import { asProjectId, findOwningProject } from '../../src/features/projects';
+import {
+  runScenariosUseCase,
+  exploreStateSpace,
+  analyzeSurfaceReachability
+} from '../../src/features/simulator';
 import {
   ALL_NEIGHBORHOOD_EDGE_KINDS,
   dryRunSimulateTool,
@@ -26,26 +32,19 @@ import {
   listFeatureIdsTool,
   listFeaturesTool,
   scoreFeatureTool,
-  type NeighborhoodEdgeKind
-} from '../../src/features/mcp-tools/application/tools';
-import type { DigestScopeRef } from '../../src/features/behavior-digest/domain/ports/DigestProjector';
+  type NeighborhoodEdgeKind,
+  generateTypesTool
+} from '../../src/features/mcp-tools';
+import type { DigestScopeRef } from '../../src/features/behavior-digest';
 import { trackTokens } from '../metrics';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { FeatureRepository } from '../../src/features/behavior-model/application/ports/FeatureRepository';
 import { errorText, loadProjectContext, loadProjectSiblings, text, type ToolDeps } from './_shared';
 import { runGenerateTypes } from './_codegen';
-import { generateTypesTool } from '../../src/features/mcp-tools/application/tools/generateTypes';
 import {
   expandFeatureId,
   expandIdInFeature,
   expandProjectId
 } from './short-ids';
-import { loadFeaturesByIds as readFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import { activeProver } from '../../src/features/prover/loadProver';
-import {
-  disabledActionRefusal,
-  scenariosLeftOut
-} from '../../src/features/behavior-model/domain/services/DisabledElements';
+import { activeProver } from '../../src/composition/node.server';
 
 /** Whether the action belongs to the surface, for a scenario run narrowed to one surface. */
 const inSurface = (feature: Feature, surfaceId: string, actionId: string): boolean =>

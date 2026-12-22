@@ -1,32 +1,33 @@
-import type { ProverLoad } from '../../src/features/prover/loadProver';
+import type { ProverLoad } from '../../src/composition/node.server';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { FeatureRepository } from '../../src/features/behavior-model/application/ports/FeatureRepository';
 import {
+  type FeatureRepository,
   FeatureNotFoundError,
   FeatureValidationError,
-  type mutateFeatureUseCase
-} from '../../src/features/behavior-model/application/use-cases/MutateFeature';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
+  type mutateFeatureUseCase,
+  EntityNotFoundInFeatureError,
+  type ActionId,
+  type SurfaceId,
+  type Feature,
+  type Invariant,
+  loadFeaturesByIds,
+  operativeFeature
+} from '../../src/features/behavior-model';
 import type {
-  ActionId,
-  SurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { getImplementationStatusUseCase } from '../../src/features/implementation-status/application/use-cases/GetImplementationStatus';
-import type { reportImplementationStatusUseCase } from '../../src/features/implementation-status/application/use-cases/ReportImplementationStatus';
-import type { recordCriteriaEvidenceUseCase } from '../../src/features/implementation-status/application/use-cases/RecordCriteriaEvidence';
-import type { ProvenanceRepository } from '../../src/features/source-provenance/application/ports/ProvenanceRepository';
-import type { ProjectSourceRepository } from '../../src/features/source-provenance/application/ports/ProjectSourceRepository';
-import type { ProjectRepository } from '../../src/features/projects/application/ports/ProjectRepository';
+  getImplementationStatusUseCase,
+  reportImplementationStatusUseCase,
+  recordCriteriaEvidenceUseCase
+} from '../../src/features/implementation-status';
+import type {
+  ProvenanceRepository,
+  ProjectSourceRepository
+} from '../../src/features/source-provenance';
+import { type ProjectRepository, findOwningProject } from '../../src/features/projects';
 import type { Clock } from '../../src/shared/domain/Clock';
 import type { IdGenerator } from '../../src/shared/domain/IdGenerator';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import { loadFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
+import { runScenariosUseCase } from '../../src/features/simulator';
 import type { RepoContext } from '../server';
 import { expandFeatureId } from './short-ids';
-import { operativeFeature } from '../../src/features/behavior-model/domain/services/DisabledElements';
 
 export type ToolDeps = {
   readonly server: McpServer;

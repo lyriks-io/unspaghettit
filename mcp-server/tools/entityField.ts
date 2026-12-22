@@ -2,20 +2,16 @@ import { z } from 'zod';
 import {
   addEntityField,
   removeEntityField,
-  updateEntityField
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { EntityField } from '../../src/features/behavior-model/domain/entities/Entity';
-import {
+  updateEntityField,
+  type EntityField,
   ALL_DATA_FIELD_TYPES,
-  type EntityFieldType
-} from '../../src/features/behavior-model/domain/value-objects/EntityFieldType';
-import {
+  type EntityFieldType,
   asEntityFieldId,
   asEntityId,
   asFeatureId,
-  asValueSetId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asValueSetId,
+  asStatePath
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const dataFieldTypeSchema = z.enum(

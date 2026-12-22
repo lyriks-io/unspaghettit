@@ -1,16 +1,15 @@
 import { z } from 'zod';
-import { composeProjectChange } from '../../src/features/prover/application/composeProjectChange';
+import { composeProjectChange, type ProverLoad } from '../../src/composition/node.server';
 import { modelGaps } from './modelGaps';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { normalizeFeatureEmittedEvents } from '../../src/features/behavior-model/domain/services/FeatureEmittedEventsNormalizer';
-import { introducedValidationErrors } from '../../src/features/behavior-model/domain/services/FeatureValidator';
-import { loadFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import type { ProverLoad } from '../../src/features/prover/loadProver';
-import type { ProverHost, ProverProject } from '../../src/features/prover/ProverPort';
+import {
+  type Feature,
+  normalizeFeatureEmittedEvents,
+  introducedValidationErrors,
+  loadFeaturesByIds,
+  asFeatureId
+} from '../../src/features/behavior-model';
+import { findOwningProject, type Project, asProjectId } from '../../src/features/projects';
+import type { ProverHost, ProverProject } from '../../src/features/prover';
 import { replayingIdGenerator } from '../../src/shared/domain/IdGenerator';
 import { trackTokens } from '../metrics';
 import { applyOps } from './batch-ops/applyOps';

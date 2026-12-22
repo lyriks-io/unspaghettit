@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { storefrontFeature } from '../../src/features/behavior-model/infrastructure/seed/seedStorefront';
+import {
+  InMemoryFeatureRepository,
+  storefrontFeature
+} from '../../src/features/behavior-model/testing';
 import { buildServer } from '../server';
 
 /**

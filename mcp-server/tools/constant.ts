@@ -2,15 +2,13 @@ import { z } from 'zod';
 import {
   addConstant,
   removeConstant,
-  updateConstant
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Constant } from '../../src/features/behavior-model/domain/entities/Constant';
-import type { StateValue } from '../../src/features/behavior-model/domain/value-objects/StateValue';
-import {
+  updateConstant,
+  EntityNotFoundInFeatureError,
+  type Constant,
+  type StateValue,
   asConstantId,
   asFeatureId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 // A constant holds any scalar or array StateValue. Objects are not accepted

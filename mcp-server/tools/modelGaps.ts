@@ -1,4 +1,4 @@
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../src/features/behavior-model';
 import { detectSpecGaps } from './specGaps';
 
 /** Modeling checks shared by the solver and scenario-only comparisons. */

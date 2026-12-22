@@ -2,11 +2,9 @@ import { z } from 'zod';
 import {
   addResource,
   removeResource,
-  updateResource
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Resource } from '../../src/features/behavior-model/domain/entities/Resource';
-import {
+  updateResource,
+  EntityNotFoundInFeatureError,
+  type Resource,
   ALL_ACCESS_MODES,
   ALL_AUTH_METHODS,
   ALL_RESOURCE_KINDS,
@@ -16,12 +14,10 @@ import {
   type AuthenticationMethod,
   type ResourceKind,
   type ResourceScope,
-  type ResourceSensitivity
-} from '../../src/features/behavior-model/domain/value-objects/Resource';
-import {
+  type ResourceSensitivity,
   asFeatureId,
   asResourceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const kindSchema = z.enum(

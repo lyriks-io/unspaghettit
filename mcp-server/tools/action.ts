@@ -2,17 +2,13 @@ import { z } from 'zod';
 import {
   addAction,
   removeAction,
-  updateAction
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type {
-  Action,
-  ActionRole
-} from '../../src/features/behavior-model/domain/entities/Action';
-import {
+  updateAction,
+  type Action,
+  type ActionRole,
   asActionId,
   asFeatureId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 import { evolutionInputSchema, normalizeEvolution } from './_evolution';
 import { buildActionActor, buildActionActorPatch } from './_entity_builders';

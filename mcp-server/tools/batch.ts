@@ -2,47 +2,41 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import {
   FeatureNotFoundError,
-  FeatureValidationError
-} from '../../src/features/behavior-model/application/use-cases/MutateFeature';
-import {
+  FeatureValidationError,
   introducedValidationErrors,
-  type ValidationResult
-} from '../../src/features/behavior-model/domain/services/FeatureValidator';
-import { scoreFeature } from '../../src/features/maturity/domain/MaturityScorer';
-import { scoreFeatureTool } from '../../src/features/mcp-tools/application/tools/scoreFeature';
+  type ValidationResult,
+  type Feature,
+  unmovedGuardWarnings,
+  type Invariant,
+  asFeatureId,
+  stampElementVersions,
+  criterionStandingWarnings,
+  entityFieldPathWarnings,
+  detectStaleWrite,
+  staleWriteMessage,
+  relatedElsewhereForPaths,
+  statePathsOfChange,
+  normalizeFeatureEmittedEvents,
+  operativeFeature
+} from '../../src/features/behavior-model';
+import { scoreFeature } from '../../src/features/maturity';
 import {
+  scoreFeatureTool,
   batchScenariosTool,
   type BatchScenarios
-} from '../../src/features/mcp-tools/application/tools/batchScenarios';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { unmovedGuardWarnings } from '../../src/features/behavior-model/domain/services/stateWrites';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import { projectInvariantGuard } from '../../src/features/projects/application/services/projectInvariantGuard';
+} from '../../src/features/mcp-tools';
 import {
+  findOwningProject,
+  projectInvariantGuard,
   projectionPathIssues,
-  stateDeclarationIssues
-} from '../../src/features/projects/domain/services/stateRegistry';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { stampElementVersions } from '../../src/features/behavior-model/domain/services/FeatureElementVersions';
-import { criterionStandingWarnings } from '../../src/features/behavior-model/domain/services/CriterionStanding';
-import { entityFieldPathWarnings } from '../../src/features/behavior-model/domain/services/EntityFieldPaths';
-import {
-  detectStaleWrite,
-  staleWriteMessage
-} from '../../src/features/behavior-model/domain/services/StaleWrite';
-import {
-  relatedElsewhereForPaths,
-  statePathsOfChange
-} from '../../src/features/behavior-model/domain/services/RelatedElsewhere';
+  stateDeclarationIssues,
+  type Project
+} from '../../src/features/projects';
 import {
   recordingIdGenerator,
   replayingIdGenerator
 } from '../../src/shared/domain/IdGenerator';
-import { normalizeFeatureEmittedEvents } from '../../src/features/behavior-model/domain/services/FeatureEmittedEventsNormalizer';
 import { applyOps } from './batch-ops/applyOps';
-import { operativeFeature } from '../../src/features/behavior-model/domain/services/DisabledElements';
 import type { Op } from './batch-ops/opHelpers';
 import { errorText, loadProjectSiblings, text, type ToolDeps } from './_shared';
 import { collectFeatureEntityIds, expandFeatureId } from './short-ids';

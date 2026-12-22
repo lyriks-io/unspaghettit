@@ -7,9 +7,8 @@
  *
  * Pure pass-through when the input matches an existing id exactly.
  */
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { FeatureRepository } from '../../src/features/behavior-model/application/ports/FeatureRepository';
-import type { ProjectRepository } from '../../src/features/projects/application/ports/ProjectRepository';
+import type { Feature, FeatureRepository } from '../../src/features/behavior-model';
+import type { ProjectRepository } from '../../src/features/projects';
 
 // Only hex characters (plus dashes inside legacy UUIDs) are eligible for
 // prefix expansion. Anything else (typos, legacy "id_xxx" strings) is

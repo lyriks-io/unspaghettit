@@ -1,8 +1,4 @@
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import {
-  disableElement,
-  enableElement
-} from '../../../src/features/behavior-model/domain/services/DisabledElements';
+import { type Feature, disableElement, enableElement } from '../../../src/features/behavior-model';
 import type { Op, OpContext } from './opHelpers';
 
 /** Who disabled an element when the op does not say: the standalone engine knows no person. */

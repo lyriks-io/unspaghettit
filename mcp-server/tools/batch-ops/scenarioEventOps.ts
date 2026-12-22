@@ -1,16 +1,14 @@
-import * as T from '../../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type {
-  EventDefinition,
-  EventPayloadField
-} from '../../../src/features/behavior-model/domain/entities/EventDefinition';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { EventName } from '../../../src/features/behavior-model/domain/value-objects/EventName';
+import * as T from '../../../src/features/behavior-model';
 import {
+  type EventDefinition,
+  type EventPayloadField,
+  type Feature,
+  type EventName,
   asActionId,
   asEventDefinitionId,
   asScenarioId,
   asSurfaceId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../../src/features/behavior-model';
 import { buildScenario, buildScenarioPatch } from '../_entity_builders';
 import {
   notFoundInOp,

@@ -2,19 +2,17 @@ import { z } from 'zod';
 import {
   addStateDefinition,
   removeStateDefinition,
-  updateStateDefinition
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { StateDefinition } from '../../src/features/behavior-model/domain/entities/StateDefinition';
-import type { StateType } from '../../src/features/behavior-model/domain/value-objects/StateValue';
-import {
+  updateStateDefinition,
+  type StateDefinition,
+  type StateType,
   asFeatureId,
   asStateDefinitionId,
   asSurfaceId,
-  asValueSetId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStateVariableId } from '../../src/features/projects/domain/value-objects/ids';
-import type { SurfaceId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asValueSetId,
+  type SurfaceId,
+  asStatePath
+} from '../../src/features/behavior-model';
+import { asStateVariableId } from '../../src/features/projects';
 import {
   coerceScalarByType,
   errorText,
@@ -64,9 +62,7 @@ export const registerStateDefinitionTools = (deps: ToolDeps): void => {
       description,
       sharedWith
     }) => {
-      let canonical:
-        | import('../../src/features/projects/domain/entities/StateVariable').StateVariable
-        | undefined;
+      let canonical: import('../../src/features/projects').StateVariable | undefined;
       if (stateVariableId) {
         const summaries = await projectRepo.list();
         for (const summary of summaries) {

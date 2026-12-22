@@ -1,14 +1,15 @@
-import * as T from '../../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Constant } from '../../../src/features/behavior-model/domain/entities/Constant';
-import type { Dependency } from '../../../src/features/behavior-model/domain/entities/Dependency';
-import type { Entity, EntityField } from '../../../src/features/behavior-model/domain/entities/Entity';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Persona } from '../../../src/features/behavior-model/domain/entities/Persona';
-import type { Resource } from '../../../src/features/behavior-model/domain/entities/Resource';
-import type { StateValue } from '../../../src/features/behavior-model/domain/value-objects/StateValue';
-import type { Transition } from '../../../src/features/behavior-model/domain/entities/Transition';
-import type { ValueSet } from '../../../src/features/behavior-model/domain/entities/ValueSet';
+import * as T from '../../../src/features/behavior-model';
 import {
+  type Constant,
+  type Dependency,
+  type Entity,
+  type EntityField,
+  type Feature,
+  type Persona,
+  type Resource,
+  type StateValue,
+  type Transition,
+  type ValueSet,
   asActionId,
   asConstantId,
   asDependencyId,
@@ -20,13 +21,13 @@ import {
   asSurfaceId,
   asTransitionId,
   asValueSetId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../../src/features/behavior-model';
 import {
   ALL_LIBRARY_KINDS,
   linkLibraryRef,
   unlinkLibraryRef,
   type LibraryKind
-} from '../../../src/features/projects/domain/services/projectLibrary';
+} from '../../../src/features/projects';
 import {
   buildDataField,
   buildOverrides,

@@ -2,15 +2,13 @@ import { z } from 'zod';
 import {
   addScenarioToCapability,
   removeScenarioFromCapability,
-  updateScenarioOnCapability
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Scenario } from '../../src/features/behavior-model/domain/entities/Scenario';
-import {
+  updateScenarioOnCapability,
+  type Scenario,
   asActionId,
   asFeatureId,
   asScenarioId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { buildScenario, buildScenarioPatch } from './_entity_builders';
 import { runMutation, type ToolDeps } from './_shared';
 

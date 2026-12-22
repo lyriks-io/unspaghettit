@@ -1,8 +1,8 @@
-import * as T from '../../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Rule } from '../../../src/features/behavior-model/domain/entities/Rule';
-import type { Effect } from '../../../src/features/behavior-model/domain/value-objects/Effect';
+import * as T from '../../../src/features/behavior-model';
 import {
+  type Feature,
+  type Rule,
+  type Effect,
   asAcceptanceCriterionId,
   asActionId,
   asEffectId,
@@ -10,7 +10,7 @@ import {
   asReachabilityGoalId,
   asRuleId,
   asSurfaceId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../../src/features/behavior-model';
 import {
   buildAcceptanceCriterion,
   buildAcceptanceCriterionPatch,

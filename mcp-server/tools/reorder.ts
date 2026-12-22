@@ -3,15 +3,13 @@ import {
   moveActionBy,
   moveParameterBy,
   moveStateDefinitionBy,
-  moveSurfaceBy
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import {
+  moveSurfaceBy,
   asActionId,
   asFeatureId,
   asParameterId,
   asStateDefinitionId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const directionSchema = z.enum(['up', 'down']).describe('up=toward index 0, down=toward end');

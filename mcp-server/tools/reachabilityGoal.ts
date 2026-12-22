@@ -2,13 +2,11 @@ import { z } from 'zod';
 import {
   addReachabilityGoal,
   removeReachabilityGoal,
-  updateReachabilityGoal
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { ReachabilityGoal } from '../../src/features/behavior-model/domain/entities/ReachabilityGoal';
-import {
+  updateReachabilityGoal,
+  type ReachabilityGoal,
   asFeatureId,
   asReachabilityGoalId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { buildReachabilityGoal as buildReachabilityGoalBody } from './_entity_builders';
 import { runMutation, type ToolDeps } from './_shared';
 

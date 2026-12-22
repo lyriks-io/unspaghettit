@@ -4,46 +4,38 @@ import { z } from 'zod';
 import {
   asActionId,
   asFeatureId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import {
+  asSurfaceId,
+  type Feature,
   closestStateKeys,
   stateRenameTargets
-} from '../../src/features/behavior-model/domain/services/StateRenames';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
+import { asProjectId } from '../../src/features/projects';
 import {
   ActionNotFoundForReportError,
   FeatureNotFoundForReportError,
   SurfaceNotFoundForReportError,
-  type ReportEntityInput
-} from '../../src/features/implementation-status/application/use-cases/ReportImplementationStatus';
-import type {
-  AuditMeta,
-  EntityType,
-  ExtraTag,
-  TagLocation
-} from '../../src/features/implementation-status/domain/ImplementationStatus';
-import { readScenarioResults } from '../../src/features/implementation-status/domain/ImplementationStatus';
-import {
+  type ReportEntityInput,
+  type AuditMeta,
+  type EntityType,
+  type ExtraTag,
+  type TagLocation,
+  readScenarioResults,
   buildSpanEvidenceMap,
   enrichLocation,
   sliceAround,
-  type SpanEvidence
-} from '../../src/features/implementation-status/domain/CodeEvidence';
-import type { AdoptionSourceMeta } from '../../src/features/source-provenance/domain/CodeAdoption';
+  type SpanEvidence,
+  criteriaEvidenceReport,
+  verifiedActionsOf,
+  readStatusDisabled,
+  readStatusAgainstSpec
+} from '../../src/features/implementation-status';
+import type { AdoptionSourceMeta } from '../../src/features/source-provenance';
 import { writeRepoLink, type BehavioralIndex, type IndexEntry, type RepoLink } from '../repo-link';
 import type { RepoContext } from '../server';
 import { errorText, text, type ToolDeps } from './_shared';
 import { inlineIndexSchema, isIndexSourceError, resolveIndexSource } from './_index-source';
 import { buildCriteriaIndexReport, criteriaEvidenceFromIndex } from './_criteria-index';
-import {
-  criteriaEvidenceReport,
-  verifiedActionsOf
-} from '../../src/features/implementation-status/domain/CriteriaEvidence';
 import { trackTokens } from '../metrics';
-import { readStatusDisabled } from '../../src/features/implementation-status/domain/DisabledStatus';
-import { readStatusAgainstSpec } from '../../src/features/implementation-status/application/use-cases/ReadStatusAgainstSpec';
 import { expandFeatureId, expandIdInFeature } from './short-ids';
 
 /** Read audit metadata for a given index key from .unspa.json, if available. */

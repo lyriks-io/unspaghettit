@@ -1,9 +1,8 @@
 import { z } from 'zod';
-import type { ContextChange, ProverHost } from '../../src/features/prover/ProverPort';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { analyzeActionDecisions } from '../../src/features/behavior-model/domain/services/DecisionAnalysis';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
-import { composeProjectChange } from '../../src/features/prover/application/composeProjectChange';
+import type { ContextChange, ProverHost } from '../../src/features/prover';
+import { type Feature, analyzeActionDecisions } from '../../src/features/behavior-model';
+import { runScenariosUseCase } from '../../src/features/simulator';
+import { composeProjectChange } from '../../src/composition/node.server';
 import { proverHost } from './prover';
 import { modelGaps } from './modelGaps';
 import { text, type ToolDeps } from './_shared';

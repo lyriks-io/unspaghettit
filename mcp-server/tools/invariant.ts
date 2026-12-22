@@ -8,15 +8,13 @@ import {
   removeInvariantFromSurface,
   updateFeatureInvariant,
   updateInvariantOnCapability,
-  updateInvariantOnSurface
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import {
+  updateInvariantOnSurface,
+  type Invariant,
   asActionId,
   asFeatureId,
   asInvariantId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { buildInvariant as buildInvariantBody } from './_entity_builders';
 import { runMutation, type ToolDeps } from './_shared';
 

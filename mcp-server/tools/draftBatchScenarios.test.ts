@@ -2,26 +2,26 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryProjectRepository } from '../../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { ProjectId } from '../../src/features/projects/domain/value-objects/ids';
 import {
+  type Feature,
   asActionId,
   asEffectId,
   asFeatureId,
   asInvariantId,
   asScenarioId,
   asStateDefinitionId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '../../src/features/behavior-model';
 import {
+  InMemoryFeatureRepository,
   ADRIEN,
   VALIDATION,
   validationFeature
-} from '../../src/features/behavior-model/domain/services/DisabledElements.fixture';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
+} from '../../src/features/behavior-model/testing';
+import { InMemoryProjectRepository } from '../../src/features/projects/testing';
+import type { ProjectId } from '../../src/features/projects';
+import { runScenariosUseCase } from '../../src/features/simulator';
 import { buildServer } from '../server';
 
 /**

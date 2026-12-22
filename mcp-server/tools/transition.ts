@@ -5,15 +5,13 @@ import {
   removeTransitionFromCapability,
   removeTransitionFromSurface,
   updateTransitionOnCapability,
-  updateTransitionOnSurface
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Transition } from '../../src/features/behavior-model/domain/entities/Transition';
-import {
+  updateTransitionOnSurface,
+  type Transition,
   asActionId,
   asFeatureId,
   asSurfaceId,
   asTransitionId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 export const registerTransitionTools = (deps: ToolDeps): void => {

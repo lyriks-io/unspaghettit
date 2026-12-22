@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { generateTypesTool } from '../../src/features/mcp-tools/application/tools/generateTypes';
+import type { Feature } from '../../src/features/behavior-model';
+import { generateTypesTool } from '../../src/features/mcp-tools';
 import { writeRepoLink, type RepoLink } from '../repo-link';
 import type { RepoContext } from '../server';
 

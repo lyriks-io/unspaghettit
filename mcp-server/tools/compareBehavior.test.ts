@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryProjectRepository } from '../../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+import { InMemoryFeatureRepository } from '../../src/features/behavior-model/testing';
+import { InMemoryProjectRepository } from '../../src/features/projects/testing';
+import type { Feature } from '../../src/features/behavior-model';
 import { blankFeature } from './simulateSteps';
 import { buildServer } from '../server';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
+import { runScenariosUseCase } from '../../src/features/simulator';
 
 const opened: { close(): Promise<void> }[] = [];
 afterEach(async () => { await Promise.all(opened.splice(0).map((s) => s.close())); });

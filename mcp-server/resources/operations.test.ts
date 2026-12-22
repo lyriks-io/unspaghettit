@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '../../src/features/behavior-model/infrastructure/seed/seedStorefront';
+import { storefrontFeature } from '../../src/features/behavior-model/testing';
 import { applyOps } from '../tools/batch-ops/applyOps';
 import { knownOpKinds, OPERATIONS_REFERENCE } from './operations';
 

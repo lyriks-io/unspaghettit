@@ -1,19 +1,21 @@
 import { z } from 'zod';
-import { createFeatureUseCase } from '../../src/features/behavior-model/application/use-cases/CreateFeature';
-import { deleteFeatureUseCase } from '../../src/features/behavior-model/application/use-cases/DeleteFeature';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { normalizeFeatureEmittedEvents } from '../../src/features/behavior-model/domain/services/FeatureEmittedEventsNormalizer';
-import { normalizeFeatureExpressions } from '../../src/features/behavior-model/domain/services/FeatureExpressionNormalizer';
-import { normalizeFeatureRuleCategories } from '../../src/features/behavior-model/domain/services/FeatureRuleCategoryNormalizer';
-import { normalizeFeatureSharedState } from '../../src/features/behavior-model/domain/services/FeatureSharedStateNormalizer';
-import { introducedValidationErrors } from '../../src/features/behavior-model/domain/services/FeatureValidator';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { stampElementVersions } from '../../src/features/behavior-model/domain/services/FeatureElementVersions';
+import {
+  createFeatureUseCase,
+  deleteFeatureUseCase,
+  type Feature,
+  normalizeFeatureEmittedEvents,
+  normalizeFeatureExpressions,
+  normalizeFeatureRuleCategories,
+  normalizeFeatureSharedState,
+  introducedValidationErrors,
+  asFeatureId,
+  stampElementVersions
+} from '../../src/features/behavior-model';
 import { addTag, normalizeTags, removeTag } from '../../src/shared/domain/Tags';
 import { setCoreTag } from '../../src/shared/domain/coreFeatureTag';
 import { ack, errorText, text, writeErrorText, type ToolDeps } from './_shared';
 import { expandFeatureId } from './short-ids';
-import { projectInvariantGuard } from '../../src/features/projects/application/services/projectInvariantGuard';
+import { projectInvariantGuard } from '../../src/features/projects';
 
 export const registerFeatureTools = (deps: ToolDeps): void => {
   const { server, repo, clock, ids, mutateFeature } = deps;

@@ -1,27 +1,29 @@
 import { z } from 'zod';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { detectDrift } from '../../src/features/verification/domain/detectDrift';
 import {
+  type Feature,
+  type Invariant,
+  asFeatureId,
+  listAllFeatures,
+  loadFeaturesByIds
+} from '../../src/features/behavior-model';
+import { asProjectId, findOwningProject } from '../../src/features/projects';
+import {
+  detectDrift,
   loadDriftOwnership,
   verifyFeaturesUseCase,
-  type DriftOwnership
-} from '../../src/features/verification/application/use-cases/VerifyFeatures';
-import { fileBehavioralIndexReader } from '../../src/features/verification/infrastructure/persistence/FileBehavioralIndexReader';
+  type DriftOwnership,
+  type BehavioralIndexReader,
+  strictThresholds
+} from '../../src/features/verification';
 import {
+  fileBehavioralIndexReader,
   inlineBehavioralIndexReader,
-  staticBehavioralIndexReader
-} from '../../src/features/verification/infrastructure/persistence/StaticBehavioralIndexReader';
-import type { BehavioralIndexReader } from '../../src/features/verification/application/ports/BehavioralIndexReader';
-import { strictThresholds } from '../../src/features/verification/domain/VerificationThresholds';
-import { activeProver } from '../../src/features/prover/loadProver';
+  staticBehavioralIndexReader,
+  activeProver
+} from '../../src/composition/node.server';
 import { trackTokens } from '../metrics';
 import { errorText, text, type ToolDeps } from './_shared';
 import { expandFeatureId } from './short-ids';
-import { listAllFeatures, loadFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
 
 /**
  * Read the index from the same `.unspa.json` the CLI bound this repo to. When

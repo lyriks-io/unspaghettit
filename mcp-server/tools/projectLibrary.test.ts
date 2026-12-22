@@ -2,12 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { asEntityId, asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { InMemoryProjectRepository } from '../../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
+import { type Feature, asEntityId, asFeatureId } from '../../src/features/behavior-model';
+import { InMemoryFeatureRepository } from '../../src/features/behavior-model/testing';
+import { type Project, asProjectId } from '../../src/features/projects';
+import { InMemoryProjectRepository } from '../../src/features/projects/testing';
 import { buildServer } from '../server';
 
 const now = '2026-11-13T00:00:00.000Z';

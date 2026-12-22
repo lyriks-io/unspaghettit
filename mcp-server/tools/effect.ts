@@ -5,15 +5,13 @@ import {
   removeEffectFromCapability,
   removeOnBlockedEffectFromCapability,
   updateEffectOnCapability,
-  updateOnBlockedEffectOnCapability
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Effect } from '../../src/features/behavior-model/domain/value-objects/Effect';
-import {
+  updateOnBlockedEffectOnCapability,
+  type Effect,
   asActionId,
   asEffectId,
   asFeatureId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const effectSchemaDescription =

@@ -2,10 +2,15 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { storefrontFeature } from '../../src/features/behavior-model/infrastructure/seed/seedStorefront';
-import { asAcceptanceCriterionId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { exportFeatureToJson, importFeatureFromJson } from '../../src/features/behavior-model/domain/services/FeatureJson';
+import {
+  InMemoryFeatureRepository,
+  storefrontFeature
+} from '../../src/features/behavior-model/testing';
+import {
+  asAcceptanceCriterionId,
+  exportFeatureToJson,
+  importFeatureFromJson
+} from '../../src/features/behavior-model';
 import { buildServer } from '../server';
 import { detectSpecGaps } from './specGaps';
 

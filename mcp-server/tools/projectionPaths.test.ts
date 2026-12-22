@@ -2,21 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryProjectRepository } from '../../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import type { ProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { asStateVariableId } from '../../src/features/projects/domain/value-objects/ids';
+import {
+  InMemoryFeatureRepository,
+  VALIDATION,
+  validationFeature
+} from '../../src/features/behavior-model/testing';
+import { InMemoryProjectRepository } from '../../src/features/projects/testing';
+import { type Project, type ProjectId, asStateVariableId } from '../../src/features/projects';
 import {
   asFeatureId,
   asStateDefinitionId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
-import {
-  VALIDATION,
-  validationFeature
-} from '../../src/features/behavior-model/domain/services/DisabledElements.fixture';
+  asSurfaceId,
+  asStatePath
+} from '../../src/features/behavior-model';
 import { buildServer } from '../server';
 
 /**

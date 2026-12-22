@@ -1,31 +1,31 @@
 import { z } from 'zod';
-import type { Action } from '../../src/features/behavior-model/domain/entities/Action';
-import { isEvolution } from '../../src/features/behavior-model/domain/entities/Action';
-import type { Invariant } from '../../src/features/behavior-model/domain/entities/Invariant';
 import {
+  type Action,
+  isEvolution,
+  type Invariant,
   analyzeActionDecisions,
   decisionDetail,
-  type DecisionFindingKind
-} from '../../src/features/behavior-model/domain/services/DecisionAnalysis';
-import type { Effect } from '../../src/features/behavior-model/domain/value-objects/Effect';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Surface } from '../../src/features/behavior-model/domain/entities/Surface';
-import { criterionStandings } from '../../src/features/behavior-model/domain/services/CriterionStanding';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { isStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  type DecisionFindingKind,
+  type Effect,
+  type Feature,
+  type Surface,
+  criterionStandings,
+  asFeatureId,
+  isStatePath,
+  loadFeaturesByIds
+} from '../../src/features/behavior-model';
 import { trackTokens } from '../metrics';
 import { errorText, text, type ToolDeps } from './_shared';
 import { expandFeatureId } from './short-ids';
 import {
   projectStateVariables,
-  stateCoherenceIssues
-} from '../../src/features/projects/domain/services/stateRegistry';
-import { loadFeaturesByIds } from '../../src/features/behavior-model/application/services/bulkRead';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
-import { runScenariosUseCase } from '../../src/features/simulator/application/use-cases/RunScenarios';
+  stateCoherenceIssues,
+  findOwningProject
+} from '../../src/features/projects';
+import { runScenariosUseCase } from '../../src/features/simulator';
 import { NBSP, quoteName, type ReportLanguage } from '../../src/shared/language';
-import { activeProver } from '../../src/features/prover/loadProver';
-import type { ProverGap } from '../../src/features/prover/ProverPort';
+import { activeProver } from '../../src/composition/node.server';
+import type { ProverGap } from '../../src/features/prover';
 
 type Severity = 'critical' | 'recommended';
 type EntityKind = 'feature' | 'surface' | 'action' | 'criterion';

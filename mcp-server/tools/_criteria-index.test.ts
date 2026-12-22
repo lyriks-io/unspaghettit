@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../src/features/behavior-model';
 import {
   buildCriteriaIndexReport,
   criteriaEvidenceFromIndex,

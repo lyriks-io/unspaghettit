@@ -2,14 +2,12 @@ import { z } from 'zod';
 import {
   addValueSet,
   removeValueSet,
-  updateValueSet
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { ValueSet } from '../../src/features/behavior-model/domain/entities/ValueSet';
-import {
+  updateValueSet,
+  EntityNotFoundInFeatureError,
+  type ValueSet,
   asFeatureId,
   asValueSetId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 export const registerValueSetTools = (deps: ToolDeps): void => {

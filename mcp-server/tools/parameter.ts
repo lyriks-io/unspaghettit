@@ -2,19 +2,17 @@ import { z } from 'zod';
 import {
   addParameter,
   removeParameter,
-  updateParameter
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Parameter } from '../../src/features/behavior-model/domain/entities/Parameter';
-import type { ParameterType } from '../../src/features/behavior-model/domain/value-objects/ParameterType';
-import {
+  updateParameter,
+  type Parameter,
+  type ParameterType,
   asActionId,
   asFeatureId,
   asParameterId,
   asResourceId,
   asSurfaceId,
-  asValueSetId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asValueSetId,
+  asStatePath
+} from '../../src/features/behavior-model';
 import {
   PARAMETER_TYPE_INPUT_VALUES,
   coerceScalarByType,

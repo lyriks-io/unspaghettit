@@ -1,4 +1,4 @@
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../../src/features/behavior-model';
 import { applyDisableOps } from './disableOps';
 import { applyFeatureLevelOps } from './featureLevelOps';
 import { applyRuleInvariantOps } from './ruleInvariantOps';

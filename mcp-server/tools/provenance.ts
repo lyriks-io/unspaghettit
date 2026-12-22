@@ -1,39 +1,27 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { z } from 'zod';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import {
-  asFeatureId,
-  type FeatureId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+import { type Feature, asFeatureId, type FeatureId } from '../../src/features/behavior-model';
 import {
   buildAdoptionEntries,
   normalizeRepoPath,
-  type AdoptionSourceMeta
-} from '../../src/features/source-provenance/domain/CodeAdoption';
-import {
+  type AdoptionSourceMeta,
   ELEMENT_TYPES,
   emptyProvenance,
   finalizeProvenance,
   untracedElements,
   linkSource,
-  recordSpan
-} from '../../src/features/source-provenance/domain/Provenance';
-import {
+  recordSpan,
   addConflict,
   openConflicts,
   resolveConflict,
-  suggestConflictWinner
-} from '../../src/features/source-provenance/domain/Conflicts';
-import {
+  suggestConflictWinner,
   CANDIDATE_DISPOSITIONS,
   coverageForCandidates,
   disposeCandidate,
   rollUpCoverage,
   stageCandidate,
-  type BehaviorCandidate
-} from '../../src/features/source-provenance/domain/Candidates';
-import {
+  type BehaviorCandidate,
   SOURCE_ARTIFACTS,
   SOURCE_AUTHORITIES,
   classifySource,
@@ -41,17 +29,14 @@ import {
   effectiveAuthority,
   toSourceMeta,
   type SourceArtifact,
-  type SourceAuthority
-} from '../../src/features/source-provenance/domain/ProjectSource';
-import { writeRepoLink, type BehavioralIndex, type RepoLink } from '../repo-link';
-import {
+  type SourceAuthority,
   enumerateFeatureElements,
   type FeatureElement
-} from '../../src/features/source-provenance/domain/FeatureElements';
-import type { ProjectRepository } from '../../src/features/projects/application/ports/ProjectRepository';
+} from '../../src/features/source-provenance';
+import { writeRepoLink, type BehavioralIndex, type RepoLink } from '../repo-link';
+import { type ProjectRepository, findOwningProject } from '../../src/features/projects';
 import { errorText, text, type ToolDeps } from './_shared';
 import { expandFeatureId, expandProjectId } from './short-ids';
-import { findOwningProject } from '../../src/features/projects/application/services/bulkRead';
 
 /** Resolve an element by exact id or unique prefix against the feature's elements. */
 const matchElement = (

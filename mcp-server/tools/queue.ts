@@ -1,32 +1,26 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import {
-  asActionId,
-  asFeatureId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+import { asActionId, asFeatureId, asSurfaceId } from '../../src/features/behavior-model';
 import {
   asQueueItemId,
   clampPercent,
   describeQueueTarget,
   isEmptyTarget,
   type QueueItem,
-  type QueueTarget
-} from '../../src/features/implementation-queue/domain/entities/QueueItem';
-import {
+  type QueueTarget,
   ActionNotInFeatureError,
   enqueueQueueItemUseCase,
   FeatureNotInProjectError,
   ProjectNotFoundForQueueError,
-  SurfaceNotInFeatureError
-} from '../../src/features/implementation-queue/application/use-cases/EnqueueQueueItem';
-import { dequeueQueueItemUseCase } from '../../src/features/implementation-queue/application/use-cases/DequeueQueueItem';
-import { moveQueueItemUseCase } from '../../src/features/implementation-queue/application/use-cases/MoveQueueItem';
-import { listQueueUseCase, type QueueView } from '../../src/features/implementation-queue/application/use-cases/ListQueue';
-import { getNextQueuedUseCase } from '../../src/features/implementation-queue/application/use-cases/GetNextQueued';
-import { setQueueItemTargetUseCase } from '../../src/features/implementation-queue/application/use-cases/SetQueueItemTarget';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { saveProjectUseCase } from '../../src/features/projects/application/use-cases/SaveProject';
+  SurfaceNotInFeatureError,
+  dequeueQueueItemUseCase,
+  moveQueueItemUseCase,
+  listQueueUseCase,
+  type QueueView,
+  getNextQueuedUseCase,
+  setQueueItemTargetUseCase
+} from '../../src/features/implementation-queue';
+import { asProjectId, saveProjectUseCase } from '../../src/features/projects';
 import { cryptoIdGenerator } from '../../src/shared/domain/IdGenerator';
 import type { BehavioralIndex, RepoLink } from '../repo-link';
 import { errorText, text, type ToolDeps } from './_shared';

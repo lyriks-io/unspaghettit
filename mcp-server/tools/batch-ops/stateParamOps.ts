@@ -1,17 +1,17 @@
-import * as T from '../../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Parameter } from '../../../src/features/behavior-model/domain/entities/Parameter';
-import type { StateDefinition } from '../../../src/features/behavior-model/domain/entities/StateDefinition';
+import * as T from '../../../src/features/behavior-model';
 import {
+  type Feature,
+  type Parameter,
+  type StateDefinition,
   asActionId,
   asParameterId,
   asResourceId,
   asStateDefinitionId,
   asSurfaceId,
-  asValueSetId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../../src/features/behavior-model/domain/value-objects/StatePath';
-import { asStateVariableId } from '../../../src/features/projects/domain/value-objects/ids';
+  asValueSetId,
+  asStatePath
+} from '../../../src/features/behavior-model';
+import { asStateVariableId } from '../../../src/features/projects';
 import { normalizeStateType } from '../_shared';
 import {
   directionDelta,

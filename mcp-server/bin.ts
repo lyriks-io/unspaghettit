@@ -2,19 +2,21 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { resolveUpdateStatus } from '../src/features/update-check/infrastructure/updateCheck';
-import { JsonFolderFeatureRepository } from '../src/features/behavior-model/infrastructure/persistence/JsonFolderFeatureRepository';
+import {
+  resolveUpdateStatus,
+  JsonFolderFeatureRepository,
+  JsonFolderImplementationStatusRepository,
+  JsonFolderProvenanceRepository,
+  JsonFolderProjectSourceRepository,
+  migrateEmbeddedSourceDocsAndLog,
+  JsonFolderProjectRepository,
+  loadedProver
+} from '../src/composition/node.server';
 import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
-import { JsonFolderImplementationStatusRepository } from '../src/features/implementation-status/infrastructure/persistence/JsonFolderImplementationStatusRepository';
-import { JsonFolderProvenanceRepository } from '../src/features/source-provenance/infrastructure/persistence/JsonFolderProvenanceRepository';
-import { JsonFolderProjectSourceRepository } from '../src/features/source-provenance/infrastructure/persistence/JsonFolderProjectSourceRepository';
-import { migrateEmbeddedSourceDocsAndLog } from '../src/features/source-provenance/infrastructure/persistence/migrateEmbeddedSourceDocs';
-import { JsonFolderProjectRepository } from '../src/features/projects/infrastructure/persistence/JsonFolderProjectRepository';
 import {
   fileNamingFromEnv,
   migrateFlatLayoutAndLog
 } from '../src/shared/infrastructure/persistence/snapshotLayout';
-import { loadedProver } from '../src/features/prover/loadProver';
 import { discoverRepoLink } from './repo-link';
 import { buildServer } from './server';
 import {

@@ -2,23 +2,32 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { FeatureRepository } from '../src/features/behavior-model/application/ports/FeatureRepository';
-import { mutateFeatureUseCase } from '../src/features/behavior-model/application/use-cases/MutateFeature';
-import { projectInvariantGuard } from '../src/features/projects/application/services/projectInvariantGuard';
-import { exportFeatureToJson } from '../src/features/behavior-model/domain/services/FeatureJson';
-import type { ImplementationStatusRepository } from '../src/features/implementation-status/application/ports/ImplementationStatusRepository';
-import { InMemoryImplementationStatusRepository } from '../src/features/implementation-status/infrastructure/persistence/InMemoryImplementationStatusRepository';
-import type { ProvenanceRepository } from '../src/features/source-provenance/application/ports/ProvenanceRepository';
-import { InMemoryProvenanceRepository } from '../src/features/source-provenance/infrastructure/persistence/InMemoryProvenanceRepository';
-import type { ProjectSourceRepository } from '../src/features/source-provenance/application/ports/ProjectSourceRepository';
-import { InMemoryProjectSourceRepository } from '../src/features/source-provenance/infrastructure/persistence/InMemoryProjectSourceRepository';
-import { getImplementationStatusUseCase } from '../src/features/implementation-status/application/use-cases/GetImplementationStatus';
-import { reportImplementationStatusUseCase } from '../src/features/implementation-status/application/use-cases/ReportImplementationStatus';
-import { recordCriteriaEvidenceUseCase } from '../src/features/implementation-status/application/use-cases/RecordCriteriaEvidence';
-import type { ProjectRepository } from '../src/features/projects/application/ports/ProjectRepository';
-import { InMemoryProjectRepository } from '../src/features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import { withProjectLibrary } from '../src/features/projects/infrastructure/persistence/ProjectScopedFeatureRepository';
-import { operativeRepository } from '../src/features/behavior-model/infrastructure/persistence/OperativeFeatureRepository';
+import {
+  type FeatureRepository,
+  mutateFeatureUseCase,
+  exportFeatureToJson
+} from '../src/features/behavior-model';
+import { projectInvariantGuard, type ProjectRepository } from '../src/features/projects';
+import {
+  type ImplementationStatusRepository,
+  getImplementationStatusUseCase,
+  reportImplementationStatusUseCase,
+  recordCriteriaEvidenceUseCase
+} from '../src/features/implementation-status';
+import {
+  InMemoryImplementationStatusRepository,
+  InMemoryProvenanceRepository,
+  InMemoryProjectSourceRepository,
+  InMemoryProjectRepository,
+  withProjectLibrary,
+  operativeRepository,
+  proverLoad,
+  type ProverLoad
+} from '../src/composition/node.server';
+import type {
+  ProvenanceRepository,
+  ProjectSourceRepository
+} from '../src/features/source-provenance';
 import { systemClock, type Clock } from '../src/shared/domain/Clock';
 import { cryptoIdGenerator, type IdGenerator } from '../src/shared/domain/IdGenerator';
 import { registerGuideResource } from './resources/guide';
@@ -54,7 +63,6 @@ import { registerScenarioTools } from './tools/scenario';
 import { registerSpecGapsTool } from './tools/specGaps';
 import { registerProverTools } from './tools/prover';
 import { registerCompareBehaviorTool } from './tools/compareBehavior';
-import { proverLoad, type ProverLoad } from '../src/features/prover/loadProver';
 import { registerStateDefinitionTools } from './tools/state';
 import { registerStateVariableTools } from './tools/stateVariable';
 import { registerSurfaceTools } from './tools/surface';

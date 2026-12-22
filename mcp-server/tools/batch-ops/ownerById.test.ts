@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import {
-  VALIDATION,
-  validationFeature
-} from '../../../src/features/behavior-model/domain/services/DisabledElements.fixture';
+import type { Feature } from '../../../src/features/behavior-model';
+import { VALIDATION, validationFeature } from '../../../src/features/behavior-model/testing';
 import { applyOps } from './applyOps';
 import type { Op } from './opHelpers';
 

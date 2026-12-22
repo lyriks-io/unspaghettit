@@ -15,12 +15,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import writeFileAtomic from 'write-file-atomic';
-import type { Action } from '../src/features/behavior-model/domain/entities/Action';
-import type { Feature } from '../src/features/behavior-model/domain/entities/Feature';
-import type { Parameter } from '../src/features/behavior-model/domain/entities/Parameter';
-import type { StateDefinition } from '../src/features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '../src/features/behavior-model/domain/entities/Surface';
-import { coerceDefaultValue } from '../src/features/behavior-model/domain/services/StateValueCoercion';
+import {
+  type Action,
+  type Feature,
+  type Parameter,
+  type StateDefinition,
+  type Surface,
+  coerceDefaultValue
+} from '../src/features/behavior-model';
 import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
 
 const SNAPSHOT_SUFFIX = '.feature.json';

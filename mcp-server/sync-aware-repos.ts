@@ -1,19 +1,21 @@
+import {
+  type FeatureRepository,
+  type FeatureSummary,
+  type Feature,
+  type FeatureId,
+  listAllFeatures
+} from '../src/features/behavior-model';
+import {
+  type ProjectRepository,
+  type ProjectSummary,
+  type Project,
+  type ProjectId,
+  listAllProjects
+} from '../src/features/projects';
 import type {
-  FeatureRepository,
-  FeatureSummary
-} from '../src/features/behavior-model/application/ports/FeatureRepository';
-import type { Feature } from '../src/features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '../src/features/behavior-model/domain/value-objects/ids';
-import type {
-  ProjectRepository,
-  ProjectSummary
-} from '../src/features/projects/application/ports/ProjectRepository';
-import type { Project } from '../src/features/projects/domain/entities/Project';
-import type { ProjectId } from '../src/features/projects/domain/value-objects/ids';
-import type { ImplementationStatusRepository } from '../src/features/implementation-status/application/ports/ImplementationStatusRepository';
-import type { ImplementationStatus } from '../src/features/implementation-status/domain/ImplementationStatus';
-import { listAllFeatures } from '../src/features/behavior-model/application/services/bulkRead';
-import { listAllProjects } from '../src/features/projects/application/services/bulkRead';
+  ImplementationStatusRepository,
+  ImplementationStatus
+} from '../src/features/implementation-status';
 import { notifySyncReload } from './sync-notifier';
 
 export class SyncAwareFeatureRepository implements FeatureRepository {

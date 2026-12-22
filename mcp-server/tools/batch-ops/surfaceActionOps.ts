@@ -1,15 +1,15 @@
-import * as T from '../../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Action } from '../../../src/features/behavior-model/domain/entities/Action';
-import type { ActionOutcome } from '../../../src/features/behavior-model/domain/entities/ActionOutcome';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Surface } from '../../../src/features/behavior-model/domain/entities/Surface';
+import * as T from '../../../src/features/behavior-model';
 import {
+  type Action,
+  type ActionOutcome,
+  type Feature,
+  type Surface,
   asActionId,
   asEffectId,
   asExposureId,
   asOutcomeId,
   asSurfaceId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../../src/features/behavior-model';
 import {
   buildActionActor,
   buildActionActorPatch,

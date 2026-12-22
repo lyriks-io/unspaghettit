@@ -2,19 +2,15 @@ import { z } from 'zod';
 import {
   addEvent,
   removeEvent,
-  updateEvent
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type {
-  EventDefinition,
-  EventPayloadField
-} from '../../src/features/behavior-model/domain/entities/EventDefinition';
-import type { EventName } from '../../src/features/behavior-model/domain/value-objects/EventName';
-import {
+  updateEvent,
+  EntityNotFoundInFeatureError,
+  type EventDefinition,
+  type EventPayloadField,
+  type EventName,
   asEventDefinitionId,
-  asFeatureId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { StateType } from '../../src/features/behavior-model/domain/value-objects/StateValue';
+  asFeatureId,
+  type StateType
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const payloadFieldTypeSchema = z.enum([

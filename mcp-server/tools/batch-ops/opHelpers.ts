@@ -1,18 +1,19 @@
-import type { EntityField } from '../../../src/features/behavior-model/domain/entities/Entity';
-import type { Feature } from '../../../src/features/behavior-model/domain/entities/Feature';
-import type { Persona } from '../../../src/features/behavior-model/domain/entities/Persona';
-import type { Rule } from '../../../src/features/behavior-model/domain/entities/Rule';
-import type { StateDefinition } from '../../../src/features/behavior-model/domain/entities/StateDefinition';
-import type { Effect } from '../../../src/features/behavior-model/domain/value-objects/Effect';
 import {
+  type EntityField,
+  type Feature,
+  type Persona,
+  type Rule,
+  type StateDefinition,
+  type Effect,
   asEffectId,
   asEntityFieldId,
   asRuleId,
   asSurfaceId,
-  asValueSetId
-} from '../../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../../src/features/behavior-model/domain/value-objects/StatePath';
-import { deepEqualValue, normalizeExpression } from '../../../src/features/behavior-model/domain/value-objects/Expression';
+  asValueSetId,
+  asStatePath,
+  deepEqualValue,
+  normalizeExpression
+} from '../../../src/features/behavior-model';
 
 export type Op = Record<string, unknown> & { readonly kind: string };
 export type Refs = Record<string, string>;

@@ -8,12 +8,14 @@ import { fixedClock } from '../../src/shared/domain/Clock';
 import {
   asActionId,
   asFeatureId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { JsonFolderProvenanceRepository } from '../../src/features/source-provenance/infrastructure/persistence/JsonFolderProvenanceRepository';
-import { JsonFolderProjectSourceRepository } from '../../src/features/source-provenance/infrastructure/persistence/JsonFolderProjectSourceRepository';
+  asSurfaceId,
+  type Feature
+} from '../../src/features/behavior-model';
+import { InMemoryFeatureRepository } from '../../src/features/behavior-model/testing';
+import {
+  JsonFolderProvenanceRepository,
+  JsonFolderProjectSourceRepository
+} from '../../src/features/source-provenance/testing';
 import { buildServer } from '../server';
 
 /**

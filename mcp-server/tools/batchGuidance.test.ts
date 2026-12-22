@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { fixedClock } from '../../src/shared/domain/Clock';
-import { InMemoryFeatureRepository } from '../../src/features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
+import { InMemoryFeatureRepository } from '../../src/features/behavior-model/testing';
 import { buildServer } from '../server';
 
 // Criteria 3f9c8167 (feat-behavior-model), 9391bdc3 and d9212a83 (feat-mcp-authoring).

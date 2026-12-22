@@ -4,14 +4,13 @@ import {
   removeSurface,
   renameSurface,
   setSurfaceParent,
-  surfaceParentBlockReason
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Surface, SurfaceType } from '../../src/features/behavior-model/domain/entities/Surface';
-import { ALL_SURFACE_TYPES } from '../../src/features/behavior-model/domain/entities/Surface';
-import {
+  surfaceParentBlockReason,
+  type Surface,
+  type SurfaceType,
+  ALL_SURFACE_TYPES,
   asFeatureId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 export const registerSurfaceTools = (deps: ToolDeps): void => {

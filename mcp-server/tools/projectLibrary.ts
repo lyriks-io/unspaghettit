@@ -1,13 +1,15 @@
 import { z } from 'zod';
-import type { Entity } from '../../src/features/behavior-model/domain/entities/Entity';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Persona } from '../../src/features/behavior-model/domain/entities/Persona';
-import type { Resource } from '../../src/features/behavior-model/domain/entities/Resource';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { stampElementVersions } from '../../src/features/behavior-model/domain/services/FeatureElementVersions';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
 import {
+  type Entity,
+  type Feature,
+  type Persona,
+  type Resource,
+  asFeatureId,
+  stampElementVersions
+} from '../../src/features/behavior-model';
+import {
+  type Project,
+  asProjectId,
   ALL_LIBRARY_KINDS,
   findInLibrary,
   linkLibraryRef,
@@ -16,11 +18,12 @@ import {
   putLibraryResource,
   removeFromLibrary,
   unlinkLibraryRef,
-  type LibraryKind
-} from '../../src/features/projects/domain/services/projectLibrary';
+  type LibraryKind,
+  findOwningProject,
+  listAllProjects
+} from '../../src/features/projects';
 import { errorText, text, type ToolDeps } from './_shared';
 import { expandFeatureId, expandProjectId } from './short-ids';
-import { findOwningProject, listAllProjects } from '../../src/features/projects/application/services/bulkRead';
 
 const kindSchema = z.enum(ALL_LIBRARY_KINDS as unknown as [LibraryKind, ...LibraryKind[]]);
 

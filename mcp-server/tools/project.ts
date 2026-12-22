@@ -1,23 +1,22 @@
 import { z } from 'zod';
-import { addFeatureToProjectUseCase } from '../../src/features/projects/application/use-cases/AddFeatureToProject';
-import { createProjectUseCase } from '../../src/features/projects/application/use-cases/CreateProject';
-import { deleteProjectUseCase } from '../../src/features/projects/application/use-cases/DeleteProject';
-import { getProjectUseCase } from '../../src/features/projects/application/use-cases/GetProject';
-import { getProjectAggregateUseCase } from '../../src/features/projects/application/use-cases/GetProjectAggregate';
-import { listProjectsUseCase } from '../../src/features/projects/application/use-cases/ListProjects';
-import { moveFeatureInProjectUseCase } from '../../src/features/projects/application/use-cases/MoveFeatureInProject';
-import { removeFeatureFromProjectUseCase } from '../../src/features/projects/application/use-cases/RemoveFeatureFromProject';
-import { saveProjectUseCase } from '../../src/features/projects/application/use-cases/SaveProject';
-import { createFeatureUseCase } from '../../src/features/behavior-model/application/use-cases/CreateFeature';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { asDomainId } from '../../src/features/domains/domain/value-objects/ids';
-import type { Project } from '../../src/features/projects/domain/entities/Project';
 import {
+  addFeatureToProjectUseCase,
+  createProjectUseCase,
+  deleteProjectUseCase,
+  getProjectUseCase,
+  getProjectAggregateUseCase,
+  listProjectsUseCase,
+  moveFeatureInProjectUseCase,
+  removeFeatureFromProjectUseCase,
+  saveProjectUseCase,
+  asProjectId,
+  type Project,
   declareCoreFeature,
   removeCoreFeature,
   updateCoreFeature
-} from '../../src/features/projects/domain/services/coreFeatures';
+} from '../../src/features/projects';
+import { createFeatureUseCase, asFeatureId } from '../../src/features/behavior-model';
+import { asDomainId } from '../../src/features/domains';
 import { addTag, normalizeTags, removeTag } from '../../src/shared/domain/Tags';
 import { buildInvariant as buildInvariantBody } from './_entity_builders';
 import { errorText, text, writeErrorText, type ToolDeps } from './_shared';

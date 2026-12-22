@@ -10,7 +10,7 @@ import {
   findSharedKeys,
   healIndexLines
 } from './implementationStatus';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
+import type { Feature } from '../../src/features/behavior-model';
 import type { BehavioralIndex } from '../repo-link';
 
 const writeFixture = (root: string, relPath: string, content: string): void => {

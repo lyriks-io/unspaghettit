@@ -2,15 +2,13 @@ import { z } from 'zod';
 import {
   addPersona,
   removePersona,
-  updatePersona
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Persona } from '../../src/features/behavior-model/domain/entities/Persona';
-import {
+  updatePersona,
+  EntityNotFoundInFeatureError,
+  type Persona,
   asFeatureId,
-  asPersonaId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
+  asPersonaId,
+  asStatePath
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const stateOverrideSchema = z.object({

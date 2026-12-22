@@ -2,11 +2,13 @@ import { z } from 'zod';
 import { type BehavioralIndex } from '../repo-link';
 import { errorText, text, type ToolDeps } from './_shared';
 import { inlineIndexSchema, isIndexSourceError, resolveIndexSource } from './_index-source';
-import { asFeatureId } from '../../src/features/behavior-model/domain/value-objects/ids';
+import {
+  asFeatureId,
+  disabledIndexKeys,
+  type Disabled,
+  type Feature
+} from '../../src/features/behavior-model';
 import { expandFeatureId } from './short-ids';
-import { disabledIndexKeys } from '../../src/features/behavior-model/domain/services/DisabledElements';
-import type { Disabled } from '../../src/features/behavior-model/domain/entities/Disabled';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
 
 /**
  * The marker an entry of the gaps reads disabled under: its action's own (for

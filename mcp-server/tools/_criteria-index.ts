@@ -1,6 +1,5 @@
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import { criterionStandings } from '../../src/features/behavior-model/domain/services/CriterionStanding';
-import type { CriterionEvidenceInput } from '../../src/features/implementation-status/application/use-cases/RecordCriteriaEvidence';
+import { type Feature, criterionStandings } from '../../src/features/behavior-model';
+import type { CriterionEvidenceInput } from '../../src/features/implementation-status';
 import {
   ALL_INDEX_VERIFICATION_KINDS,
   type IndexVerification,

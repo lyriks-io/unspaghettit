@@ -5,19 +5,17 @@ import {
   removeRuleFromCapability,
   removeRuleFromSurface,
   updateRuleOnCapability,
-  updateRuleOnSurface
-} from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import { EntityNotFoundInFeatureError } from '../../src/features/behavior-model/domain/services/FeatureTransforms';
-import type { Rule } from '../../src/features/behavior-model/domain/entities/Rule';
-import { ALL_RULE_CATEGORIES } from '../../src/features/behavior-model/domain/value-objects/RuleCategory';
-import type { RuleCategory } from '../../src/features/behavior-model/domain/value-objects/RuleCategory';
-import {
+  updateRuleOnSurface,
+  EntityNotFoundInFeatureError,
+  type Rule,
+  ALL_RULE_CATEGORIES,
+  type RuleCategory,
   asActionId,
   asEffectId,
   asFeatureId,
   asRuleId,
   asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
+} from '../../src/features/behavior-model';
 import { runMutation, type ToolDeps } from './_shared';
 
 const ruleCategorySchema = z.enum(

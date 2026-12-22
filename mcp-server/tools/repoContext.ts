@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { asProjectId } from '../../src/features/projects/domain/value-objects/ids';
-import { readCachedUpdateStatus } from '../../src/features/update-check/infrastructure/updateCheck';
+import { asProjectId } from '../../src/features/projects';
+import { readCachedUpdateStatus } from '../../src/composition/node.server';
 import { trackTokens } from '../metrics';
 import { text, type ToolDeps } from './_shared';
 import { indexStats } from './behavioralIndex';

@@ -1,8 +1,5 @@
 import { z } from 'zod';
-import {
-  ALL_EVOLUTION_CATEGORIES,
-  type Evolution
-} from '../../src/features/behavior-model/domain/entities/Action';
+import { ALL_EVOLUTION_CATEGORIES, type Evolution } from '../../src/features/behavior-model';
 
 /**
  * Shared zod shape + normalizer for the `evolution` marker accepted by

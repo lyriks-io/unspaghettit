@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '../../src/features/behavior-model/domain/entities/Action';
-import type { Feature } from '../../src/features/behavior-model/domain/entities/Feature';
-import type { Surface } from '../../src/features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   asActionId,
   asEffectId,
   asFeatureId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '../../src/features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '../../src/features/behavior-model/domain/value-objects/StatePath';
-import { unavailableProver } from '../../src/features/prover/unavailableProver';
+  asSurfaceId,
+  asStatePath
+} from '../../src/features/behavior-model';
+import { unavailableProver } from '../../src/features/prover/testing';
 import {
   detectSpecGaps,
   SPEC_GAP_CODES,
