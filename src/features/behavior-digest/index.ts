@@ -6,4 +6,4 @@ export { digestHasContent } from './domain/DigestSpec';
 export type { DigestDetailLevel, DigestSpec } from './domain/DigestSpec';
 export type { DigestScopeRef } from './domain/ports/DigestProjector';
 export { buildDigest } from './domain/services/buildDigest';
-export { markdownDigestExporter } from './infrastructure/exporters/MarkdownDigestExporter';
+export { markdownDigestExporter } from './composition';

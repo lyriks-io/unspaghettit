@@ -12,7 +12,7 @@
   import { featureStore, newSurface } from '$features/behavior-model/ui';
   import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
   import { applyBlueprintsToFeature } from '$features/library/application/use-cases/ApplyBlueprintsToFeature';
-  import { inMemoryBlueprintRepository } from '$features/library/infrastructure/InMemoryBlueprintRepository';
+  import { inMemoryBlueprintRepository } from '$features/library/composition';
   import { tourStore } from '$features/tutorial/ui';
   import { evaluateTourSubmitGuard } from '$features/tutorial';
   import {

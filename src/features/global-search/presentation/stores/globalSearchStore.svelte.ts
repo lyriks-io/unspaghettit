@@ -6,7 +6,7 @@ import {
 } from '$features/global-search/domain/SearchDoc';
 import { rankDocs } from '$features/global-search/domain/searchScoring';
 import type { SearchHost } from '$features/global-search/presentation/ports/SearchHostPorts';
-import { defaultSearchHost } from '$features/global-search/infrastructure/adapters/defaultSearchHost';
+import { defaultSearchHost } from '$features/global-search/composition';
 
 export type SearchResultGroup = {
   readonly kind: SearchEntityKind;

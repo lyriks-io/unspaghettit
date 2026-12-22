@@ -1,6 +1,6 @@
 import { confirmDialog } from '$shared/presentation/dialogs/dialogStore.svelte';
 import type { BrowserStateGateway } from '$features/app-shell/presentation/ports/AppShellPorts';
-import { defaultAppShellHost } from '$features/app-shell/infrastructure/adapters/defaultAppShellHost';
+import { defaultAppShellHost } from '$features/app-shell/composition';
 
 /**
  * "Reset local data": confirm, wipe every browser-side persistence surface

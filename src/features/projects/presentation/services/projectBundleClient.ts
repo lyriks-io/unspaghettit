@@ -9,7 +9,7 @@ import {
   MalformedEnvelopeError,
   WeakPassphraseError,
   WrongPassphraseError
-} from '$features/projects/infrastructure/io/bundleCrypto';
+} from '$features/projects/composition';
 import { apiFetch } from '$shared/security/apiFetch';
 
 /**

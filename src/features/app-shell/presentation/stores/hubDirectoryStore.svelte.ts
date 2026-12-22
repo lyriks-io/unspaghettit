@@ -1,5 +1,5 @@
 import type { AppShellHost } from '$features/app-shell/presentation/ports/AppShellPorts';
-import { defaultAppShellHost } from '$features/app-shell/infrastructure/adapters/defaultAppShellHost';
+import { defaultAppShellHost } from '$features/app-shell/composition';
 
 /**
  * Hub snapshots folder state for the header's settings menu: the resolved

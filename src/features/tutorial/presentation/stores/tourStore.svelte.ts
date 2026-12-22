@@ -1,7 +1,7 @@
 import type { TourDefinition } from '$features/tutorial/domain/entities/TourDefinition';
 import type { TourStep } from '$features/tutorial/domain/entities/TourStep';
 import type { SpecEventBus } from '$features/tutorial/application/ports/SpecEventBus';
-import { SharedSpecEventBusAdapter } from '$features/tutorial/infrastructure/adapters/SharedSpecEventBusAdapter';
+import { SharedSpecEventBusAdapter } from '$features/tutorial/composition';
 import { onboardingStore } from './onboardingStore.svelte';
 
 /**

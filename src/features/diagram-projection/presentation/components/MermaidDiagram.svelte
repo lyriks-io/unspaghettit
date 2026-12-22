@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loadMermaid } from '$features/diagram-projection/infrastructure/render/mermaidLoader';
+  import { loadMermaid } from '$features/diagram-projection/composition';
 
   type Props = {
     code: string;

@@ -18,32 +18,13 @@ import { fileURLToPath } from 'node:url';
  * Prettier — ESLint never fights the formatter.
  */
 // The layers of a feature, enforced: a dependency points inward. What breaks the
-// rule today is listed here, and these lists only shrink. An entry marked
-// "through an entry" reaches an outer layer of ANOTHER feature through that
-// feature's public entry, which the import pattern alone cannot see: the debt is
-// real and stays listed until the dependency is turned around.
+// rule today is listed here, and these lists only shrink. A feature's
+// composition.ts sits at its root, outside the layers: it is the one module that
+// hands concrete adapters to the feature's presentation (and, through the
+// feature's entries, to other features).
 const DOMAIN_LAYER_DEBT = [];
-const APPLICATION_LAYER_DEBT = [
-  'src/features/behavior-digest/application/digestComposition.ts',
-  'src/features/diagram-projection/application/projectionComposition.ts',
-  // through an entry: behavior-digest's markdown exporter (infrastructure).
-  'src/features/mcp-tools/application/tools/getDigest.ts'
-];
-const PRESENTATION_LAYER_DEBT = [
-  'src/features/app-shell/presentation/resetLocalData.ts',
-  'src/features/app-shell/presentation/stores/hubDirectoryStore.svelte.ts',
-  'src/features/behavior-model/presentation/stores/featuresStore.svelte.ts',
-  'src/features/builder-mode/presentation/stores/builderModeStore.svelte.ts',
-  'src/features/diagram-projection/presentation/components/MermaidDiagram.svelte',
-  'src/features/diagram-projection/presentation/components/ProjectionViewer.svelte',
-  'src/features/global-search/presentation/stores/globalSearchStore.svelte.ts',
-  'src/features/library/presentation/components/LibraryDialog.svelte',
-  // through an entry: tutorial's first feature tour (infrastructure).
-  'src/features/projects/presentation/components/ProjectsIndex.svelte',
-  'src/features/projects/presentation/services/projectBundleClient.ts',
-  'src/features/tutorial/presentation/components/GettingStartedBanner.svelte',
-  'src/features/tutorial/presentation/stores/tourStore.svelte.ts'
-];
+const APPLICATION_LAYER_DEBT = [];
+const PRESENTATION_LAYER_DEBT = [];
 // A feature reaches another one only through its public entries: `$features/<name>`
 // (index.ts), `$features/<name>/ui` (its Svelte components and stores) and, from a
 // test, `$features/<name>/testing` (the adapters and seeded models its tests share).
@@ -219,8 +200,27 @@ export default ts.config(
     ['src/features/*/presentation/**/*.ts', 'src/features/*/presentation/**/*.svelte'],
     PRESENTATION_LAYER_DEBT,
     ['**/infrastructure/**'],
-    'Presentation reaches infrastructure through the container.'
+    'Presentation reaches infrastructure through the container or its feature composition.ts.'
   ),
+  {
+    // A public entry hands out no infrastructure module directly: a concrete
+    // adapter another feature needs goes through the feature's composition.ts,
+    // so the layer rules above still see what crosses the boundary.
+    files: ['src/features/*/index.ts', 'src/features/*/ui.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['./infrastructure/**'],
+              message: 'A public entry exports an adapter through the feature composition.ts.'
+            }
+          ]
+        }
+      ]
+    }
+  },
   {
     // The shared kernel sits under every feature: it depends on none of them, nor
     // on the composition root that wires them together (src/composition).

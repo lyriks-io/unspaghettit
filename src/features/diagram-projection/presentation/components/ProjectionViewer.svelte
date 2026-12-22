@@ -15,8 +15,8 @@
   import {
     mermaidTextExporter,
     projectorRegistry
-  } from '$features/diagram-projection/application/projectionComposition';
-  import { renderMindmapSvg } from '$features/diagram-projection/infrastructure/render/mindmapSvg';
+  } from '$features/diagram-projection/composition';
+  import { renderMindmapSvg } from '$features/diagram-projection/composition';
   import { projectionEvents } from '$features/diagram-projection/application/projectionEvents';
   import ExportPanel from './ExportPanel.svelte';
   import MermaidDiagram from './MermaidDiagram.svelte';

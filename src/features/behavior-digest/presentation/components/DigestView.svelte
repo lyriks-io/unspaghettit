@@ -12,7 +12,7 @@
   import {
     digestProjector,
     markdownDigestExporter
-  } from '$features/behavior-digest/application/digestComposition';
+  } from '$features/behavior-digest/composition';
 
   type Props = { feature?: Feature; features?: readonly Feature[]; project?: Project };
   let { feature, features, project }: Props = $props();
