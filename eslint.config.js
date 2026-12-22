@@ -31,9 +31,25 @@ const PRESENTATION_LAYER_DEBT = [];
 // A feature never imports its own entries: inside a feature, files import each other.
 // What breaks the rule today is listed here, and this list only shrinks.
 const FEATURE_API_DEBT = [];
-const FEATURES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src', 'features');
+// Code outside the features (the SvelteKit routes and src/lib, the composition root,
+// lib-entry, the CLI, the MCP server, scripts, e2e) reaches a feature through the same
+// public entries. Only the composition root (src/composition) also reads a feature's
+// adapter seams: `$features/<name>/composition` (the browser container) and
+// `$features/<name>/server` (src/composition/node.server.ts, which hands the adapters
+// to the Node runtimes). Server code (CLI, MCP server, lib-entry, scripts) never imports
+// a `ui` entry. What breaks the rule today is listed here, and this list only shrinks.
+const OUTSIDE_API_DEBT = [];
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const FEATURES_DIR = path.join(ROOT_DIR, 'src', 'features');
+const COMPOSITION_DIR = path.join(ROOT_DIR, 'src', 'composition');
 const ENTRIES = new Set(['', 'index', 'index.ts', 'ui', 'ui.ts']);
+const UI_ENTRIES = new Set(['ui', 'ui.ts']);
 const TEST_ENTRIES = new Set(['testing', 'testing.ts']);
+const ADAPTER_ENTRIES = new Set(['composition', 'composition.ts', 'server', 'server.ts']);
+const SERVER_ONLY = ['cli', 'mcp-server', 'scripts', path.join('src', 'lib-entry')].map((dir) =>
+  path.join(ROOT_DIR, dir)
+);
+const inside = (dir, file) => file.startsWith(dir + path.sep);
 const featureOf = (absolute) => {
   const relative = path.relative(FEATURES_DIR, absolute);
   if (relative.startsWith('..') || path.isAbsolute(relative)) return null;
@@ -52,13 +68,18 @@ const featureBoundaries = {
           testingFromCode:
             "'$features/{{feature}}/testing' holds test fixtures: production code imports '$features/{{feature}}'.",
           ownEntry:
-            "A feature does not import its own public entry ('{{source}}'): import the file inside the feature."
+            "A feature does not import its own public entry ('{{source}}'): import the file inside the feature.",
+          outside:
+            "Import the {{feature}} feature through its public entry ('$features/{{feature}}', '$features/{{feature}}/ui', or '$features/{{feature}}/testing' from a test), not '{{source}}'. An adapter comes from the composition root (src/composition).",
+          adapterSeam:
+            "'{{source}}' hands out adapters: only the composition root (src/composition) imports it.",
+          uiFromServer:
+            "'{{source}}' loads Svelte modules: server code (CLI, MCP server, lib-entry, scripts) imports '$features/{{feature}}'."
         }
       },
       create(context) {
         const file = context.filename;
         const from = featureOf(file);
-        if (!from) return {};
         const isTest =
           /\.(test|spec)\.ts$/.test(file) || file.includes(`${path.sep}__tests__${path.sep}`);
         const check = (node, source) => {
@@ -70,6 +91,19 @@ const featureBoundaries = {
           else return;
           const to = featureOf(target);
           if (!to || !to.feature) return;
+          if (!from) {
+            const data = { feature: to.feature, source };
+            if (UI_ENTRIES.has(to.rest) && SERVER_ONLY.some((dir) => inside(dir, file)))
+              context.report({ node, messageId: 'uiFromServer', data });
+            else if (ENTRIES.has(to.rest)) return;
+            else if (TEST_ENTRIES.has(to.rest)) {
+              if (!isTest) context.report({ node, messageId: 'testingFromCode', data });
+            } else if (ADAPTER_ENTRIES.has(to.rest)) {
+              if (!inside(COMPOSITION_DIR, file))
+                context.report({ node, messageId: 'adapterSeam', data });
+            } else context.report({ node, messageId: 'outside', data });
+            return;
+          }
           if (to.feature === from.feature) {
             if (
               source.startsWith('$features/') &&
@@ -184,6 +218,19 @@ export default ts.config(
     plugins: { features: featureBoundaries },
     rules: { 'features/public-api': 'error' }
   },
+  {
+    files: [
+      'src/**/*.ts',
+      'src/**/*.svelte',
+      'cli/**/*.ts',
+      'mcp-server/**/*.ts',
+      'scripts/**/*.ts',
+      'e2e/**/*.ts'
+    ],
+    ignores: ['src/features/**', ...OUTSIDE_API_DEBT],
+    plugins: { features: featureBoundaries },
+    rules: { 'features/public-api': 'error' }
+  },
   inward(
     ['src/features/*/domain/**/*.ts'],
     DOMAIN_LAYER_DEBT,
@@ -213,8 +260,9 @@ export default ts.config(
         {
           patterns: [
             {
-              group: ['./infrastructure/**'],
-              message: 'A public entry exports an adapter through the feature composition.ts.'
+              group: ['./infrastructure/**', './server', './server.ts'],
+              message:
+                'A public entry exports an adapter through the feature composition.ts; server.ts is for the composition root only.'
             }
           ]
         }
