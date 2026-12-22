@@ -18,7 +18,7 @@ import {
   projectFilePath
 } from '$shared/infrastructure/persistence/snapshotLayout';
 import type { SearchDoc } from '$features/global-search';
-import { getSearchIndexFor } from './searchIndex';
+import { getSearchIndexFor } from './searchIndex.server';
 
 const TS = '2026-06-08T00:00:00.000Z';
 

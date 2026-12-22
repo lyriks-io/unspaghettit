@@ -11,14 +11,14 @@ import {
   JsonFolderFeatureRepository,
   JsonFolderProjectRepository,
   JsonFolderDomainRepository
-} from '$composition/node.server';
+} from './node.server';
 import {
   DOMAIN_SUFFIX,
   FEATURE_SUFFIX,
   PROJECT_SUFFIX,
   walkBySuffix
 } from '$shared/infrastructure/persistence/snapshotLayout';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from './snapshotRepository.server';
 
 /**
  * The header global search used to build its index in the BROWSER on every

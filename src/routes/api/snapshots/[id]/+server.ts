@@ -10,7 +10,7 @@ import {
   StateDeletionCommandRequiredError
 } from '$features/behavior-model';
 import { systemClock } from '$shared/domain/Clock';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import { createSyncAwareFeatureRepository } from '$lib/server/syncAwareRepositories';
 import { withProjectLibrary } from '$composition/node.server';
 

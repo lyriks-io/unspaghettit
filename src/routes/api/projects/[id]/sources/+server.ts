@@ -4,7 +4,7 @@ import type { ProjectId } from '$features/projects';
 import { createProjectSource, toSourceMeta } from '$features/source-provenance';
 import { systemClock } from '$shared/domain/Clock';
 import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

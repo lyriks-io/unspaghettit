@@ -4,14 +4,10 @@ import { join } from 'node:path';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import {
   resolveUpdateStatus,
-  JsonFolderFeatureRepository,
-  JsonFolderImplementationStatusRepository,
-  JsonFolderProvenanceRepository,
-  JsonFolderProjectSourceRepository,
   migrateEmbeddedSourceDocsAndLog,
-  JsonFolderProjectRepository,
   loadedProver
 } from '../src/composition/node.server';
+import { openSnapshotFolder } from '../src/composition/snapshotFolder.server';
 import { discoverSnapshotDirectory } from '../src/shared/infrastructure/persistence/snapshotDiscovery';
 import {
   fileNamingFromEnv,
@@ -92,20 +88,14 @@ const main = async (): Promise<void> => {
   // owns the folder and resolves records by id sets UNSPA_FILE_NAMING=id.
   const fileNaming = fileNamingFromEnv(process.env);
   if (fileNaming !== 'slug') process.stderr.write(`[unspa-mcp] file naming: ${fileNaming}\n`);
-  const repo = new SyncAwareFeatureRepository(
-    new JsonFolderFeatureRepository(directory, { fileNaming })
-  );
-  const statusRepo = new SyncAwareImplementationStatusRepository(
-    new JsonFolderImplementationStatusRepository(directory)
-  );
-  const projectRepo = new SyncAwareProjectRepository(
-    new JsonFolderProjectRepository(directory, { fileNaming })
-  );
+  const folder = openSnapshotFolder(directory, { fileNaming });
+  const repo = new SyncAwareFeatureRepository(folder.repo);
+  const statusRepo = new SyncAwareImplementationStatusRepository(folder.statusRepo);
+  const projectRepo = new SyncAwareProjectRepository(folder.projectRepo);
   // Provenance sidecars and source documents are read fresh from disk by the
   // dashboard on each fetch, so they don't need the Yjs live-broadcast
   // wrapper the others use.
-  const provenanceRepo = new JsonFolderProvenanceRepository(directory);
-  const sourceRepo = new JsonFolderProjectSourceRepository(directory);
+  const { provenanceRepo, sourceRepo } = folder;
 
   // Live `.unspa.json` lookup. Tools read `repoContext.link` / `.linkPath`
   // on every invocation, so if the developer runs `unspa link` while the AI

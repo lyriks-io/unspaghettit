@@ -8,7 +8,7 @@ import {
   deleteProjectUseCase
 } from '$features/projects';
 import { systemClock } from '$shared/domain/Clock';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import { createSyncAwareProjectRepository } from '$lib/server/syncAwareRepositories';
 
 export const prerender = false;

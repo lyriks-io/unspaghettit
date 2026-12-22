@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

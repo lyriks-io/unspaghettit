@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { systemClock } from '$shared/domain/Clock';
 import type { Tag } from '$shared/domain/Tags';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import {
   createSyncAwareFeatureRepository,
   createSyncAwareProjectRepository

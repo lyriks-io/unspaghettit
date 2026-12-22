@@ -1,13 +1,10 @@
-import { HostStateDeletionCommand, withProjectLibrary } from '../../composition/node.server';
-import {
-  DeleteStateDefinitionUseCase,
-  type StateDeletionCommand
-} from '../../features/behavior-model';
-import { systemClock } from '../../shared/domain/Clock';
-import { hostOwnsStateDeletion } from './hostIntegration';
-import { getSnapshotRepository } from './snapshotRepository';
-import { createSyncAwareFeatureRepository } from './syncAwareRepositories';
-import { projectInvariantGuard } from '../../features/projects';
+import { HostStateDeletionCommand, withProjectLibrary } from './node.server';
+import { DeleteStateDefinitionUseCase, type StateDeletionCommand } from '$features/behavior-model';
+import { systemClock } from '$shared/domain/Clock';
+import { hostOwnsStateDeletion } from '$lib/server/hostIntegration';
+import { getSnapshotRepository } from './snapshotRepository.server';
+import { createSyncAwareFeatureRepository } from '$lib/server/syncAwareRepositories';
+import { projectInvariantGuard } from '$features/projects';
 
 export function stateDeletionCommand(request: Request): StateDeletionCommand {
   if (hostOwnsStateDeletion()) {

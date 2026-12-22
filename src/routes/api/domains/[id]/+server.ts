@@ -8,7 +8,7 @@ import {
   deleteDomainUseCase
 } from '$features/domains';
 import { systemClock } from '$shared/domain/Clock';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

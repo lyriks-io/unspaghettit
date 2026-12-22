@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import type { FeatureId } from '$features/behavior-model';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import { verifyFeaturesUseCase } from '$features/verification';
 import { fileBehavioralIndexReader } from '$composition/node.server';
 

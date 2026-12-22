@@ -5,7 +5,7 @@ import {
   BundleValidationError,
   importProjectBundleUseCase
 } from '$features/projects';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import {
   createSyncAwareFeatureRepository,
   createSyncAwareProjectRepository

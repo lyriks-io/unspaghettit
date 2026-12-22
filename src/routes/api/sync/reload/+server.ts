@@ -6,7 +6,7 @@ import { makeRoomId, parseRoomId, type RoomId, type RoomKind } from '$lib/sync/r
 import { computeChangeDescriptor } from '$lib/server/sync/changeDescriptor';
 import { currentActiveUser } from '$lib/server/sync/identityRegistry';
 import { loadSnapshotFromDisk } from '$lib/server/sync/snapshotIo';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 import { asProjectId } from '$features/projects';
 
 export const prerender = false;

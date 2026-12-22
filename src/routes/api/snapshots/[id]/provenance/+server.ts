@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import type { FeatureId } from '$features/behavior-model';
 import type { ProjectSource } from '$features/source-provenance';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

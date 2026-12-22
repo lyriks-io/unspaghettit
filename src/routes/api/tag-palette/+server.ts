@@ -6,7 +6,7 @@ import {
   type TagAssignment,
   type TagPalette
 } from '$shared/domain/TagPalette';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

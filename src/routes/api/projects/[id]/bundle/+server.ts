@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { type Feature, asFeatureId } from '$features/behavior-model';
 import type { ImplementationStatus } from '$features/implementation-status';
 import type { ProjectBundleV1, ProjectId } from '$features/projects';
-import { getSnapshotRepository } from '$lib/server/snapshotRepository';
+import { getSnapshotRepository } from '$composition/snapshotRepository.server';
 
 export const prerender = false;
 

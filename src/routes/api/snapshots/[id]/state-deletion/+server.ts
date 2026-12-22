@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { stateDeletionCommand } from '$lib/server/stateDeletionComposition';
+import { stateDeletionCommand } from '$composition/stateDeletion.server';
 import { getSyncManager } from '$lib/server/sync';
 import { makeRoomId } from '$lib/sync/roomId';
 
