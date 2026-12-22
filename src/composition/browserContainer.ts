@@ -1,18 +1,22 @@
 import { browser } from '$app/environment';
-import { HttpStateDeletionCommand } from '$features/behavior-model/infrastructure/persistence/HttpStateDeletionCommand';
-import { HttpFeatureRepository } from '$features/behavior-model/infrastructure/persistence/HttpFeatureRepository';
-import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
-import { seedFeatures } from '$features/behavior-model/infrastructure/seed/seedFeatures';
-import { HttpProjectRepository } from '$features/projects/infrastructure/persistence/HttpProjectRepository';
-import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import { HttpDomainRepository } from '$features/domains/infrastructure/persistence/HttpDomainRepository';
-import { InMemoryDomainRepository } from '$features/domains/infrastructure/persistence/InMemoryDomainRepository';
-import { HttpImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/HttpImplementationStatusRepository';
-import { InMemoryImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/InMemoryImplementationStatusRepository';
-import { HttpTagPaletteRepository } from '$features/tag-palette/infrastructure/persistence/HttpTagPaletteRepository';
-import { InMemoryTagPaletteRepository } from '$features/tag-palette/infrastructure/persistence/InMemoryTagPaletteRepository';
-import { HttpTagOperations } from '$features/tag-palette/infrastructure/adapters/HttpTagOperations';
-import { UseCaseTagOperations } from '$features/tag-palette/infrastructure/adapters/UseCaseTagOperations';
+import {
+  HttpStateDeletionCommand,
+  HttpFeatureRepository,
+  InMemoryFeatureRepository,
+  seedFeatures
+} from '$features/behavior-model/composition';
+import { HttpProjectRepository, InMemoryProjectRepository } from '$features/projects/composition';
+import { HttpDomainRepository, InMemoryDomainRepository } from '$features/domains/composition';
+import {
+  HttpImplementationStatusRepository,
+  InMemoryImplementationStatusRepository
+} from '$features/implementation-status/composition';
+import {
+  HttpTagPaletteRepository,
+  InMemoryTagPaletteRepository,
+  HttpTagOperations,
+  UseCaseTagOperations
+} from '$features/tag-palette/composition';
 import { systemClock } from '$shared/domain/Clock';
 import { createContainer, type Container } from './container';
 import { sampleFeatureSnapshots, sampleProjectSnapshots } from './sampleSnapshots';
