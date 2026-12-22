@@ -1,23 +1,22 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import { effectiveActor, isEvolution } from '$features/behavior-model/domain/entities/Action';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { ReachabilityGoalKind } from '$features/behavior-model/domain/entities/ReachabilityGoal';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  effectiveActor,
+  isEvolution,
+  type Effect,
+  type Feature,
+  type Invariant,
+  type ReachabilityGoalKind,
+  type StateDefinition,
+  type Surface,
   collectDerivedDefs,
-  recomputeDerived
-} from '$features/behavior-model/domain/services/DerivedState';
-import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import {
+  recomputeDerived,
+  type ParameterValues,
+  evaluateCondition,
   buildInitialSnapshot,
-  startingDeclarations
-} from '$features/behavior-model/domain/services/StateSnapshot';
-import type { StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
+  startingDeclarations,
+  type StateSnapshot,
+  type StateValue
+} from '$features/behavior-model';
 import {
   DEFAULT_MAX_COMBOS,
   parameterCombinations,

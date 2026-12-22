@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import { asFeatureId } from '$features/behavior-model';
 import {
   attachSourceFile,
   computeSpanLines,

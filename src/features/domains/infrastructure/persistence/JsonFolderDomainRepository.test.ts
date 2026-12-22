@@ -2,7 +2,7 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { asProjectId } from '$features/projects';
 import type { Domain } from '../../domain/entities/Domain';
 import { asDomainId } from '../../domain/value-objects/ids';
 import { exportDomainToJson, importDomainFromJson } from '../io/DomainJson';

@@ -1,5 +1,4 @@
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureRepository, FeatureId } from '$features/behavior-model';
 import type { Clock } from '$shared/domain/Clock';
 import type { ImplementationStatusRepository } from '$features/implementation-status/application/ports/ImplementationStatusRepository';
 import {

@@ -1,5 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { Feature, FeatureId } from '$features/behavior-model';
 import { coreValuesOf } from '$shared/domain/coreFeatureTag';
 import type { CoreFeature } from '../entities/CoreFeature';
 import type { Project } from '../entities/Project';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixedClock } from '$shared/domain/Clock';
-import { asProjectId } from '$features/projects/domain/value-objects/ids';
+import { asProjectId } from '$features/projects';
 import { asDomainId } from '../../domain/value-objects/ids';
 import { InMemoryDomainRepository } from '../../infrastructure/persistence/InMemoryDomainRepository';
 import { addProjectToDomainUseCase } from './AddProjectToDomain';

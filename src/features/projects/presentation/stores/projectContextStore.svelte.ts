@@ -1,15 +1,7 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import type { Feature, ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 import type { Project } from '$features/projects/domain/entities/Project';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
-import {
-  queueItemKey,
-  type QueueItemId
-} from '$features/implementation-queue/domain/entities/QueueItem';
+import { getBrowserContainer } from '$composition/browserContainer';
+import { queueItemKey, type QueueItemId } from '$features/implementation-queue';
 
 /**
  * Loaded asynchronously alongside an open feature. If the feature is

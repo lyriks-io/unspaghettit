@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { simulate } from './SimulatorEngine';
 import { exploreStateSpace } from './StateExplorer';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
 import {
+  type Feature,
+  type Surface,
+  type Action,
   asActionId,
   asDependencyId,
   asEffectId,
@@ -15,11 +15,11 @@ import {
   asParameterId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { buildInitialSnapshot } from '$features/behavior-model/domain/services/StateSnapshot';
+  asSurfaceId,
+  asStatePath,
+  asEventName,
+  buildInitialSnapshot
+} from '$features/behavior-model';
 
 const buildCanvasSurface = (): Surface => ({
   id: asSurfaceId('s'),

@@ -13,7 +13,7 @@
     surfaceDepth,
     type SurfaceDropTarget
   } from '$features/behavior-model/domain/services/FeatureTransforms';
-  import LibraryDialog from '$features/library/presentation/components/LibraryDialog.svelte';
+  import { LibraryDialog } from '$features/library/ui';
   import { emit } from '$shared/events/eventBus';
 
   type Props = {

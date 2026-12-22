@@ -1,4 +1,4 @@
-import type { SurfacePanelTab } from '$features/maturity/domain/MaturityReport';
+import type { SurfacePanelTab } from '$features/maturity';
 
 /**
  * Pure deep-link builders. These encapsulate the dashboard's existing URL

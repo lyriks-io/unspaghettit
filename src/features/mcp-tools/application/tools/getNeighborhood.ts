@@ -1,11 +1,11 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   actionEmittedEvents,
   actionStateReads,
   actionStateWrites
-} from '$features/behavior-model/domain/services/BehaviorSemantics';
+} from '$features/behavior-model';
 
 export type NeighborhoodEdgeKind = 'reads' | 'writes' | 'emits' | 'transitions' | 'contains';
 

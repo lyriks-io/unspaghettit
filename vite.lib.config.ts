@@ -17,6 +17,7 @@ const resolve = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
+      $composition: resolve('./src/composition'),
       $features: resolve('./src/features'),
       $shared: resolve('./src/shared'),
       $lib: resolve('./src/lib')

@@ -1,12 +1,14 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { EntityField } from '$features/behavior-model/domain/entities/Entity';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { surfaceTypeLabel } from '$features/behavior-model/domain/entities/Surface';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import { effectTypeLabel } from '$features/behavior-model/domain/value-objects/Effect';
-import { ruleCategoryLabel } from '$features/behavior-model/domain/value-objects/RuleCategory';
-import { humanizeStatePath } from '$features/behavior-model/domain/value-objects/humanize';
+import {
+  type Action,
+  type EntityField,
+  type Rule,
+  type Surface,
+  surfaceTypeLabel,
+  type Effect,
+  effectTypeLabel,
+  ruleCategoryLabel,
+  humanizeStatePath
+} from '$features/behavior-model';
 import { tagLabel, type Tag } from '$shared/domain/Tags';
 import type { SearchDoc, SearchModelInput } from './SearchDoc';
 import {

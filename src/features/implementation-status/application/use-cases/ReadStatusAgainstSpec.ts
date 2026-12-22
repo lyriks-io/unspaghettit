@@ -1,5 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { toSlug } from '$features/behavior-model/domain/value-objects/slug';
+import { type Feature, toSlug } from '$features/behavior-model';
 import type {
   ActionImplementationStatus,
   ExpectedEntity,

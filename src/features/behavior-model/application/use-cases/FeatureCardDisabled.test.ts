@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { InMemoryFeatureRepository } from '../../infrastructure/persistence/InMemoryFeatureRepository';
-import { InMemoryImplementationStatusRepository } from '$features/implementation-status/infrastructure/persistence/InMemoryImplementationStatusRepository';
-import { scoreFeature, scoreFeatureBreakdown } from '$features/maturity/domain/MaturityScorer';
+import { InMemoryImplementationStatusRepository } from '$features/implementation-status/testing';
+import { scoreFeature, scoreFeatureBreakdown } from '$features/maturity';
 import {
   disableElement,
   operativeFeature

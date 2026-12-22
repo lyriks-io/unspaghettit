@@ -1,7 +1,7 @@
 import type { ProjectSummary } from '$features/projects/application/ports/ProjectRepository';
 import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import type { FeatureId } from '$features/behavior-model';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { emit } from '$shared/events/eventBus';
 
 const UNKNOWN_PROJECT_NAME = 'Unknown';

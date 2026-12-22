@@ -5,7 +5,7 @@ import type {
   StateDeletionResult
 } from '../../application/ports/StateDeletionCommand';
 import { FeatureValidationError } from '$features/behavior-model/application/use-cases/MutateFeature';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { deepClonePlain, reconcileInPlace } from '$lib/client/reconcile';
 import type { HistoryEntry } from '$lib/sync/protocol';

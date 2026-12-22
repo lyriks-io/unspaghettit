@@ -1,20 +1,20 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { asSurfaceId, type SurfaceId } from '$features/behavior-model/domain/value-objects/ids';
   import {
+    asSurfaceId,
+    type SurfaceId,
     ALL_SURFACE_TYPES,
     surfaceTypeLabel,
-    type SurfaceType
-  } from '$features/behavior-model/domain/entities/Surface';
+    type SurfaceType,
+    addSurface
+  } from '$features/behavior-model';
   type SurfaceTypeOrAll = SurfaceType | 'all';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-  import { addSurface } from '$features/behavior-model/domain/services/FeatureTransforms';
-  import { newSurface } from '$features/behavior-model/presentation/view-models/factories';
+  import { featureStore, newSurface } from '$features/behavior-model/ui';
   import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
   import { applyBlueprintsToFeature } from '$features/library/application/use-cases/ApplyBlueprintsToFeature';
-  import { inMemoryBlueprintRepository } from '$features/library/infrastructure/InMemoryBlueprintRepository';
-  import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
-  import { evaluateTourSubmitGuard } from '$features/tutorial/domain/services/SubmitGuard';
+  import { inMemoryBlueprintRepository } from '$features/library/composition';
+  import { tourStore } from '$features/tutorial/ui';
+  import { evaluateTourSubmitGuard } from '$features/tutorial';
   import {
     ALL_BLUEPRINT_CATEGORIES,
     blueprintCategoryLabel,

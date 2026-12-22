@@ -1,12 +1,5 @@
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import type { ProjectRepository } from '$features/projects/application/ports/ProjectRepository';
+import type { ActionId, FeatureId, SurfaceId, FeatureRepository } from '$features/behavior-model';
+import type { Project, ProjectId, ProjectRepository } from '$features/projects';
 import type { Clock } from '$shared/domain/Clock';
 import type { IdGenerator } from '$shared/domain/IdGenerator';
 import {

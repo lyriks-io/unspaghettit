@@ -1,7 +1,5 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { FeatureSummary } from '$features/behavior-model/application/ports/FeatureRepository';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import type { Feature, FeatureId, FeatureSummary } from '$features/behavior-model';
+import { getBrowserContainer } from '$composition/browserContainer';
 
 /**
  * Loads full child Feature objects for a project so the project editor can

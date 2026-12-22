@@ -1,20 +1,18 @@
 import {
   effectiveActor,
   type Action,
-  type ActionActor
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { DevContext } from '$features/behavior-model/domain/value-objects/DevContext';
-import { resolveDevContext } from '$features/behavior-model/domain/value-objects/DevContext';
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { flattenLeafConditions } from '$features/behavior-model/domain/value-objects/RuleCondition';
+  type ActionActor,
+  type Feature,
+  type Invariant,
+  type StateDefinition,
+  type DevContext,
+  resolveDevContext,
+  type ActionId,
+  type FeatureId,
+  type SurfaceId,
+  type StatePath,
+  flattenLeafConditions
+} from '$features/behavior-model';
 
 export type FocusedAction = {
   readonly featureId: FeatureId;

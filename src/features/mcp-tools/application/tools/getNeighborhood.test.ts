@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
+import { storefrontFeature } from '$features/behavior-model/testing';
 import {
   ALL_NEIGHBORHOOD_EDGE_KINDS,
   getNeighborhoodTool

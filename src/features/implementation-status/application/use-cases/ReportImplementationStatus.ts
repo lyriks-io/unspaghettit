@@ -1,13 +1,13 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { toSlug } from '$features/behavior-model/domain/value-objects/slug';
+import {
+  type Action,
+  type Feature,
+  type Surface,
+  type FeatureRepository,
+  type ActionId,
+  type FeatureId,
+  type SurfaceId,
+  toSlug
+} from '$features/behavior-model';
 import type { Clock } from '$shared/domain/Clock';
 import type { ImplementationStatusRepository } from '$features/implementation-status/application/ports/ImplementationStatusRepository';
 import {

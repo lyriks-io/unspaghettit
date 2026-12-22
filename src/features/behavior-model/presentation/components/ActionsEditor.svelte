@@ -18,8 +18,8 @@
   import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
   import ActionEditor from './ActionEditor.svelte';
   import { emit } from '$shared/events/eventBus';
-  import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
-  import { evaluateTourSubmitGuard } from '$features/tutorial/domain/services/SubmitGuard';
+  import { tourStore } from '$features/tutorial/ui';
+  import { evaluateTourSubmitGuard } from '$features/tutorial';
 
   type AvailableSurface = { readonly id: Surface['id']; readonly name: string };
 

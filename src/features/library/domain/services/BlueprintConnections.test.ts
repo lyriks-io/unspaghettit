@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asSurfaceId } from '$features/behavior-model/domain/value-objects/ids';
+import { asSurfaceId } from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../entities/SurfaceBlueprint';
 import { asBlueprintId, type BlueprintId } from '../value-objects/BlueprintId';
 import { areBlueprintsConnectable, connectableToSelection } from './BlueprintConnections';

@@ -1,22 +1,26 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { FeatureRepository } from '$features/behavior-model/application/ports/FeatureRepository';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { scoreFeature } from '$features/maturity/domain/MaturityScorer';
-import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
 import {
+  type Feature,
+  type Invariant,
+  type FeatureRepository,
+  type FeatureId,
+  statesReadBy,
+  operativeFeature,
+  listAllFeatures,
+  loadFeaturesByIds
+} from '$features/behavior-model';
+import { scoreFeature } from '$features/maturity';
+import {
+  runScenariosUseCase,
   exploreStateSpace,
   type ExplorationReport,
-  type ExplorerOptions
-} from '$features/simulator/domain/StateExplorer';
-import type { ProofContext, VerdictProof } from '$features/prover/ProverPort';
-import { statesReadBy } from '$features/behavior-model/domain/services/conditionReads';
+  type ExplorerOptions,
+  analyzeSurfaceReachability
+} from '$features/simulator';
+import type { ProofContext, VerdictProof } from '$features/prover';
 import type { FeatureVerdict } from '../../domain/VerificationVerdict';
-import { analyzeSurfaceReachability } from '$features/simulator/domain/SurfaceReachability';
 import { aggregateFeatureVerdict } from '../../domain/aggregateVerdict';
 import { analyzeEventCoherence } from '../../domain/analyzeEventCoherence';
 import { detectDrift } from '../../domain/detectDrift';
-import { operativeFeature } from '$features/behavior-model/domain/services/DisabledElements';
 import { verifiedCoverageForFeature } from '../../domain/verifiedCoverage';
 import type { VerificationReport } from '../../domain/VerificationReport';
 import {
@@ -24,10 +28,6 @@ import {
   type VerificationThresholds
 } from '../../domain/VerificationThresholds';
 import type { BehavioralIndexReader } from '../ports/BehavioralIndexReader';
-import {
-  listAllFeatures,
-  loadFeaturesByIds
-} from '$features/behavior-model/application/services/bulkRead';
 
 /** How the use case asks the proof module: the adapter wires the loaded one. */
 export type ProveFeaturePort = (feature: Feature, context: ProofContext) => Promise<VerdictProof>;

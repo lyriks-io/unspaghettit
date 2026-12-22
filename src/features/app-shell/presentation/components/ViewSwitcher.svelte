@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { stripBasePath, withBase } from '$shared/routing/appBase';
   import { enabledViews } from '$lib/views/enabled';
-  import { isLyriksBrand } from '$features/app-shell/presentation/hostBrand';
+  import { isLyriksBrand } from '$features/app-shell/domain/hostBrand';
 
   /**
    * Expert/Builder view toggle. Views are registry-driven (Expert is the

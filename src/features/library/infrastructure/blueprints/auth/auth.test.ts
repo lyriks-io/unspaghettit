@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import {
-  asFeatureId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { scoreFeatureBreakdown, scoreSurface } from '$features/maturity/domain/MaturityScorer';
+import { type Feature, asFeatureId, asSurfaceId } from '$features/behavior-model';
+import { scoreFeatureBreakdown, scoreSurface } from '$features/maturity';
 import { applyBlueprints } from '../../../domain/services/BlueprintApplier';
 import { authBlueprints } from './index';
 

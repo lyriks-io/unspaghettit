@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import { editorStore } from '$features/behavior-model/presentation/stores/editorStore.svelte';
+  import type { Feature } from '$features/behavior-model';
+  import { editorStore, featureStore } from '$features/behavior-model/ui';
   import {
     computeImplementationBreakdown,
     type CapabilityImplementationEntry,
@@ -23,7 +23,6 @@
     applyCapturedFieldToSpec,
     isPathApplicable
   } from '$features/implementation-status/domain/ApplyCapturedToSpec';
-  import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
   import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
 
   type Props = { feature: Feature };

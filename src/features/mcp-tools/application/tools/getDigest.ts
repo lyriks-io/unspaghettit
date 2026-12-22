@@ -1,14 +1,14 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '$features/projects/domain/entities/Project';
+import type { Feature } from '$features/behavior-model';
+import type { Project } from '$features/projects';
 import {
   digestHasContent,
   type DigestDetailLevel,
-  type DigestSpec
-} from '$features/behavior-digest/domain/DigestSpec';
-import type { DigestScopeRef } from '$features/behavior-digest/domain/ports/DigestProjector';
-import { buildDigest } from '$features/behavior-digest/domain/services/buildDigest';
-import { markdownDigestExporter } from '$features/behavior-digest/infrastructure/exporters/MarkdownDigestExporter';
-import { computeFeatureMaturity } from '$features/maturity/domain/computeFeatureMaturity';
+  type DigestSpec,
+  type DigestScopeRef,
+  buildDigest,
+  markdownDigestExporter
+} from '$features/behavior-digest';
+import { computeFeatureMaturity } from '$features/maturity';
 import type { ReportLanguage } from '$shared/language';
 
 /** How the digest comes back: the structured spec (default) or serialized Markdown. */

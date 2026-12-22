@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '../entities/Project';
-import { asProjectId, asStateVariableId } from '../value-objects/ids';
 import {
+  type Feature,
   asFeatureId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '$features/behavior-model';
+import type { Project } from '../entities/Project';
+import { asProjectId, asStateVariableId } from '../value-objects/ids';
 import { projectStateVariables, stateCoherenceIssues } from './stateRegistry';
 
 /**

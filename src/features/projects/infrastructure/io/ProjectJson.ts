@@ -1,8 +1,4 @@
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import type { ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 import type { Project } from '$features/projects/domain/entities/Project';
 import {
   asQueueItemId,
@@ -10,7 +6,7 @@ import {
   isEmptyTarget,
   type QueueItem,
   type QueueTarget
-} from '$features/implementation-queue/domain/entities/QueueItem';
+} from '$features/implementation-queue';
 
 const CANONICAL_FORMAT = 'unspaghettit-project';
 const ACCEPTED_FORMATS = new Set<string>([CANONICAL_FORMAT]);

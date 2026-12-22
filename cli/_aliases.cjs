@@ -1,6 +1,6 @@
 // Runtime alias resolver for the published CLI / MCP shims.
 //
-// SvelteKit-style aliases ($shared, $features, $lib) only work in tsx's tsconfig
+// SvelteKit-style aliases ($shared, $features, $composition, $lib) only work in tsx's tsconfig
 // `paths` when the importing file lives outside `node_modules/`. Under
 // `npm install -g`, our own TypeScript sits inside `node_modules/unspaghettit/`,
 // which trips tsx's hardcoded guard and the aliases stop resolving. We patch
@@ -11,6 +11,7 @@ const Module = require('module');
 
 const ROOT = path.resolve(__dirname, '..');
 const ALIASES = {
+  $composition: path.join(ROOT, 'src', 'composition'),
   $features: path.join(ROOT, 'src', 'features'),
   $shared: path.join(ROOT, 'src', 'shared'),
   $lib: path.join(ROOT, 'src', 'lib')

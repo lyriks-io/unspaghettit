@@ -1,12 +1,14 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
+  import {
+    type Feature,
+    type Surface,
+    humanizeStatePath,
+    operatorLabel,
+    type StateValue,
+    readPath
+  } from '$features/behavior-model';
   import type { SimulationResult } from '$features/simulator/domain/SimulationResult';
-  import { humanizeStatePath } from '$features/behavior-model/domain/value-objects/humanize';
-  import { operatorLabel } from '$features/behavior-model/domain/value-objects/Operator';
-  import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-  import { editorStore } from '$features/behavior-model/presentation/stores/editorStore.svelte';
-  import { readPath } from '$features/behavior-model/domain/value-objects/StatePath';
+  import { editorStore } from '$features/behavior-model/ui';
 
   type Props = { feature: Feature; result: SimulationResult; surface: Surface };
   let { feature, result, surface }: Props = $props();

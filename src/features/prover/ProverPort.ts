@@ -1,10 +1,6 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-import type { ScenarioRunResult } from '$features/simulator/application/use-cases/RunScenarios';
-import type { ExplorationReport } from '$features/simulator/domain/StateExplorer';
-import type { VerdictCheck } from '$features/verification/domain/VerificationVerdict';
-import type { VerificationThresholds } from '$features/verification/domain/VerificationThresholds';
+import type { Feature, Invariant, ParameterValues } from '$features/behavior-model';
+import type { ScenarioRunResult, ExplorationReport } from '$features/simulator';
+import type { VerdictCheck, VerificationThresholds } from '$features/verification';
 import type { ReportLanguage } from '$shared/language';
 import type { ZodRawShape, z } from 'zod';
 import type { ProverKernel } from './kernel';

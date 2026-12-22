@@ -6,10 +6,10 @@ import {
   asRuleId,
   asScenarioId,
   asStateDefinitionId,
-  asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asTransitionId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../../../domain/entities/SurfaceBlueprint';
 import { COMMERCE_BLUEPRINT_IDS, commerceResources } from './shared';
 

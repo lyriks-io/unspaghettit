@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   asActionId,
   asEffectId,
   asEventDefinitionId,
   asFeatureId,
   asParameterId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
 import {
   scoreCapability,
   scoreFeature,

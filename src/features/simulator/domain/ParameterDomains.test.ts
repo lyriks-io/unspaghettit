@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Parameter } from '$features/behavior-model/domain/entities/Parameter';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
 import {
+  type Action,
+  type Invariant,
+  type Parameter,
+  type Rule,
+  type Effect,
   asActionId,
   asEffectId,
   asInvariantId,
   asParameterId,
-  asRuleId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { RuleCondition } from '$features/behavior-model/domain/value-objects/RuleCondition';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asRuleId,
+  type RuleCondition,
+  asStatePath
+} from '$features/behavior-model';
 import { DEFAULT_MAX_COMBOS, parameterCombinations } from './ParameterDomains';
 
 const action = (parameters: readonly Parameter[], rules: readonly Rule[] = []): Action => ({

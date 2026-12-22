@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { MaturityReport } from '$features/maturity/domain/MaturityReport';
-import type { ExplorationReport } from '$features/simulator/domain/StateExplorer';
-import type {
-  RunScenariosOutput,
-  ScenarioRunResult
-} from '$features/simulator/application/use-cases/RunScenarios';
+import type { MaturityReport } from '$features/maturity';
+import type { ExplorationReport, RunScenariosOutput, ScenarioRunResult } from '$features/simulator';
 import { aggregateFeatureVerdict, type FeatureVerdictInput } from './aggregateVerdict';
 import type { DriftEntry } from './DriftReport';
 import { withThresholdDefaults } from './VerificationThresholds';

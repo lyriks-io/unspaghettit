@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import {
+  type Feature,
   asActionId,
   asFeatureId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '$features/behavior-model';
 import { detectDrift } from './detectDrift';
 import type { IndexedImplementation } from './IndexedImplementation';
 

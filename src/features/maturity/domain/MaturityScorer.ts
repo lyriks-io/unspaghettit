@@ -1,21 +1,21 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import { committedActions, effectiveActor } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { operativeFeature } from '$features/behavior-model/domain/services/DisabledElements';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { isExpression, type Expression } from '$features/behavior-model/domain/value-objects/Expression';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
 import {
+  type Action,
+  committedActions,
+  effectiveActor,
+  type Feature,
+  operativeFeature,
+  type Surface,
+  isExpression,
+  type Expression,
+  type Effect,
   flattenLeafConditions,
   isParamLeft,
-  type RuleCondition
-} from '$features/behavior-model/domain/value-objects/RuleCondition';
-import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import {
+  type RuleCondition,
+  type StatePath,
   actionEmittedEvents,
   actionStateReads as semanticActionStateReads,
   actionStateWrites
-} from '$features/behavior-model/domain/services/BehaviorSemantics';
+} from '$features/behavior-model';
 import type {
   CheckLocation,
   MaturityIssue,

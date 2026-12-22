@@ -1,8 +1,10 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { EventDefinition } from '$features/behavior-model/domain/entities/EventDefinition';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import type { Entity } from '$features/behavior-model/domain/entities/Entity';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type {
+  Feature,
+  EventDefinition,
+  Resource,
+  Entity,
+  FeatureId
+} from '$features/behavior-model';
 
 /**
  * Every inherited row carries its source feature so the editor can

@@ -2,6 +2,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
+      "$composition": ["./src/composition"],
+      "$composition/*": ["./src/composition/*"],
       "$features": ["./src/features"],
       "$features/*": ["./src/features/*"],
       "$shared": ["./src/shared"],

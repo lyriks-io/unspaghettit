@@ -1,4 +1,4 @@
-import { buildBehaviorGraph } from '$features/behavior-model/domain/services/BehaviorGraphModel';
+import { buildBehaviorGraph } from '$features/behavior-model';
 import type { DiagramSpec } from '../../DiagramSpec';
 import type { ProjectionSource } from '../../ports/Projector';
 

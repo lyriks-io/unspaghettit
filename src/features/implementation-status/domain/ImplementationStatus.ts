@@ -1,8 +1,4 @@
-import type {
-  ActionId,
-  FeatureId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+import type { ActionId, FeatureId, SurfaceId } from '$features/behavior-model';
 
 /**
  * Entities the audit/report loop knows how to track.

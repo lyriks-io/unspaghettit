@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import writeFileAtomic from 'write-file-atomic';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { Provenance } from '$features/source-provenance/domain/Provenance';
 import type { ProvenanceRepository } from '$features/source-provenance/application/ports/ProvenanceRepository';
 import {

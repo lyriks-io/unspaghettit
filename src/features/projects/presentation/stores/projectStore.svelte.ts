@@ -1,6 +1,9 @@
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { StateType, StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+import {
+  type FeatureId,
+  type StateType,
+  type StateValue,
+  asStatePath
+} from '$features/behavior-model';
 import { cryptoIdGenerator } from '$shared/domain/IdGenerator';
 import type { Project } from '$features/projects/domain/entities/Project';
 import type {
@@ -19,7 +22,7 @@ import {
 } from '$features/projects/domain/services/stateRegistry';
 import { asStateVariableId } from '$features/projects/domain/value-objects/ids';
 import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+import { getBrowserContainer } from '$composition/browserContainer';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { reconcileInPlace } from '$lib/client/reconcile';
 import { emit } from '$shared/events/eventBus';

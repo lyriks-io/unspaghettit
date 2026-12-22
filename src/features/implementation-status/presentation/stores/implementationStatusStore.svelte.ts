@@ -1,5 +1,5 @@
 import { browser } from '$app/environment';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { ImplementationStatus } from '$features/implementation-status/domain/ImplementationStatus';
 import { dropRoomClient, getRoomClient, type YDocClient } from '$lib/client/sync';
 import { apiFetch } from '$shared/security/apiFetch';

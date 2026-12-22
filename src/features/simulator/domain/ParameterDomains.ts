@@ -1,28 +1,27 @@
 import {
   CALLER_CHANNEL_PARAM,
   offeredChannels,
-  type Action
-} from '$features/behavior-model/domain/entities/Action';
-import type { Constant } from '$features/behavior-model/domain/entities/Constant';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Parameter } from '$features/behavior-model/domain/entities/Parameter';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import { asParameterId } from '$features/behavior-model/domain/value-objects/ids';
-import type { ValueSet } from '$features/behavior-model/domain/entities/ValueSet';
-import { effectiveEnumValues } from '$features/behavior-model/domain/services/EnumValues';
-import { fillDefaults, type ParameterValues } from '$features/behavior-model/domain/services/ParameterValidator';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import { isExpression } from '$features/behavior-model/domain/value-objects/Expression';
-import {
+  type Action,
+  type Constant,
+  type Invariant,
+  type Parameter,
+  type Rule,
+  asParameterId,
+  type ValueSet,
+  effectiveEnumValues,
+  fillDefaults,
+  type ParameterValues,
+  evaluateCondition,
+  isExpression,
   flattenLeafConditions,
   isCompositeCondition,
   isParamLeft,
   isQuantifierCondition,
   type LeafRuleCondition,
   type LeftOperand,
-  type RuleCondition
-} from '$features/behavior-model/domain/value-objects/RuleCondition';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
+  type RuleCondition,
+  type StateValue
+} from '$features/behavior-model';
 
 /**
  * Bounded model checking used to fire every action with a SINGLE parameter set

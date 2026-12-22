@@ -1,7 +1,7 @@
 import type { TourDefinition } from '../../domain/entities/TourDefinition';
 import { isNameMatch } from '../../domain/services/NameMatch';
-import { featureStore } from '$features/behavior-model/presentation/stores/featureStore.svelte';
-import { isParamLeft } from '$features/behavior-model/domain/value-objects/RuleCondition';
+import { featureStore } from '$features/behavior-model/ui';
+import { isParamLeft } from '$features/behavior-model';
 
 const matchName =
   (expected: string) =>

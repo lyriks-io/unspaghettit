@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asActionId, asFeatureId, asSurfaceId } from '$features/behavior-model/domain/value-objects/ids';
+import {
+  type Action,
+  type Feature,
+  asActionId,
+  asFeatureId,
+  asSurfaceId
+} from '$features/behavior-model';
 import type { IndexedImplementation } from './IndexedImplementation';
 import { verifiedCoverageForFeature } from './verifiedCoverage';
 

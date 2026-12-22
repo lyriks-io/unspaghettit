@@ -3,8 +3,8 @@
   import { stripBasePath, withBase } from '$shared/routing/appBase';
   import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
   import { onboardingStore } from '$features/tutorial/presentation/stores/onboardingStore.svelte';
-  import { firstFeatureTour } from '$features/tutorial/infrastructure/tours/firstFeatureTour';
-  import { runLoadSamplesFlow } from '$features/behavior-model/presentation/loadSamplesFlow';
+  import { firstFeatureTour } from '$features/tutorial/composition';
+  import { runLoadSamplesFlow } from '$features/behavior-model/ui';
 
   /**
    * Persistent "Getting started" strip under the header. Stays visible

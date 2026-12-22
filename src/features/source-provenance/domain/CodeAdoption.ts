@@ -1,4 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { Feature } from '$features/behavior-model';
 import type { SourceSpan } from '$features/source-provenance/domain/Provenance';
 import type { SourceKind } from '$features/source-provenance/domain/ProjectSource';
 

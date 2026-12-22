@@ -1,5 +1,5 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
 import type {
+  Feature,
   ActionId,
   EffectId,
   EventDefinitionId,
@@ -13,7 +13,7 @@ import type {
   StateDefinitionId,
   SurfaceId,
   TransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 
 /**
  * Compact id catalog for one feature. Same role as `git ls-files`: the LLM

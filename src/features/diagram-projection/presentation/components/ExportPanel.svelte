@@ -5,7 +5,7 @@
     dotTextExporter,
     imageExporter,
     mermaidTextExporter
-  } from '$features/diagram-projection/application/projectionComposition';
+  } from '$features/diagram-projection/composition';
   import { projectionEvents } from '$features/diagram-projection/application/projectionEvents';
 
   type Props = {

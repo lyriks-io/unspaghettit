@@ -1,4 +1,4 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { Feature } from '$features/behavior-model';
 import type { ElementType } from '$features/source-provenance/domain/Provenance';
 
 export type FeatureElement = {

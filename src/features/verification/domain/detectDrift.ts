@@ -1,9 +1,11 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { elementVersionOf } from '$features/behavior-model/domain/services/FeatureElementVersions';
-import { stateRenameTargets } from '$features/behavior-model/domain/services/StateRenames';
+import {
+  type Feature,
+  elementVersionOf,
+  stateRenameTargets,
+  disabledIndexKeys
+} from '$features/behavior-model';
 import { summarizeStale, type DriftEntry, type DriftReport, type OrphanEntry } from './DriftReport';
 import type { IndexedImplementation } from './IndexedImplementation';
-import { disabledIndexKeys } from '$features/behavior-model/domain/services/DisabledElements';
 
 /**
  * Spec→code drift detection. Given the features of a project and the audited

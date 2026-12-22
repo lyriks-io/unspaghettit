@@ -1,8 +1,6 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
-import { scenarioScopeOfChange } from '$features/simulator/domain/ScenarioScope';
-import { scenarioVerdict } from '$features/verification/domain/aggregateVerdict';
+import type { Feature, Invariant } from '$features/behavior-model';
+import { runScenariosUseCase, scenarioScopeOfChange } from '$features/simulator';
+import { scenarioVerdict } from '$features/verification';
 
 /**
  * A write never runs more scenarios than this. The engine clears a hundred in

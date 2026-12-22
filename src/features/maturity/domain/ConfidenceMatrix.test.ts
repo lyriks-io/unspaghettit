@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Surface,
   asActionId,
   asEffectId,
   asFeatureId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '$features/behavior-model';
 import { computeConfidence } from './ConfidenceMatrix';
 
 const covered: Action = {

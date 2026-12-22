@@ -1,10 +1,10 @@
-import { committedActions } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ImplementationStatus } from '$features/implementation-status/domain/ImplementationStatus';
-import { computeImplementationBreakdown } from '$features/implementation-status/domain/ImplementationBreakdown';
-import { scoreFeatureBreakdown } from '$features/maturity/domain/MaturityScorer';
-import type { MaturityReport } from '$features/maturity/domain/MaturityReport';
+import { committedActions, type Feature } from '$features/behavior-model';
+import type { Project } from '$features/projects';
+import {
+  type ImplementationStatus,
+  computeImplementationBreakdown
+} from '$features/implementation-status';
+import { scoreFeatureBreakdown, type MaturityReport } from '$features/maturity';
 import type { Tag } from '$shared/domain/Tags';
 
 export type BuilderModeSuggestion = {

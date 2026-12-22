@@ -1,4 +1,4 @@
-import type { Container } from '$shared/infrastructure/container';
+import type { Container } from '$composition/container';
 import type { SyncEvent } from '$lib/client/sync/syncEvents';
 import type { SearchDoc } from '$features/global-search/domain/SearchDoc';
 

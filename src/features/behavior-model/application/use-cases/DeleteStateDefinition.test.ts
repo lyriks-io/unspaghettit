@@ -4,9 +4,8 @@ import { InMemoryFeatureRepository } from '../../infrastructure/persistence/InMe
 import { storefrontFeature } from '../../infrastructure/seed/seedStorefront';
 import { fixedClock } from '$shared/domain/Clock';
 import { asInvariantId, asStateDefinitionId } from '../../domain/value-objects/ids';
-import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-import { projectInvariantGuard } from '$features/projects/application/services/projectInvariantGuard';
+import { InMemoryProjectRepository } from '$features/projects/testing';
+import { type ProjectId, projectInvariantGuard } from '$features/projects';
 import { asStatePath } from '../../domain/value-objects/StatePath';
 
 it('keeps local reference validation in standalone/Community and deletes an unused state', async () => {

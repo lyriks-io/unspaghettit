@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
 import type { ActionId, SurfaceId } from '$features/behavior-model/domain/value-objects/ids';
-import type { SurfacePanelTab } from '$features/maturity/domain/MaturityReport';
+import type { SurfacePanelTab } from '$features/maturity';
 import { emit } from '$shared/events/eventBus';
 
 export type TopLevelTab =

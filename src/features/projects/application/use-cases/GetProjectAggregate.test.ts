@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
+import { type Feature, asFeatureId } from '$features/behavior-model';
+import { InMemoryFeatureRepository } from '$features/behavior-model/testing';
 import type { Project } from '$features/projects/domain/entities/Project';
 import { asProjectId } from '$features/projects/domain/value-objects/ids';
 import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';

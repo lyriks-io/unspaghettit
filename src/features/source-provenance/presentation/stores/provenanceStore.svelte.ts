@@ -1,5 +1,5 @@
 import { browser } from '$app/environment';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { Provenance } from '$features/source-provenance/domain/Provenance';
 import type { ProjectSource } from '$features/source-provenance/domain/ProjectSource';
 import { apiFetch } from '$shared/security/apiFetch';

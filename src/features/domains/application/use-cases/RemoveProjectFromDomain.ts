@@ -1,7 +1,7 @@
 import type { Clock } from '$shared/domain/Clock';
 import type { Domain } from '$features/domains/domain/entities/Domain';
 import type { DomainId } from '$features/domains/domain/value-objects/ids';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import type { ProjectId } from '$features/projects';
 import type { DomainRepository } from '../ports/DomainRepository';
 
 export const removeProjectFromDomainUseCase = (deps: {

@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Scenario } from '$features/behavior-model/domain/entities/Scenario';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Action,
+  type Feature,
+  type Scenario,
+  type Surface,
   asActionId,
   asEffectId,
   asFeatureId,
   asRuleId,
   asScenarioId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
+  asSurfaceId,
+  asStatePath,
+  asEventName
+} from '$features/behavior-model';
 import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
 import { scenarioExercises, scenarioScopeOfChange } from './ScenarioScope';
 

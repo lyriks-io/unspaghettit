@@ -1,4 +1,4 @@
-import type { FeatureSummary } from '$features/behavior-model/application/ports/FeatureRepository';
+import type { FeatureSummary } from '$features/behavior-model';
 
 export type ListFeaturesOutput = readonly FeatureSummary[];
 

@@ -1,37 +1,32 @@
 import {
   CALLER_CHANNEL_PARAM,
   withheldOn,
-  type Action
-} from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Constant } from '$features/behavior-model/domain/entities/Constant';
-import type { EventDelivery } from '$features/behavior-model/domain/entities/EventDefinition';
-import type { ActionId } from '$features/behavior-model/domain/value-objects/ids';
-import type { EventName } from '$features/behavior-model/domain/value-objects/EventName';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
-import {
+  type Action,
+  type Feature,
+  type Invariant,
+  type Rule,
+  type Surface,
+  type Constant,
+  type EventDelivery,
+  type ActionId,
+  type EventName,
+  type StateValue,
   collectDerivedDefs,
   recomputeDerived,
-  type DerivedDef
-} from '$features/behavior-model/domain/services/DerivedState';
-import {
+  type DerivedDef,
   applyEffect,
   initialApplication,
-  type EffectApplication
-} from '$features/behavior-model/domain/services/EffectApplier';
-import { checkInvariants } from '$features/behavior-model/domain/services/InvariantChecker';
-import { applyParameterBindings } from '$features/behavior-model/domain/services/ParameterBindings';
-import {
+  type EffectApplication,
+  checkInvariants,
+  applyParameterBindings,
   fillDefaults,
   validateParameters,
-  type ParameterValues
-} from '$features/behavior-model/domain/services/ParameterValidator';
-import { evaluateCondition } from '$features/behavior-model/domain/services/RuleEvaluator';
-import { mergeSnapshotWithDefaults } from '$features/behavior-model/domain/services/StateSnapshot';
-import { normalizeSnapshot, type StateSnapshot } from '$features/behavior-model/domain/value-objects/StatePath';
+  type ParameterValues,
+  evaluateCondition,
+  mergeSnapshotWithDefaults,
+  normalizeSnapshot,
+  type StateSnapshot
+} from '$features/behavior-model';
 import {
   fromApplication,
   type ActionOutcomeResult,

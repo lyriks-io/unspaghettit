@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { FeatureId, ResourceId } from '$features/behavior-model/domain/value-objects/ids';
+import type { Feature, FeatureId, ResourceId } from '$features/behavior-model';
 import { groupResources } from './crossFeatureGroups';
 
 const makeFeature = (

@@ -1,15 +1,13 @@
 import type {
   StateType,
-  StateValue
-} from '$features/behavior-model/domain/value-objects/StateValue';
-import type {
+  StateValue,
   EntityFieldId,
   EntityId,
   FeatureId,
   SurfaceId,
-  ValueSetId
-} from '$features/behavior-model/domain/value-objects/ids';
-import type { StatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  ValueSetId,
+  StatePath
+} from '$features/behavior-model';
 import type { StateVariableId } from '../value-objects/ids';
 
 export type StateVariableProjection = {

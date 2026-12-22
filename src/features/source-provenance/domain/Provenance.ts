@@ -1,4 +1,4 @@
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import type { FeatureId } from '$features/behavior-model';
 import type { Conflict } from './Conflicts';
 import type { BehaviorCandidate } from './Candidates';
 

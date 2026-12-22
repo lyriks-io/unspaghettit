@@ -6,7 +6,7 @@
     type ProjectPanel
   } from '$features/projects/presentation/stores/projectStore.svelte';
   import { projectFeaturesStore } from '$features/projects/presentation/stores/projectFeaturesStore.svelte';
-  import { featuresStore } from '$features/behavior-model/presentation/stores/featuresStore.svelte';
+  import { featuresStore, StatesOverview, SurfaceRulesOverview } from '$features/behavior-model/ui';
   import ProjectFeaturesPanel from './ProjectFeaturesPanel.svelte';
   import ProjectCoreFeaturesPanel from './ProjectCoreFeaturesPanel.svelte';
   import ProjectResourcesPanel from './ProjectResourcesPanel.svelte';
@@ -15,17 +15,14 @@
   import ProjectTransitionsPanel from './ProjectTransitionsPanel.svelte';
   import ProjectActionsPanel from './ProjectActionsPanel.svelte';
   import ProjectSurfacesPanel from './ProjectSurfacesPanel.svelte';
-  import StatesOverview from '$features/behavior-model/presentation/components/StatesOverview.svelte';
   import ProjectStateRegistryPanel from './ProjectStateRegistryPanel.svelte';
-  import SurfaceRulesOverview from '$features/behavior-model/presentation/components/SurfaceRulesOverview.svelte';
   import ProjectPersonasPanel from './ProjectPersonasPanel.svelte';
   import ContextSidebar, {
     type ContextSidebarGroup
   } from '$shared/presentation/components/ContextSidebar.svelte';
   import ProjectHistoryPanel from './ProjectHistoryPanel.svelte';
-  import ProjectSourcesPanel from '$features/source-provenance/presentation/components/ProjectSourcesPanel.svelte';
-  import { projectSourcesStore } from '$features/source-provenance/presentation/stores/projectSourcesStore.svelte';
-  import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+  import { ProjectSourcesPanel, projectSourcesStore } from '$features/source-provenance/ui';
+  import type { FeatureId, FeatureSummary } from '$features/behavior-model';
   import { alertDialog, promptDialog } from '$shared/presentation/dialogs/dialogStore.svelte';
   import {
     downloadEnvelopeAs,
@@ -41,9 +38,7 @@
     groupTransitions
   } from '$features/projects/presentation/services/crossFeatureGroups';
   import type { Tag } from '$shared/domain/Tags';
-  import type { FeatureSummary } from '$features/behavior-model/application/ports/FeatureRepository';
-  import TagDotStrip from '$features/tag-palette/presentation/components/TagDotStrip.svelte';
-  import { tagPaletteStore } from '$features/tag-palette/presentation/stores/tagPaletteStore.svelte';
+  import { TagDotStrip, tagPaletteStore } from '$features/tag-palette/ui';
   import KebabMenu from '$shared/presentation/components/KebabMenu.svelte';
   import MenuItem from '$shared/presentation/components/MenuItem.svelte';
 

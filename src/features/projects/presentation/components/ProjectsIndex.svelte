@@ -3,11 +3,11 @@
   import { goto } from '$app/navigation';
   import { withBase } from '$shared/routing/appBase';
   import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
-  import { featuresStore } from '$features/behavior-model/presentation/stores/featuresStore.svelte';
+  import { featuresStore, runLoadSamplesFlow } from '$features/behavior-model/ui';
   import ProjectCard from '$features/projects/presentation/components/ProjectCard.svelte';
   import NewProjectForm from '$features/projects/presentation/components/NewProjectForm.svelte';
   import type { ProjectId } from '$features/projects/domain/value-objects/ids';
-  import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
+  import type { FeatureId } from '$features/behavior-model';
   import { subscribeSyncEvents } from '$lib/client/sync/syncEvents';
   import {
     alertDialog,
@@ -15,7 +15,7 @@
     confirmDialog,
     promptDialog
   } from '$shared/presentation/dialogs/dialogStore.svelte';
-  import { getBrowserContainer } from '$shared/infrastructure/browserContainer';
+  import { getBrowserContainer } from '$composition/browserContainer';
   import {
     downloadEnvelopeAs,
     exportProjectBundle,
@@ -28,15 +28,14 @@
   import KebabMenu from '$shared/presentation/components/KebabMenu.svelte';
   import MenuItem from '$shared/presentation/components/MenuItem.svelte';
   import { addTag, humanizeTagText, removeTag, tagKey, type Tag } from '$shared/domain/Tags';
-  import { tagPaletteStore } from '$features/tag-palette/presentation/stores/tagPaletteStore.svelte';
-  import TagFilterSelect, {
-    type TagFilterValue
-  } from '$features/tag-palette/presentation/components/TagFilterSelect.svelte';
-  import ManageTagsDialog from '$features/tag-palette/presentation/components/ManageTagsDialog.svelte';
-  import { tourStore } from '$features/tutorial/presentation/stores/tourStore.svelte';
-  import { firstFeatureTour } from '$features/tutorial/infrastructure/tours/firstFeatureTour';
-  import { runLoadSamplesFlow } from '$features/behavior-model/presentation/loadSamplesFlow';
-  import AppVersion from '$features/app-shell/presentation/components/AppVersion.svelte';
+  import {
+    tagPaletteStore,
+    TagFilterSelect,
+    type TagFilterValue,
+    ManageTagsDialog
+  } from '$features/tag-palette/ui';
+  import { tourStore, firstFeatureTour } from '$features/tutorial/ui';
+  import { AppVersion } from '$features/app-shell/ui';
 
   type TaggedProject = {
     readonly tags?: readonly Tag[];

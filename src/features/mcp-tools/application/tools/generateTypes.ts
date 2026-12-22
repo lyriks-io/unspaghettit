@@ -1,10 +1,12 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Parameter } from '$features/behavior-model/domain/entities/Parameter';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import { effectiveEnumValues } from '$features/behavior-model/domain/services/EnumValues';
-import type { StateType } from '$features/behavior-model/domain/value-objects/StateValue';
-import type { ParameterType } from '$features/behavior-model/domain/value-objects/ParameterType';
+import {
+  type Action,
+  type Feature,
+  type Parameter,
+  type Surface,
+  effectiveEnumValues,
+  type StateType,
+  type ParameterType
+} from '$features/behavior-model';
 
 /**
  * Convert an arbitrary string into a TypeScript-safe PascalCase identifier.

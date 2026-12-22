@@ -3,10 +3,10 @@ import {
   asEffectId,
   asInvariantId,
   asRuleId,
-  asStateDefinitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asStateDefinitionId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../../../domain/entities/SurfaceBlueprint';
 import { asBlueprintId } from '../../../domain/value-objects/BlueprintId';
 

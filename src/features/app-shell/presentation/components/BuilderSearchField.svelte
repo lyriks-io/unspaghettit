@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { builderModeStore } from '$features/builder-mode/presentation/stores/builderModeStore.svelte';
+  import { builderModeStore } from '$features/builder-mode/ui';
 
   /**
    * Builder mode's search input, bound to the builder store's local filter.

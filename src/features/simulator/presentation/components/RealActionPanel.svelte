@@ -1,14 +1,13 @@
 <script lang="ts">
-  import type { Action } from '$features/behavior-model/domain/entities/Action';
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+  import type { Action, Feature } from '$features/behavior-model';
   import {
     ALL_ENTITY_TYPES,
     type EntityType,
     type ExpectedEntity,
-    type FoundEntity
-  } from '$features/implementation-status/domain/ImplementationStatus';
-  import { computeImplementationBreakdown } from '$features/implementation-status/domain/ImplementationBreakdown';
-  import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
+    type FoundEntity,
+    computeImplementationBreakdown
+  } from '$features/implementation-status';
+  import { implementationStatusStore } from '$features/implementation-status/ui';
 
   type Props = { feature: Feature; action: Action | null };
   let { feature, action }: Props = $props();

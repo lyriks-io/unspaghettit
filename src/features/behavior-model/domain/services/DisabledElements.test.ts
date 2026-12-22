@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { runScenariosUseCase } from '$features/simulator/application/use-cases/RunScenarios';
-import { exploreStateSpace } from '$features/simulator/domain/StateExplorer';
-import { scoreFeature } from '$features/maturity/domain/MaturityScorer';
+import { runScenariosUseCase, exploreStateSpace } from '$features/simulator';
+import { scoreFeature } from '$features/maturity';
 import { nextElementVersions } from './FeatureElementVersions';
 import {
   DISABLE_REFUSALS,

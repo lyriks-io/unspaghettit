@@ -1,10 +1,6 @@
-import type { Entity } from '$features/behavior-model/domain/entities/Entity';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import type { FeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import type { DomainId } from '$features/domains/domain/value-objects/ids';
-import type { QueueItem } from '$features/implementation-queue/domain/entities/QueueItem';
+import type { Entity, Invariant, Persona, Resource, FeatureId } from '$features/behavior-model';
+import type { DomainId } from '$features/domains';
+import type { QueueItem } from '$features/implementation-queue';
 import type { Tag } from '$shared/domain/Tags';
 import type { CoreFeature } from './CoreFeature';
 import type { ProjectId } from '../value-objects/ids';

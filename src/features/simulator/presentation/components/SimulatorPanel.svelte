@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-  import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-  import type { Action } from '$features/behavior-model/domain/entities/Action';
   import {
+    type Feature,
+    type Surface,
+    type Action,
     ALL_RULE_CATEGORIES,
     ruleCategoryLabel,
     type RuleCategory
-  } from '$features/behavior-model/domain/value-objects/RuleCategory';
+  } from '$features/behavior-model';
   import { simulatorStore } from '$features/simulator/presentation/stores/simulatorStore.svelte';
   import StateInspector from './StateInspector.svelte';
   import ParameterInputs from './ParameterInputs.svelte';

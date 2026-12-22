@@ -1,5 +1,5 @@
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
 import {
+  type Resource,
   asActionId,
   asEffectId,
   asInvariantId,
@@ -8,10 +8,10 @@ import {
   asRuleId,
   asScenarioId,
   asStateDefinitionId,
-  asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asTransitionId,
+  asEventName,
+  asStatePath
+} from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../../../domain/entities/SurfaceBlueprint';
 import { asBlueprintId } from '../../../domain/value-objects/BlueprintId';
 import { COMMERCE_BLUEPRINT_IDS } from '../commerce/shared';

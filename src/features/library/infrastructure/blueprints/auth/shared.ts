@@ -1,10 +1,10 @@
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
 import {
+  type Persona,
+  type Resource,
   asPersonaId,
-  asResourceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asResourceId,
+  asStatePath
+} from '$features/behavior-model';
 import { asBlueprintId } from '../../../domain/value-objects/BlueprintId';
 
 /**

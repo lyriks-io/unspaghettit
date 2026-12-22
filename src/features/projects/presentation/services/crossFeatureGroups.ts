@@ -1,8 +1,10 @@
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
-import { getEffectiveEntities } from '$features/behavior-model/domain/services/EffectiveEntities';
-import { buildEventCatalog } from '$features/behavior-model/domain/services/EventCatalog';
-import { buildTransitionCatalog } from '$features/behavior-model/domain/services/TransitionCatalog';
+import {
+  type Feature,
+  type Resource,
+  getEffectiveEntities,
+  buildEventCatalog,
+  buildTransitionCatalog
+} from '$features/behavior-model';
 
 /**
  * Same logical resource/entity/event/transition often lives in several

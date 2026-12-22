@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
-import { computeFeatureMaturity } from '$features/maturity/domain/computeFeatureMaturity';
-import type { Project } from '$features/projects/domain/entities/Project';
-import type { ProjectId } from '$features/projects/domain/value-objects/ids';
+import { type Feature, asFeatureId } from '$features/behavior-model';
+import { storefrontFeature } from '$features/behavior-model/testing';
+import { computeFeatureMaturity } from '$features/maturity';
+import type { Project, ProjectId } from '$features/projects';
 import { getDigestTool, type GetDigestOutput } from './getDigest';
 
 // What each scope says is buildDigest's test, how it reads in Markdown is the

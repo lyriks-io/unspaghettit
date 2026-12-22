@@ -1,12 +1,12 @@
-import type { Entity } from '$features/behavior-model/domain/entities/Entity';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Persona } from '$features/behavior-model/domain/entities/Persona';
-import type { Resource } from '$features/behavior-model/domain/entities/Resource';
 import type {
+  Entity,
+  Feature,
+  Persona,
+  Resource,
   EntityId,
   PersonaId,
   ResourceId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 import type { Project } from '../entities/Project';
 
 /**

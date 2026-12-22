@@ -11,14 +11,14 @@
   import { editorStore } from '$features/behavior-model/presentation/stores/editorStore.svelte';
   import { getEffectiveEntities } from '$features/behavior-model/domain/services/EffectiveEntities';
   import { withSharedStateDefinitions } from '$features/behavior-model/domain/services/SharedStateDefinitions';
-  import type { SurfacePanelTab } from '$features/maturity/domain/MaturityReport';
+  import type { SurfacePanelTab } from '$features/maturity';
   import ContextSidebar from '$shared/presentation/components/ContextSidebar.svelte';
   import { useFeatureQueueContext } from '$features/behavior-model/presentation/context/featureQueueContext';
   import FeatureHeader from './FeatureHeader.svelte';
   import HistoryPanel from './HistoryPanel.svelte';
   import SurfaceList from './SurfaceList.svelte';
   import SurfacePanel from './SurfacePanel.svelte';
-  import SidePanel from '$features/simulator/presentation/components/SidePanel.svelte';
+  import { SidePanel } from '$features/simulator/ui';
   import ResourcesManager from './ResourcesManager.svelte';
   import StatesOverview from './StatesOverview.svelte';
   import SurfaceRulesOverview from './SurfaceRulesOverview.svelte';
@@ -31,10 +31,10 @@
   import TransitionsManager from './TransitionsManager.svelte';
   import { buildEventCatalog } from '$features/behavior-model/domain/services/EventCatalog';
   import { buildTransitionCatalog } from '$features/behavior-model/domain/services/TransitionCatalog';
-  import { implementationStatusStore } from '$features/implementation-status/presentation/stores/implementationStatusStore.svelte';
+  import { implementationStatusStore } from '$features/implementation-status/ui';
   import { fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { copyPersistentNavigationParams } from '$features/app-shell/presentation/navigationContext';
+  import { copyPersistentNavigationParams } from '$features/app-shell/ui';
 
   const VALID_TOP_TABS = new Set([
     'build',

@@ -1,9 +1,9 @@
 import { identityStore } from '$shared/identity/identityStore.svelte';
 import { authStore } from '$shared/security/authStore.svelte';
 import { themeStore } from '$lib/theme/themeStore.svelte';
-import { onboardingStore } from '$features/tutorial/presentation/stores/onboardingStore.svelte';
-import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
-import { communitySplashStore } from '$features/lyriks-community/presentation/stores/communitySplashStore.svelte';
+import { onboardingStore } from '$features/tutorial/ui';
+import { projectsStore } from '$features/projects/ui';
+import { communitySplashStore } from '$features/lyriks-community/ui';
 import { promptForDisplayName } from '$features/app-shell/presentation/identityPrompt';
 
 /**

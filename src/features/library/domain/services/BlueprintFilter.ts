@@ -1,4 +1,4 @@
-import type { SurfaceType } from '$features/behavior-model/domain/entities/Surface';
+import type { SurfaceType } from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../entities/SurfaceBlueprint';
 import type { BlueprintCategory } from '../value-objects/BlueprintCategory';
 

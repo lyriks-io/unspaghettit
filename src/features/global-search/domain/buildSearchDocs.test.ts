@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
 import {
+  type Feature,
+  type Surface,
   asAcceptanceCriterionId,
   asActionId,
   asEffectId,
@@ -13,9 +13,9 @@ import {
   asPersonaId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+  asSurfaceId,
+  asStatePath
+} from '$features/behavior-model';
 import { buildSearchDocs } from './buildSearchDocs';
 import type { SearchDoc, SearchEntityKind } from './SearchDoc';
 

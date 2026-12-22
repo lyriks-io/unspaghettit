@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { Surface } from '$features/behavior-model/domain/entities/Surface';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import type { Expression } from '$features/behavior-model/domain/value-objects/Expression';
 import {
+  type Action,
+  type Feature,
+  type Invariant,
+  type StateDefinition,
+  type Surface,
+  type Effect,
+  type Expression,
   asActionId,
   asEffectId,
   asEventDefinitionId,
@@ -16,12 +16,12 @@ import {
   asPersonaId,
   asRuleId,
   asStateDefinitionId,
-  asSurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import type { RuleCondition } from '$features/behavior-model/domain/value-objects/RuleCondition';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
+  asSurfaceId,
+  asEventName,
+  type RuleCondition,
+  asStatePath,
+  type StateValue
+} from '$features/behavior-model';
 import { diffSnapshots, simulateSteps, WalkStepNotFoundError } from './SimulateSteps';
 
 /**

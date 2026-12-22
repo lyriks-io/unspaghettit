@@ -1,8 +1,7 @@
 <script lang="ts">
-  import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+  import { type Feature, committedActions } from '$features/behavior-model';
   import { withBase } from '$shared/routing/appBase';
-  import { committedActions } from '$features/behavior-model/domain/entities/Action';
-  import type { Project } from '$features/projects/domain/entities/Project';
+  import type { Project } from '$features/projects';
   import {
     digestHasContent,
     type DigestDetailLevel,
@@ -13,7 +12,7 @@
   import {
     digestProjector,
     markdownDigestExporter
-  } from '$features/behavior-digest/application/digestComposition';
+  } from '$features/behavior-digest/composition';
 
   type Props = { feature?: Feature; features?: readonly Feature[]; project?: Project };
   let { feature, features, project }: Props = $props();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
+import type { Feature } from '$features/behavior-model';
 import type { CriterionEvidence, ImplementationStatus } from './ImplementationStatus';
 import {
   criteriaEvidenceReport,

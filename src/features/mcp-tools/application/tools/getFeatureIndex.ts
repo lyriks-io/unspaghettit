@@ -2,19 +2,17 @@ import {
   effectiveActor,
   withExposures,
   type ActionActor,
-  type ExposureSummary
-} from '$features/behavior-model/domain/entities/Action';
-import type { CriterionStatus } from '$features/behavior-model/domain/entities/AcceptanceCriterion';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { criterionStandings } from '$features/behavior-model/domain/services/CriterionStanding';
-import type { DevContext } from '$features/behavior-model/domain/value-objects/DevContext';
-import { humanizeStatePath } from '$features/behavior-model/domain/value-objects/humanize';
-import type {
-  ActionId,
-  FeatureId,
-  StateDefinitionId,
-  SurfaceId
-} from '$features/behavior-model/domain/value-objects/ids';
+  type ExposureSummary,
+  type CriterionStatus,
+  type Feature,
+  criterionStandings,
+  type DevContext,
+  humanizeStatePath,
+  type ActionId,
+  type FeatureId,
+  type StateDefinitionId,
+  type SurfaceId
+} from '$features/behavior-model';
 
 export type ActionIndexEntry = {
   readonly id: ActionId;

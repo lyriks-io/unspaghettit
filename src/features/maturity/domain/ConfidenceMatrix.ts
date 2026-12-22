@@ -1,6 +1,4 @@
-import { committedActions } from '$features/behavior-model/domain/entities/Action';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import { analyzeActionDecisions } from '$features/behavior-model/domain/services/DecisionAnalysis';
+import { committedActions, type Feature, analyzeActionDecisions } from '$features/behavior-model';
 import { frenchTypography, type ReportLanguage } from '$shared/language';
 
 /** English as is; French with its typography (no-break spaces). */

@@ -1,8 +1,11 @@
-import type { EntityField } from '$features/behavior-model/domain/entities/Entity';
-import type { Feature } from '$features/behavior-model/domain/entities/Feature';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { ValueSetId } from '$features/behavior-model/domain/value-objects/ids';
-import { asStatePath, isStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
+import {
+  type EntityField,
+  type Feature,
+  type Invariant,
+  type ValueSetId,
+  asStatePath,
+  isStatePath
+} from '$features/behavior-model';
 import type { Project } from '../entities/Project';
 import type { StateVariable, StateVariableProjection } from '../entities/StateVariable';
 import { asStateVariableId } from '../value-objects/ids';

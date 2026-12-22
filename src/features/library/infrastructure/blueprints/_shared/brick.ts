@@ -1,21 +1,22 @@
-import type { Action } from '$features/behavior-model/domain/entities/Action';
-import type { ActionRole } from '$features/behavior-model/domain/entities/Action';
-import type { Invariant } from '$features/behavior-model/domain/entities/Invariant';
-import type { Parameter } from '$features/behavior-model/domain/entities/Parameter';
-import type { Rule } from '$features/behavior-model/domain/entities/Rule';
-import type { StateDefinition } from '$features/behavior-model/domain/entities/StateDefinition';
-import type { SurfaceType } from '$features/behavior-model/domain/entities/Surface';
-import type { Transition } from '$features/behavior-model/domain/entities/Transition';
-import type { Effect } from '$features/behavior-model/domain/value-objects/Effect';
-import { asEventName } from '$features/behavior-model/domain/value-objects/EventName';
-import type { Operator } from '$features/behavior-model/domain/value-objects/Operator';
-import type { ParameterType } from '$features/behavior-model/domain/value-objects/ParameterType';
-import type { ParameterValidation } from '$features/behavior-model/domain/value-objects/ParameterValidation';
-import type { RuleCategory } from '$features/behavior-model/domain/value-objects/RuleCategory';
-import type { RuleCondition } from '$features/behavior-model/domain/value-objects/RuleCondition';
-import { asStatePath } from '$features/behavior-model/domain/value-objects/StatePath';
-import type { StateType, StateValue } from '$features/behavior-model/domain/value-objects/StateValue';
 import {
+  type Action,
+  type ActionRole,
+  type Invariant,
+  type Parameter,
+  type Rule,
+  type StateDefinition,
+  type SurfaceType,
+  type Transition,
+  type Effect,
+  asEventName,
+  type Operator,
+  type ParameterType,
+  type ParameterValidation,
+  type RuleCategory,
+  type RuleCondition,
+  asStatePath,
+  type StateType,
+  type StateValue,
   asActionId,
   asEffectId,
   asInvariantId,
@@ -23,7 +24,7 @@ import {
   asRuleId,
   asStateDefinitionId,
   asTransitionId
-} from '$features/behavior-model/domain/value-objects/ids';
+} from '$features/behavior-model';
 import type { SurfaceBlueprint } from '../../../domain/entities/SurfaceBlueprint';
 import type { BlueprintCategory } from '../../../domain/value-objects/BlueprintCategory';
 import { asBlueprintId } from '../../../domain/value-objects/BlueprintId';

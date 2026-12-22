@@ -2,7 +2,7 @@
   import type { ProjectSummary } from '$features/projects/application/ports/ProjectRepository';
   import { withBase } from '$shared/routing/appBase';
   import { projectsStore } from '$features/projects/presentation/stores/projectsStore.svelte';
-  import TagDotStrip from '$features/tag-palette/presentation/components/TagDotStrip.svelte';
+  import { TagDotStrip } from '$features/tag-palette/ui';
   import KebabMenu from '$shared/presentation/components/KebabMenu.svelte';
   import MenuItem from '$shared/presentation/components/MenuItem.svelte';
 

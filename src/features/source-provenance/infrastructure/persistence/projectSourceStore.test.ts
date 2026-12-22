@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, statSync,
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { asFeatureId } from '$features/behavior-model/domain/value-objects/ids';
+import { asFeatureId } from '$features/behavior-model';
 import {
   attachSourceFile,
   emptyProvenance,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { storefrontFeature } from '$features/behavior-model/infrastructure/seed/seedStorefront';
+import { storefrontFeature } from '$features/behavior-model/testing';
 import { NBSP } from '$shared/language';
 import { getDigestTool } from './getDigest';
 
