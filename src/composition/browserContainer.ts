@@ -3,10 +3,6 @@ import { HttpStateDeletionCommand } from '$features/behavior-model/infrastructur
 import { HttpFeatureRepository } from '$features/behavior-model/infrastructure/persistence/HttpFeatureRepository';
 import { InMemoryFeatureRepository } from '$features/behavior-model/infrastructure/persistence/InMemoryFeatureRepository';
 import { seedFeatures } from '$features/behavior-model/infrastructure/seed/seedFeatures';
-import {
-  sampleFeatureSnapshots,
-  sampleProjectSnapshots
-} from '$features/behavior-model/infrastructure/seed/sampleSnapshots';
 import { HttpProjectRepository } from '$features/projects/infrastructure/persistence/HttpProjectRepository';
 import { InMemoryProjectRepository } from '$features/projects/infrastructure/persistence/InMemoryProjectRepository';
 import { HttpDomainRepository } from '$features/domains/infrastructure/persistence/HttpDomainRepository';
@@ -19,6 +15,7 @@ import { HttpTagOperations } from '$features/tag-palette/infrastructure/adapters
 import { UseCaseTagOperations } from '$features/tag-palette/infrastructure/adapters/UseCaseTagOperations';
 import { systemClock } from '$shared/domain/Clock';
 import { createContainer, type Container } from './container';
+import { sampleFeatureSnapshots, sampleProjectSnapshots } from './sampleSnapshots';
 
 let cached: Container | null = null;
 
